@@ -1,0 +1,13 @@
+<article class="timeline-entry reveal">
+  <div class="meta">{{ entry.start }} → {{ entry.end }} · {{ entry.location | default('') }}</div>
+  <h3>{{ entry.title }}</h3>
+  {% if entry.company %}<div class="company">{{ entry.company }}</div>{% endif %}
+  <ul>
+    {% for bullet in entry.bullets %}
+    <li>{{ bullet }}</li>
+    {% endfor %}
+  </ul>
+  {% if entry.annotation %}
+  <p><span class="annotation reveal">← {{ entry.annotation }}</span></p>
+  {% endif %}
+</article>
