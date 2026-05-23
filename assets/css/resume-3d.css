@@ -1,0 +1,459 @@
+/* === 3D Resume — scene + effects ===
+   On-screen drama; @media print in print.css strips everything to flat ATS.
+*/
+
+/* === Scene container & perspective === */
+.resume-3d {
+  perspective: 1500px;
+  perspective-origin: 50% 30%;
+  position: relative;
+}
+
+/* === Cursor spotlight (warm light follows mouse) === */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    600px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    rgba(217, 119, 87, 0.18),
+    transparent 60%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* === 3D Hero === */
+.hero-3d {
+  text-align: center;
+  padding-block: var(--space-32) var(--space-24);
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: visible;
+}
+
+.name-3d {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 14vw, 9rem);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--fg);
+  /* Stacked text-shadow → chiseled 3D extrusion effect */
+  text-shadow:
+    1px 1px 0 #c9b89e,
+    2px 2px 0 #c0ae93,
+    3px 3px 0 #b6a487,
+    4px 4px 0 #ad9a7c,
+    5px 5px 0 #a39071,
+    6px 6px 0 #998666,
+    7px 7px 0 #8f7c5b,
+    8px 8px 0 #857250,
+    9px 9px 0 #7b6845,
+    10px 10px 0 #715e3a,
+    11px 11px 0 #67542f,
+    12px 12px 30px rgba(0,0,0,0.35);
+  transform:
+    rotateX(calc(var(--tilt-y, 0) * 6deg))
+    rotateY(calc(var(--tilt-x, 0) * 6deg));
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+  will-change: transform;
+}
+
+[data-theme="dark"] .name-3d {
+  text-shadow:
+    1px 1px 0 #2a241c,
+    2px 2px 0 #312a20,
+    3px 3px 0 #383024,
+    4px 4px 0 #3f3628,
+    5px 5px 0 #463c2c,
+    6px 6px 0 #4d4230,
+    7px 7px 0 #544834,
+    8px 8px 0 #5b4e38,
+    9px 9px 0 #62543c,
+    10px 10px 0 #695a40,
+    11px 11px 0 #706044,
+    12px 12px 30px rgba(0,0,0,0.6);
+}
+
+.tagline-3d {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--ink-light);
+  margin-top: var(--space-8);
+  transform: translateZ(40px);
+}
+
+/* === Perspective floor (subtle receding grid below hero) === */
+.floor {
+  position: absolute;
+  bottom: -240px;
+  left: 50%;
+  width: 200vw;
+  height: 480px;
+  margin-left: -100vw;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: rotateX(75deg);
+  transform-origin: 50% 0;
+  opacity: 0.3;
+  mask-image: linear-gradient(to bottom, transparent, black 30%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* === Layered cards === */
+.card-3d {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  margin-block: var(--space-8);
+  position: relative;
+  transform-style: preserve-3d;
+  transform:
+    translateZ(0)
+    rotateX(calc(var(--tilt-y, 0) * 3deg))
+    rotateY(calc(var(--tilt-x, 0) * 3deg));
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 1px 2px rgba(26,24,21,0.04),
+    0 4px 8px rgba(26,24,21,0.06),
+    0 12px 24px rgba(26,24,21,0.08),
+    0 24px 48px rgba(26,24,21,0.10);
+  will-change: transform;
+}
+
+.card-3d:hover {
+  transform:
+    translateZ(40px)
+    rotateX(calc(var(--tilt-y, 0) * 5deg))
+    rotateY(calc(var(--tilt-x, 0) * 5deg));
+  box-shadow:
+    0 4px 8px rgba(26,24,21,0.08),
+    0 16px 32px rgba(26,24,21,0.12),
+    0 32px 64px rgba(26,24,21,0.15),
+    0 56px 96px rgba(26,24,21,0.18);
+}
+
+/* Nested cards (roles inside an experience section) sit at lower depth */
+.card-3d .card-3d {
+  margin-block: var(--space-6);
+  padding: var(--space-6);
+  box-shadow:
+    0 1px 2px rgba(26,24,21,0.04),
+    0 4px 8px rgba(26,24,21,0.06);
+}
+
+/* === Floating skill chips === */
+.skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  padding-block: var(--space-6);
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
+.chip-3d {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  padding: 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--fg);
+  box-shadow:
+    0 2px 4px rgba(26,24,21,0.08),
+    0 6px 12px rgba(26,24,21,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  animation: chip-bob 6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -180ms);
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+  will-change: transform;
+}
+
+[data-theme="dark"] .chip-3d {
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.4),
+    0 6px 12px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.chip-3d:hover {
+  transform: translateZ(40px) scale(1.08);
+  box-shadow:
+    0 4px 8px rgba(26,24,21,0.1),
+    0 12px 24px rgba(26,24,21,0.12),
+    0 24px 40px rgba(26,24,21,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@keyframes chip-bob {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(3px); }
+}
+
+/* === Stacked deck (education) === */
+.deck {
+  position: relative;
+  height: 320px;
+  margin: var(--space-12) auto;
+  max-width: 600px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.deck .deck-card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  transform-origin: center bottom;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 4px 8px rgba(26,24,21,0.08),
+    0 16px 32px rgba(26,24,21,0.12);
+}
+
+.deck .deck-card:nth-child(1) { transform: rotateZ(-4deg) translateZ(0); z-index: 1; }
+.deck .deck-card:nth-child(2) { transform: rotateZ(0deg) translateZ(20px); z-index: 2; }
+.deck .deck-card:nth-child(3) { transform: rotateZ(4deg) translateZ(40px); z-index: 3; }
+
+.deck:hover .deck-card:nth-child(1) {
+  transform: translateX(-110%) rotateZ(-12deg) translateZ(0);
+}
+.deck:hover .deck-card:nth-child(2) {
+  transform: translateY(-12px) rotateZ(0deg) translateZ(40px);
+}
+.deck:hover .deck-card:nth-child(3) {
+  transform: translateX(110%) rotateZ(12deg) translateZ(40px);
+}
+
+.deck-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-2);
+}
+.deck-card .meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* === Medallions (awards) === */
+.medallions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+
+.medallion {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4);
+  font-family: var(--font-display);
+  color: #2c1f0e;
+  background:
+    radial-gradient(circle at 30% 30%, #ffe9a3 0%, #d4a957 35%, #8a6d2a 75%);
+  box-shadow:
+    inset 3px 3px 8px rgba(255,255,255,0.7),
+    inset -3px -3px 8px rgba(0,0,0,0.35),
+    0 8px 24px rgba(138,109,42,0.4),
+    0 16px 32px rgba(138,109,42,0.2);
+  transform:
+    rotateX(calc(var(--tilt-y, 0) * 8deg))
+    rotateY(calc(var(--tilt-x, 0) * 8deg));
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.medallion:hover {
+  transform: scale(1.06) rotateZ(4deg);
+}
+
+.medallion .title {
+  font-size: var(--fs-base);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.medallion .from {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.75;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Medallion color variants — silver, bronze, blue */
+.medallion:nth-child(2) {
+  background: radial-gradient(circle at 30% 30%, #f5f5f5 0%, #b8b8b8 35%, #707070 75%);
+  box-shadow:
+    inset 3px 3px 8px rgba(255,255,255,0.8),
+    inset -3px -3px 8px rgba(0,0,0,0.35),
+    0 8px 24px rgba(112,112,112,0.4),
+    0 16px 32px rgba(112,112,112,0.2);
+  color: #2a2a2a;
+}
+
+.medallion:nth-child(3) {
+  background: radial-gradient(circle at 30% 30%, #ffd9b5 0%, #d27d3f 35%, #8b4513 75%);
+  box-shadow:
+    inset 3px 3px 8px rgba(255,255,255,0.6),
+    inset -3px -3px 8px rgba(0,0,0,0.4),
+    0 8px 24px rgba(139,69,19,0.4),
+    0 16px 32px rgba(139,69,19,0.2);
+  color: #3d1f08;
+}
+
+.medallion:nth-child(4) {
+  background: radial-gradient(circle at 30% 30%, #b8d4ff 0%, #4a90e2 35%, #1e3a8a 75%);
+  box-shadow:
+    inset 3px 3px 8px rgba(255,255,255,0.7),
+    inset -3px -3px 8px rgba(0,0,0,0.35),
+    0 8px 24px rgba(30,58,138,0.4),
+    0 16px 32px rgba(30,58,138,0.2);
+  color: #0a1a3a;
+}
+
+/* === Bookshelf (publications) === */
+.shelf {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4) 0;
+  align-items: flex-end;
+  border-bottom: 6px solid #6b5536;
+  box-shadow: 0 18px 36px -20px rgba(0,0,0,0.5);
+  max-width: 600px;
+  margin-inline: auto;
+  perspective: 1000px;
+}
+
+.book {
+  flex: 1;
+  min-height: 260px;
+  max-width: 80px;
+  background: linear-gradient(135deg, var(--accent), #b35a3e);
+  border-radius: 2px 2px 0 0;
+  padding: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: white;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  text-decoration: none;
+  text-align: center;
+  position: relative;
+  box-shadow:
+    inset 6px 0 0 rgba(255,255,255,0.18),
+    inset -6px 0 0 rgba(0,0,0,0.3),
+    0 -4px 12px rgba(0,0,0,0.15);
+  transform: rotateY(calc(var(--tilt-x, 0) * 2deg));
+  transition: transform 400ms var(--ease-out);
+  will-change: transform;
+}
+
+.book:hover {
+  transform: translateY(-12px) rotateY(calc(var(--tilt-x, 0) * 2deg + 4deg));
+}
+
+.book:nth-child(2) {
+  background: linear-gradient(135deg, #2563EB, #1e3a8a);
+}
+
+.book:nth-child(3) {
+  background: linear-gradient(135deg, #059669, #064e3b);
+}
+
+/* Section headers for the 3D resume — centered, with under-line bar */
+.resume-3d > section > h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  margin-block: var(--space-16) var(--space-8);
+  position: relative;
+  display: block;
+}
+
+.resume-3d > section > h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin: var(--space-3) auto 0;
+  border-radius: 2px;
+}
+
+/* Inner card h2/h3 stays normal size */
+.card-3d h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  margin-block-end: var(--space-4);
+}
+.card-3d h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  margin-block-end: var(--space-1);
+}
+.card-3d .role-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-block-end: var(--space-3);
+}
+.card-3d ul { margin-block: var(--space-3); }
+.card-3d li { margin-block-end: var(--space-2); }
+
+/* === Reduced motion / a11y — disable all 3D and animations === */
+@media (prefers-reduced-motion: reduce) {
+  .name-3d, .tagline-3d, .card-3d, .chip-3d, .medallion, .book, .deck .deck-card {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .spotlight, .floor { display: none !important; }
+  .deck { height: auto !important; }
+  .deck .deck-card {
+    position: static !important;
+    inset: auto !important;
+    margin-block: var(--space-4) !important;
+  }
+}
+
+/* === Mobile — soften 3D, reduce perspective intensity === */
+@media (max-width: 768px) {
+  .resume-3d { perspective: 2000px; }
+  .name-3d { font-size: clamp(3rem, 12vw, 5rem); }
+  .deck { height: 360px; max-width: 92vw; }
+  .deck:hover .deck-card:nth-child(1) { transform: translateX(-30%) rotateZ(-8deg) translateZ(0); }
+  .deck:hover .deck-card:nth-child(3) { transform: translateX(30%) rotateZ(8deg) translateZ(40px); }
+  .shelf { padding: var(--space-6) var(--space-2) 0; }
+  .book { min-height: 200px; font-size: var(--fs-sm); }
+}
