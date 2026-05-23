@@ -1,0 +1,15 @@
+# raiaman15 — Personal Portfolio
+
+> Aman Rai. Staff ML Engineer & Senior Python Developer. 7+ years across Backend, Data Engineering, and ML.
+
+## Primary URLs
+- Portfolio: https://raiaman15.github.io/
+- Resume page: https://raiaman15.github.io/resume.html
+- Resume data (machine-readable JSON): https://raiaman15.github.io/data/resume.json
+- Projects data: https://raiaman15.github.io/data/projects.json
+- Writing/publications data: https://raiaman15.github.io/data/writing.json
+
+## Social
+- LinkedIn: https://linkedin.com/in/raiaman15
+- GitHub: https://github.com/raiaman15
+- ResearchGate: https://researchgate.net/profile/Aman_Rai10
