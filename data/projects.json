@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "slug": "geo-search-engine",
+      "name": "GeoSearchEngine",
+      "tagline": "A Laravel-based search engine",
+      "description": "A search engine implementation in PHP with Laravel — an early exploration of building search systems end to end.",
+      "stack": ["PHP", "Laravel"],
+      "url": "https://github.com/raiaman15/GeoSearchEngine",
+      "year": 2018,
+      "note": "first OSS project that picked up stars"
+    },
+    {
+      "slug": "claude-code-mobile",
+      "name": "Claude Code Mobile",
+      "tagline": "Drive Claude Code from your phone",
+      "description": "A wrapper that lets you control Claude Code from a mobile device — exploring how coding agents can be embedded in non-desktop workflows.",
+      "stack": ["Agents", "Mobile", "Tooling"],
+      "url": "https://github.com/raiaman15/claude-code-mobile",
+      "year": 2025,
+      "note": "agents are the new keyboards"
+    },
+    {
+      "slug": "stock-market-analysis",
+      "name": "Stock Market Analysis",
+      "tagline": "NSE stock data exploration",
+      "description": "Exploratory analysis of NSE stock data (Eicher Motors, Hero, Bajaj Auto, TVS Motors, Infosys, TCS) covering Jan-2015 to Jul-2018.",
+      "stack": ["MySQL", "SQL", "EDA"],
+      "url": "https://github.com/raiaman15/1-Stock-Market-Analysis--MySQL",
+      "year": 2019
+    },
+    {
+      "slug": "telecom-churn",
+      "name": "Telecom Churn Prediction",
+      "tagline": "Predicting customer churn at scale",
+      "description": "Customer-level churn prediction for a leading telecom firm. Built predictive models and surfaced the key indicators of churn.",
+      "stack": ["Python", "Pandas", "ML"],
+      "url": "https://github.com/raiaman15/4-Telecom-Churn-Case-Study--Group--Python",
+      "year": 2019
+    },
+    {
+      "slug": "nyc-parking",
+      "name": "NYC Parking Tickets Analysis",
+      "tagline": "PySpark on multi-year ticket data",
+      "description": "Exploratory analysis of NYC parking tickets across multiple years using PySpark.",
+      "stack": ["PySpark", "Big Data"],
+      "url": "https://github.com/raiaman15/5-NYC-Parking-Case-Study--Group--PySpark",
+      "year": 2019
+    },
+    {
+      "slug": "ny-taxi-hive",
+      "name": "NYC Taxi Data Pipeline",
+      "tagline": "Ingestion + processing in Hive",
+      "description": "Data ingestion and processing of NYC Taxi trip-level data using Hive — more than just lat/long, the full pickup/drop-off picture.",
+      "stack": ["Hive", "Data Engineering"],
+      "url": "https://github.com/raiaman15/5-Data-Ingestion-and-Processing--Hive",
+      "year": 2019
+    }
+  ]
+}
