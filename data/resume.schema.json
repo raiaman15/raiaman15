@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resume",
+  "type": "object",
+  "required": [
+    "name", "tagline", "summary", "contact", "skills",
+    "experience", "education", "publications", "awards",
+    "consulting", "freelance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "tagline": { "type": "string", "minLength": 1 },
+    "now": { "type": "string" },
+    "summary": { "type": "string", "minLength": 1 },
+    "story": { "type": "array", "items": { "type": "string" } },
+    "contact": {
+      "type": "object",
+      "required": ["email", "location", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["group", "items"],
+        "properties": {
+          "group": { "type": "string" },
+          "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/role" }
+    },
+    "consulting": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/role" }
+    },
+    "freelance": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/role" }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["institution", "credential", "location", "end"],
+        "properties": {
+          "institution": { "type": "string" },
+          "credential": { "type": "string" },
+          "location": { "type": "string" },
+          "end": { "type": "string", "pattern": "^(present|\\d{4}-\\d{2})$" },
+          "honors": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "venue", "url"],
+        "properties": {
+          "title": { "type": "string" },
+          "venue": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "awards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "from"],
+        "properties": {
+          "title": { "type": "string" },
+          "from": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "role": {
+      "type": "object",
+      "required": ["title", "start", "end", "bullets"],
+      "additionalProperties": false,
+      "properties": {
+        "company": { "type": "string" },
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "start": { "type": "string", "pattern": "^(present|\\d{4}-\\d{2})$" },
+        "end": { "type": "string", "pattern": "^(present|\\d{4}-\\d{2})$" },
+        "bullets": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "annotation": { "type": "string" }
+      }
+    }
+  }
+}
