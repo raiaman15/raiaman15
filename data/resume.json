@@ -20,14 +20,14 @@
     ]
   },
   "skills": [
-    { "group": "Languages", "items": ["Python", "TypeScript", "JavaScript", "SQL"] },
-    { "group": "AI & LLMs", "items": ["Prompt Engineering", "LLMs", "RAG", "Agentic Systems", "OpenAI / Anthropic APIs", "Evals"] },
-    { "group": "Frontend & Design", "items": ["React", "HTML", "CSS", "UI / UX", "Design Systems", "Accessibility", "Information Architecture"] },
-    { "group": "Backend & Frameworks", "items": ["Django", "REST API", "GraphQL", "ORM", "Microservices", "Node.js"] },
-    { "group": "Data & ML", "items": ["NumPy", "Pandas", "Plotly", "SciPy", "TensorFlow", "PySpark", "Machine Learning", "Big Data Engineering"] },
-    { "group": "Databases", "items": ["PostgreSQL", "MySQL", "InfluxDB"] },
+    { "group": "AI & LLMs", "items": ["Agentic Systems", "Evals", "LLMs", "OpenAI / Anthropic APIs", "Prompt Engineering", "RAG"] },
+    { "group": "Backend & Frameworks", "items": ["Django", "GraphQL", "Microservices", "Node.js", "ORM", "REST API"] },
     { "group": "Cloud & Ops", "items": ["AWS", "CI/CD", "Docker", "GitHub Actions"] },
-    { "group": "Practices", "items": ["TDD", "Agile", "Code Review", "Web Crawling", "Analytics"] }
+    { "group": "Data & ML", "items": ["Analytics", "Big Data Engineering", "Machine Learning", "NumPy", "Pandas", "Plotly", "PySpark", "SciPy", "TensorFlow", "Web Crawling"] },
+    { "group": "Databases", "items": ["InfluxDB", "MySQL", "PostgreSQL"] },
+    { "group": "Frontend & Design", "items": ["Accessibility", "CSS", "Design Systems", "HTML", "Information Architecture", "React", "UI / UX"] },
+    { "group": "Languages", "items": ["JavaScript", "Python", "SQL", "TypeScript"] },
+    { "group": "Practices", "items": ["Agile", "Code Review", "TDD"] }
   ],
   "experience": [
     {

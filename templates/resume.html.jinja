@@ -20,7 +20,7 @@
     </div>
     <div class="contact">
       {% for link in resume.contact.links %}
-      <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+      <a href="{{ link.url }}" target="_blank" rel="noopener" data-print-url="{{ link.url | replace('https://', '') | replace('http://', '') | replace('www.', '') }}"><span class="link-label">{{ link.label }}</span></a>
       {% if not loop.last %}<span class="sep">·</span>{% endif %}
       {% endfor %}
     </div>

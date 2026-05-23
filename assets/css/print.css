@@ -88,6 +88,17 @@
   .resume-hero .contact .sep { color: #777 !important; margin: 0 4pt; }
   .resume-hero .actions { display: none !important; }
 
+  /* In print: show the URL text instead of the label, so the PDF is
+     machine-readable / parseable even when the link annotation isn't
+     followed. Renders e.g. "linkedin.com/in/raiaman15" rather than "LinkedIn". */
+  .resume-hero .contact a[data-print-url] .link-label { display: none !important; }
+  .resume-hero .contact a[data-print-url]::after {
+    content: attr(data-print-url);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 9pt !important;
+    color: #000 !important;
+  }
+
   /* === Bento → flat summary + currently === */
   .resume-bento {
     display: block !important;
