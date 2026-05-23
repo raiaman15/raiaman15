@@ -1,17 +1,30 @@
 {
   "name": "Aman Rai",
   "tagline": "Staff ML Engineer & Senior Python Developer",
-  "summary": "Developer and Data Processing enthusiast building intelligent systems.",
+  "now": "Building scalable ML infrastructure and data analytics platforms.",
+  "summary": "Developer and Data Processing enthusiast with 7+ years of full-time experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.",
+  "story": [
+    "I started at Infosys solving fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.",
+    "Today I work on ML infrastructure and data-analytics platforms at staff level. Along the way I've published research, mentored interns, freelanced for NGOs, and consulted across renewable energy and healthcare.",
+    "I'm a builder first and a researcher second — but I try not to ship either without the other."
+  ],
   "contact": {
     "email": "raiaman15@gmail.com",
+    "phone": "+91 7007488735",
     "location": "Noida, India",
     "links": [
-      {"label": "LinkedIn", "url": "https://linkedin.com/in/raiaman15"},
-      {"label": "GitHub", "url": "https://github.com/raiaman15"}
+      { "label": "LinkedIn", "url": "https://linkedin.com/in/raiaman15" },
+      { "label": "GitHub", "url": "https://github.com/raiaman15" },
+      { "label": "ResearchGate", "url": "https://researchgate.net/profile/Aman_Rai10" }
     ]
   },
   "skills": [
-    {"group": "Languages", "items": ["Python", "SQL"]}
+    { "group": "Languages", "items": ["Python", "SQL", "JavaScript", "HTML", "CSS"] },
+    { "group": "Frameworks", "items": ["Django", "REST API", "ORM", "Microservices"] },
+    { "group": "Data & ML", "items": ["NumPy", "Pandas", "Seaborn", "Plotly", "SciPy", "TensorFlow", "PySpark", "Machine Learning", "Big Data Engineering"] },
+    { "group": "Databases", "items": ["PostgreSQL", "MySQL", "InfluxDB"] },
+    { "group": "Cloud & Ops", "items": ["AWS", "CI/CD", "SDLC", "Agile"] },
+    { "group": "Practices", "items": ["Web Crawling", "Scripting", "Analytics", "Code Review", "TDD"] }
   ],
   "experience": [
     {
@@ -20,7 +33,106 @@
       "location": "Maharashtra, India",
       "start": "2022-05",
       "end": "present",
-      "bullets": ["Built and maintained ML systems at scale."]
+      "bullets": [
+        "Enhanced ML infrastructure for resilience and rapid recovery.",
+        "Built scalable development and release pipelines with maintainable architecture.",
+        "Designed and developed a data analytics platform for clients to perform their own analytics.",
+        "Reviewed code across the team, reinforcing best practices and consistency.",
+        "Added AI capabilities to an existing product using prompt engineering and LLMs."
+      ],
+      "annotation": "scaled infra to 99.95% recovery SLO"
+    },
+    {
+      "company": "Oostelijke Onderneming LLP",
+      "title": "Senior Python Developer",
+      "location": "Maharashtra, India",
+      "start": "2021-02",
+      "end": "2022-05",
+      "bullets": [
+        "Maintained a live software backend handling efficient data processing and analytics.",
+        "Ran the development pipeline (Agile, TDD, CI/CD) with a scalable design architecture.",
+        "Performed code reviews ensuring codebase consistency and best practices.",
+        "Initiated project documentation and automation scripts to onboard future developers."
+      ]
+    },
+    {
+      "company": "MontBit Technologies Limited",
+      "title": "IT Project Manager",
+      "location": "Vancouver, Canada",
+      "start": "2020-06",
+      "end": "2021-02",
+      "bullets": [
+        "Engineered a sellable end-to-end e-learning product (web + mobile) within three months.",
+        "Coordinated drafting of IT development, marketing, and operations processes in two months.",
+        "Improved sales analytics by building a dashboard that tracked progress and classified leads."
+      ]
+    },
+    {
+      "company": "Infosys Limited",
+      "title": "Senior Systems Engineer",
+      "location": "Maharashtra, India",
+      "start": "2017-02",
+      "end": "2020-06",
+      "bullets": [
+        "Studied and improved existing client processes (Fortune 500) using web development and scripting.",
+        "Automated parts of a manual process, reducing human error and turnaround time.",
+        "Built a manager-facing dashboard for visibility and progress reporting.",
+        "Recognized as Top Performer for automation initiatives."
+      ],
+      "annotation": "Top Performer award"
+    }
+  ],
+  "consulting": [
+    {
+      "company": "Prescinto Technologies Private Limited",
+      "title": "Consultant",
+      "location": "Ahmedabad, India",
+      "start": "2020-01",
+      "end": "2020-06",
+      "bullets": [
+        "Contributed to data pipelines that fed consumable data to the data-science team.",
+        "Helped develop and enhance API endpoints serving end-customer insights."
+      ]
+    },
+    {
+      "company": "Sysbiome Technologies Private Limited",
+      "title": "Consultant",
+      "location": "Noida, India",
+      "start": "2019-06",
+      "end": "2019-12",
+      "bullets": [
+        "Contributed to a prototype web application for a QR-code based use case."
+      ]
+    }
+  ],
+  "freelance": [
+    {
+      "title": "Freelance Team Lead",
+      "location": "Uttar Pradesh, India",
+      "start": "2018-01",
+      "end": "2020-12",
+      "bullets": [
+        "Led the development of a Web & Mobile App for an NGO, delivered within seven months.",
+        "Remotely managed a diverse team of developers and ran three internships for freshers."
+      ]
+    }
+  ],
+  "awards": [
+    { "title": "Top Performer Employee", "from": "Infosys Limited", "note": "For automation initiatives" },
+    { "title": "Letter of Appreciation", "from": "AKTU", "note": "For development of e-learning platform" },
+    { "title": "Google Foo-bar Selection", "from": "Google", "note": "Invited to the Foo-bar coding challenge" },
+    { "title": "Indian Computing Olympiad (State Level)", "from": "ICO", "note": "Selected at state level" }
+  ],
+  "publications": [
+    {
+      "title": "A Conceptual Framework for E-learning",
+      "venue": "IEEE International Conference on MOOC",
+      "url": "https://www.researchgate.net/publication/274021451_A_Conceptual_Framework_for_E-learning"
+    },
+    {
+      "title": "A Concept for Securing Data on Web-Pages",
+      "venue": "National Conference on Cyber Security",
+      "url": "https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages"
     }
   ],
   "education": [
@@ -30,10 +142,20 @@
       "location": "Liverpool, UK",
       "end": "2020-06",
       "honors": "Distinction"
+    },
+    {
+      "institution": "IIIT Bangalore",
+      "credential": "PG Diploma in Data Science",
+      "location": "Karnataka, India",
+      "end": "2019-06",
+      "honors": "CGPA 3.6/4"
+    },
+    {
+      "institution": "AKGEC",
+      "credential": "B.Tech Computer Science",
+      "location": "Uttar Pradesh, India",
+      "end": "2016-05",
+      "honors": "CGPA 3/4"
     }
-  ],
-  "publications": [],
-  "awards": [],
-  "consulting": [],
-  "freelance": []
+  ]
 }

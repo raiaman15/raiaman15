@@ -27,6 +27,7 @@
           "items": {
             "type": "object",
             "required": ["label", "url"],
+            "additionalProperties": false,
             "properties": {
               "label": { "type": "string" },
               "url": { "type": "string", "format": "uri" }
@@ -40,6 +41,7 @@
       "items": {
         "type": "object",
         "required": ["group", "items"],
+        "additionalProperties": false,
         "properties": {
           "group": { "type": "string" },
           "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
@@ -63,6 +65,7 @@
       "items": {
         "type": "object",
         "required": ["institution", "credential", "location", "end"],
+        "additionalProperties": false,
         "properties": {
           "institution": { "type": "string" },
           "credential": { "type": "string" },
@@ -78,6 +81,7 @@
       "items": {
         "type": "object",
         "required": ["title", "venue", "url"],
+        "additionalProperties": false,
         "properties": {
           "title": { "type": "string" },
           "venue": { "type": "string" },
@@ -90,6 +94,7 @@
       "items": {
         "type": "object",
         "required": ["title", "from"],
+        "additionalProperties": false,
         "properties": {
           "title": { "type": "string" },
           "from": { "type": "string" },
