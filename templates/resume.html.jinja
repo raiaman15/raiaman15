@@ -80,6 +80,16 @@
   {% endif %}
 
   <section>
+    <h2>Education</h2>
+    {% for ed in resume.education %}
+    <div class="timeline-entry">
+      <h3>{{ ed.credential }} — {{ ed.institution }}</h3>
+      <div class="role-meta">{{ ed.location }} · {{ ed.end }}{% if ed.honors is defined and ed.honors %} · {{ ed.honors }}{% endif %}</div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
     <h2>Awards</h2>
     <ul>
       {% for award in resume.awards %}
@@ -95,16 +105,6 @@
       <li><a href="{{ pub.url }}">{{ pub.title }}</a> — {{ pub.venue }}</li>
       {% endfor %}
     </ul>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    {% for ed in resume.education %}
-    <div class="timeline-entry">
-      <h3>{{ ed.credential }} — {{ ed.institution }}</h3>
-      <div class="role-meta">{{ ed.location }} · {{ ed.end }}{% if ed.honors is defined and ed.honors %} · {{ ed.honors }}{% endif %}</div>
-    </div>
-    {% endfor %}
   </section>
 
 </article>

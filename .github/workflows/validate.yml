@@ -25,4 +25,4 @@ jobs:
         run: python -m scripts.build
       - name: HTML5 validity check
         run: |
-          html5validator --root . --match "index.html resume.html 404.html" --ignore "Section lacks heading"
+          html5validator index.html resume.html 404.html --ignore "Section lacks heading"
