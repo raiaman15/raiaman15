@@ -1,0 +1,20 @@
+[project]
+name = "raiaman15-portfolio"
+version = "0.1.0"
+description = "Static portfolio + resume generator for raiaman15"
+requires-python = ">=3.11"
+dependencies = [
+    "jinja2>=3.1.4",
+    "jsonschema>=4.22",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "beautifulsoup4>=4.12",
+    "html5validator>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
