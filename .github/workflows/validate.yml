@@ -1,0 +1,28 @@
+name: Validate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches-ignore: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Validate resume.json
+        run: python -m scripts.validate
+      - name: Run tests
+        run: pytest -v
+      - name: Build site (smoke)
+        run: python -m scripts.build
+      - name: HTML5 validity check
+        run: |
+          html5validator --root . --match "index.html resume.html 404.html" --ignore "Section lacks heading"
