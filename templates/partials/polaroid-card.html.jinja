@@ -5,5 +5,5 @@
   <div class="stack">
     {% for tech in project.stack %}<span class="tag">{{ tech }}</span>{% endfor %}
   </div>
-  {% if project.note %}<div class="annotation" style="margin-top: var(--space-3); font-size: var(--fs-md);">{{ project.note }}</div>{% endif %}
+  {% if project.note is defined and project.note %}<div class="annotation" style="margin-top: var(--space-3); font-size: var(--fs-md);">{{ project.note }}</div>{% endif %}
 </a>

@@ -1,7 +1,111 @@
 {% extends "base.html.jinja" %}
+
 {% block content %}
-<main>
-  <h1>{{ resume.name }}</h1>
-  <p>{{ resume.tagline }}</p>
-</main>
+
+{% include "partials/hero.html.jinja" %}
+
+<section class="section container" id="story">
+  <h2 class="section-title reveal">
+    Story
+    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2,8 Q60,2 120,7 T198,5" />
+    </svg>
+  </h2>
+  {% for paragraph in resume.story %}
+  <p class="reveal">{{ paragraph }}</p>
+  {% endfor %}
+</section>
+
+<section class="section container" id="work">
+  <h2 class="section-title reveal">
+    Work
+    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2,8 Q60,2 120,7 T198,5" />
+    </svg>
+  </h2>
+  <div class="timeline">
+    {% for entry in resume.experience %}
+      {% with entry=entry %}{% include "partials/timeline-entry.html.jinja" %}{% endwith %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container" id="consulting">
+  <h2 class="section-title reveal">
+    Consulting & Freelance
+    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2,8 Q60,2 120,7 T198,5" />
+    </svg>
+  </h2>
+  <div class="timeline">
+    {% for entry in resume.consulting + resume.freelance %}
+      {% with entry=entry %}{% include "partials/timeline-entry.html.jinja" %}{% endwith %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container" id="projects">
+  <h2 class="section-title reveal">
+    Projects
+    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2,8 Q60,2 120,7 T198,5" />
+    </svg>
+  </h2>
+  <div class="project-grid">
+    {% for project in projects %}
+      {% with project=project %}{% include "partials/polaroid-card.html.jinja" %}{% endwith %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container" id="writing">
+  <h2 class="section-title reveal">
+    Writing
+    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2,8 Q60,2 120,7 T198,5" />
+    </svg>
+  </h2>
+  <ul style="list-style: none; padding: 0;">
+    {% for pub in writing.publications %}
+    <li class="reveal" style="margin-bottom: var(--space-4);">
+      <a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>
+      <div style="font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-light);">{{ pub.venue }} · {{ pub.year }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section container" id="skills">
+  <h2 class="section-title reveal">
+    Skills
+    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2,8 Q60,2 120,7 T198,5" />
+    </svg>
+  </h2>
+  {% for group in resume.skills %}
+  <div class="skills-group reveal">
+    <h4>{{ group.group }}</h4>
+    <div class="tags">
+      {% for item in group['items'] %}<span class="tag">{{ item }}</span>{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="section container" id="contact">
+  <h2 class="section-title reveal">
+    Contact
+    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2,8 Q60,2 120,7 T198,5" />
+    </svg>
+  </h2>
+  <p class="hand reveal" style="font-family: var(--font-hand); font-size: var(--fs-2xl); color: var(--accent);">let's talk →</p>
+  <ul style="list-style: none; padding: 0; margin-top: var(--space-6);">
+    <li><a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a></li>
+    {% for link in resume.contact.links %}
+    <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+
 {% endblock %}
