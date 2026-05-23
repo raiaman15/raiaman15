@@ -1,10 +1,89 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="{{ page }}">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
+  <meta name="description" content="{{ resume.summary }}">
+  <link rel="canonical" href="{{ site_url }}/{% if page == 'home' %}{% elif page == 'resume' %}resume.html{% endif %}">
+
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ resume.name }} — {{ resume.tagline }}">
+  <meta property="og:description" content="{{ resume.summary }}">
+  <meta property="og:url" content="{{ site_url }}/">
+  <meta property="og:image" content="{{ site_url }}/assets/img/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+
+  <!-- JSON-LD: schema.org/Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ resume.name }}",
+    "jobTitle": "{{ resume.tagline }}",
+    "email": "mailto:{{ resume.contact.email }}",
+    "address": { "@type": "PostalAddress", "addressLocality": "{{ resume.contact.location }}" },
+    "url": "{{ site_url }}",
+    "sameAs": [
+      {% for link in resume.contact.links -%}
+      "{{ link.url }}"{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ],
+    "worksFor": { "@type": "Organization", "name": "{{ resume.experience[0].company }}" },
+    "alumniOf": [
+      {% for ed in resume.education -%}
+      { "@type": "EducationalOrganization", "name": "{{ ed.institution }}" }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ],
+    "knowsAbout": [
+      {% for group in resume.skills -%}
+      {% set outer_loop = loop %}
+        {% for item in group['items'] -%}
+        "{{ item }}"{% if not (loop.last and outer_loop.last) %},{% endif %}
+        {% endfor %}
+      {% endfor %}
+    ]
+  }
+  </script>
 </head>
 <body>
-  {% block content %}{% endblock %}
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header print-hide">
+    <div class="container">
+      <a class="brand" href="./">{{ resume.name }}</a>
+      <nav class="site-nav">
+        {% if page != 'home' %}<a href="./">Home</a>{% endif %}
+        {% if page != 'resume' %}<a href="resume.html">Resume</a>{% endif %}
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer print-hide">
+    <div class="container" style="padding-block: var(--space-12); color: var(--ink-light); font-family: var(--font-mono); font-size: var(--fs-xs);">
+      © {{ build_year }} {{ resume.name }} · built with Python + Jinja2 · <a href="data/resume.json">resume.json</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
 </body>
 </html>
