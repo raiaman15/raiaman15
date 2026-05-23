@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/css/resume-3d.css">
 
   <!-- JSON-LD: schema.org/Person -->
   <script type="application/ld+json">
@@ -60,76 +61,91 @@
   </header>
 
   <main id="main">
-<article class="resume-print container" style="padding-block: var(--space-12);">
 
-  <header>
-    <h1>Aman Rai</h1>
-    <div class="contact-line">
+<div class="spotlight print-hide" aria-hidden="true"></div>
+
+<article class="resume-3d resume-print container" style="padding-block: var(--space-12);">
+
+  <header class="hero-3d">
+    <h1 class="name-3d">Aman Rai</h1>
+    <div class="tagline-3d">Staff ML Engineer & Senior Python Developer</div>
+
+    <div class="contact-line" style="margin-top: var(--space-12);">
       Noida, India ·
       <a href="mailto:raiaman15@gmail.com">raiaman15@gmail.com</a>
 · +91 7007488735      <br>
         <a href="https://linkedin.com/in/raiaman15">LinkedIn</a> ·         <a href="https://github.com/raiaman15">GitHub</a> ·         <a href="https://researchgate.net/profile/Aman_Rai10">ResearchGate</a>    </div>
 
-    <div class="print-hide" style="text-align: center; margin-block: var(--space-6);">
+    <div class="print-hide" style="text-align: center; margin-block: var(--space-8); position: relative; z-index: 2;">
       <button class="btn" type="button" onclick="window.print()">Download PDF</button>
       <a class="btn outline" href="data/resume.json">resume.json</a>
     </div>
+
+    <div class="floor print-hide" aria-hidden="true"></div>
   </header>
 
-  <section>
+  <section class="card-3d">
     <h2>Summary</h2>
     <p>Developer and Data Processing enthusiast with 7+ years of full-time experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.</p>
   </section>
 
   <section>
     <h2>Skills</h2>
-    <div class="skills-line">
-      <strong>Languages:</strong>
-      Python · SQL · JavaScript · HTML · CSS
-    </div>
-    <div class="skills-line">
-      <strong>Frameworks:</strong>
-      Django · REST API · ORM · Microservices
-    </div>
-    <div class="skills-line">
-      <strong>Data & ML:</strong>
-      NumPy · Pandas · Seaborn · Plotly · SciPy · TensorFlow · PySpark · Machine Learning · Big Data Engineering
-    </div>
-    <div class="skills-line">
-      <strong>Databases:</strong>
-      PostgreSQL · MySQL · InfluxDB
-    </div>
-    <div class="skills-line">
-      <strong>Cloud & Ops:</strong>
-      AWS · CI/CD · SDLC · Agile
-    </div>
-    <div class="skills-line">
-      <strong>Practices:</strong>
-      Web Crawling · Scripting · Analytics · Code Review · TDD
+    <div class="skills-cloud">
+        <span class="chip-3d">Python</span>
+        <span class="chip-3d">SQL</span>
+        <span class="chip-3d">JavaScript</span>
+        <span class="chip-3d">HTML</span>
+        <span class="chip-3d">CSS</span>
+        <span class="chip-3d">Django</span>
+        <span class="chip-3d">REST API</span>
+        <span class="chip-3d">ORM</span>
+        <span class="chip-3d">Microservices</span>
+        <span class="chip-3d">NumPy</span>
+        <span class="chip-3d">Pandas</span>
+        <span class="chip-3d">Seaborn</span>
+        <span class="chip-3d">Plotly</span>
+        <span class="chip-3d">SciPy</span>
+        <span class="chip-3d">TensorFlow</span>
+        <span class="chip-3d">PySpark</span>
+        <span class="chip-3d">Machine Learning</span>
+        <span class="chip-3d">Big Data Engineering</span>
+        <span class="chip-3d">PostgreSQL</span>
+        <span class="chip-3d">MySQL</span>
+        <span class="chip-3d">InfluxDB</span>
+        <span class="chip-3d">AWS</span>
+        <span class="chip-3d">CI/CD</span>
+        <span class="chip-3d">SDLC</span>
+        <span class="chip-3d">Agile</span>
+        <span class="chip-3d">Web Crawling</span>
+        <span class="chip-3d">Scripting</span>
+        <span class="chip-3d">Analytics</span>
+        <span class="chip-3d">Code Review</span>
+        <span class="chip-3d">TDD</span>
     </div>
   </section>
 
   <section>
     <h2>Professional Experience</h2>
-    <div class="timeline-entry">
+    <div class="card-3d">
       <h3>Staff Machine Learning Engineer — Acquia</h3>
       <div class="role-meta">Maharashtra, India · 2022-05 → present</div>
       <ul>
 <li>Enhanced ML infrastructure for resilience and rapid recovery.</li><li>Built scalable development and release pipelines with maintainable architecture.</li><li>Designed and developed a data analytics platform for clients to perform their own analytics.</li><li>Reviewed code across the team, reinforcing best practices and consistency.</li><li>Added AI capabilities to an existing product using prompt engineering and LLMs.</li>      </ul>
     </div>
-    <div class="timeline-entry">
+    <div class="card-3d">
       <h3>Senior Python Developer — Oostelijke Onderneming LLP</h3>
       <div class="role-meta">Maharashtra, India · 2021-02 → 2022-05</div>
       <ul>
 <li>Maintained a live software backend handling efficient data processing and analytics.</li><li>Ran the development pipeline (Agile, TDD, CI/CD) with a scalable design architecture.</li><li>Performed code reviews ensuring codebase consistency and best practices.</li><li>Initiated project documentation and automation scripts to onboard future developers.</li>      </ul>
     </div>
-    <div class="timeline-entry">
+    <div class="card-3d">
       <h3>IT Project Manager — MontBit Technologies Limited</h3>
       <div class="role-meta">Vancouver, Canada · 2020-06 → 2021-02</div>
       <ul>
 <li>Engineered a sellable end-to-end e-learning product (web + mobile) within three months.</li><li>Coordinated drafting of IT development, marketing, and operations processes in two months.</li><li>Improved sales analytics by building a dashboard that tracked progress and classified leads.</li>      </ul>
     </div>
-    <div class="timeline-entry">
+    <div class="card-3d">
       <h3>Senior Systems Engineer — Infosys Limited</h3>
       <div class="role-meta">Maharashtra, India · 2017-02 → 2020-06</div>
       <ul>
@@ -139,13 +155,13 @@
 
   <section>
     <h2>Consulting Experience</h2>
-    <div class="timeline-entry">
+    <div class="card-3d">
       <h3>Consultant — Prescinto Technologies Private Limited</h3>
       <div class="role-meta">Ahmedabad, India · 2020-01 → 2020-06</div>
       <ul>
 <li>Contributed to data pipelines that fed consumable data to the data-science team.</li><li>Helped develop and enhance API endpoints serving end-customer insights.</li>      </ul>
     </div>
-    <div class="timeline-entry">
+    <div class="card-3d">
       <h3>Consultant — Sysbiome Technologies Private Limited</h3>
       <div class="role-meta">Noida, India · 2019-06 → 2019-12</div>
       <ul>
@@ -155,7 +171,7 @@
 
   <section>
     <h2>Freelance Experience</h2>
-    <div class="timeline-entry">
+    <div class="card-3d">
       <h3>Freelance Team Lead</h3>
       <div class="role-meta">Uttar Pradesh, India · 2018-01 → 2020-12</div>
       <ul>
@@ -165,36 +181,57 @@
 
   <section>
     <h2>Education</h2>
-    <div class="timeline-entry">
-      <h3>M.Sc. Data Science — Liverpool John Moores University</h3>
-      <div class="role-meta">Liverpool, UK · 2020-06 · Distinction</div>
-    </div>
-    <div class="timeline-entry">
-      <h3>PG Diploma in Data Science — IIIT Bangalore</h3>
-      <div class="role-meta">Karnataka, India · 2019-06 · CGPA 3.6/4</div>
-    </div>
-    <div class="timeline-entry">
-      <h3>B.Tech Computer Science — AKGEC</h3>
-      <div class="role-meta">Uttar Pradesh, India · 2016-05 · CGPA 3/4</div>
+    <div class="deck">
+      <div class="deck-card">
+        <h3>M.Sc. Data Science</h3>
+        <div class="meta">Liverpool John Moores University</div>
+        <div class="meta">Liverpool, UK · 2020-06 · Distinction</div>
+      </div>
+      <div class="deck-card">
+        <h3>PG Diploma in Data Science</h3>
+        <div class="meta">IIIT Bangalore</div>
+        <div class="meta">Karnataka, India · 2019-06 · CGPA 3.6/4</div>
+      </div>
+      <div class="deck-card">
+        <h3>B.Tech Computer Science</h3>
+        <div class="meta">AKGEC</div>
+        <div class="meta">Uttar Pradesh, India · 2016-05 · CGPA 3/4</div>
+      </div>
     </div>
   </section>
 
   <section>
     <h2>Awards</h2>
-    <ul>
-      <li><strong>Top Performer Employee</strong> — Infosys Limited · For automation initiatives</li>
-      <li><strong>Letter of Appreciation</strong> — AKTU · For development of e-learning platform</li>
-      <li><strong>Google Foo-bar Selection</strong> — Google · Invited to the Foo-bar coding challenge</li>
-      <li><strong>Indian Computing Olympiad (State Level)</strong> — ICO · Selected at state level</li>
-    </ul>
+    <div class="medallions">
+      <div class="medallion">
+        <div class="title">Top Performer Employee</div>
+        <div class="from">Infosys Limited</div>
+      </div>
+      <div class="medallion">
+        <div class="title">Letter of Appreciation</div>
+        <div class="from">AKTU</div>
+      </div>
+      <div class="medallion">
+        <div class="title">Google Foo-bar Selection</div>
+        <div class="from">Google</div>
+      </div>
+      <div class="medallion">
+        <div class="title">Indian Computing Olympiad (State Level)</div>
+        <div class="from">ICO</div>
+      </div>
+    </div>
   </section>
 
   <section>
     <h2>Publications</h2>
-    <ul>
-      <li><a href="https://www.researchgate.net/publication/274021451_A_Conceptual_Framework_for_E-learning">A Conceptual Framework for E-learning</a> — IEEE International Conference on MOOC</li>
-      <li><a href="https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages">A Concept for Securing Data on Web-Pages</a> — National Conference on Cyber Security</li>
-    </ul>
+    <div class="shelf">
+      <a href="https://www.researchgate.net/publication/274021451_A_Conceptual_Framework_for_E-learning" class="book" target="_blank" rel="noopener" title="A Conceptual Framework for E-learning — IEEE International Conference on MOOC">
+        A Conceptual Framework for E-learning
+      </a>
+      <a href="https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages" class="book" target="_blank" rel="noopener" title="A Concept for Securing Data on Web-Pages — National Conference on Cyber Security">
+        A Concept for Securing Data on Web-Pages
+      </a>
+    </div>
   </section>
 
 </article>
@@ -208,5 +245,6 @@
 
   <script src="assets/js/theme.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/resume-3d.js" defer></script>
 </body>
 </html>

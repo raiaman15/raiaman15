@@ -26,6 +26,9 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/print.css">
+  {% if page == 'resume' %}
+  <link rel="stylesheet" href="assets/css/resume-3d.css">
+  {% endif %}
 
   <!-- JSON-LD: schema.org/Person -->
   <script type="application/ld+json">
@@ -85,5 +88,8 @@
 
   <script src="assets/js/theme.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
+  {% if page == 'resume' %}
+  <script src="assets/js/resume-3d.js" defer></script>
+  {% endif %}
 </body>
 </html>
