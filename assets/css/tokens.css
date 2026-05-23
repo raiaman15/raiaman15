@@ -1,0 +1,99 @@
+/* Design tokens — "Warm Notebook" palette + typography + motion */
+
+:root {
+  /* === Color (light) === */
+  --bg: #FAF7F0;
+  --fg: #1A1815;
+  --ink-light: #6B6660;
+  --accent: #D97757;
+  --accent-fg: #FFFFFF;
+  --link: #2563EB;
+  --link-visited: #6D28D9;
+  --highlight: #FFF3A3;
+  --muted: #E8E2D5;
+  --border: #D8D0BE;
+  --card: #FFFFFF;
+  --destructive: #DC2626;
+
+  /* === Typography === */
+  --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+
+  --fs-xs: 0.75rem;     /* 12 */
+  --fs-sm: 0.875rem;    /* 14 */
+  --fs-base: 1rem;      /* 16 */
+  --fs-md: 1.125rem;    /* 18 */
+  --fs-lg: 1.5rem;      /* 24 */
+  --fs-xl: 2rem;        /* 32 */
+  --fs-2xl: 3rem;       /* 48 */
+  --fs-3xl: 4.5rem;     /* 72 */
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-base: 1.6;
+
+  /* === Space (4/8 scale) === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* === Layout === */
+  --container: min(1100px, 92vw);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-soft: 0 2px 4px rgba(26, 24, 21, 0.05),
+                 0 8px 24px rgba(26, 24, 21, 0.06);
+  --shadow-lift: 0 4px 8px rgba(26, 24, 21, 0.08),
+                 0 16px 32px rgba(26, 24, 21, 0.10);
+
+  /* === Motion === */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-draw: 1200ms;
+}
+
+/* === Dark theme === */
+[data-theme="dark"] {
+  --bg: #15110D;
+  --fg: #F2EBE0;
+  --ink-light: #9C958A;
+  --accent: #E58A6E;
+  --accent-fg: #15110D;
+  --link: #7AA2F7;
+  --link-visited: #A78BFA;
+  --highlight: #5C4F1A;
+  --muted: #2A2620;
+  --border: #3A332B;
+  --card: #1F1A14;
+  --destructive: #F87171;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110D;
+    --fg: #F2EBE0;
+    --ink-light: #9C958A;
+    --accent: #E58A6E;
+    --accent-fg: #15110D;
+    --link: #7AA2F7;
+    --link-visited: #A78BFA;
+    --highlight: #5C4F1A;
+    --muted: #2A2620;
+    --border: #3A332B;
+    --card: #1F1A14;
+    --destructive: #F87171;
+  }
+}

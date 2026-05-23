@@ -1,0 +1,111 @@
+{% extends "base.html.jinja" %}
+
+{% block content %}
+<article class="resume-print container" style="padding-block: var(--space-12);">
+
+  <header>
+    <h1>{{ resume.name }}</h1>
+    <div class="contact-line">
+      {{ resume.contact.location }} ·
+      <a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a>
+      {% if resume.contact.phone %}· {{ resume.contact.phone }}{% endif %}
+      <br>
+      {% for link in resume.contact.links %}
+        <a href="{{ link.url }}">{{ link.label }}</a>{% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="print-hide" style="text-align: center; margin-block: var(--space-6);">
+      <button class="btn" type="button" onclick="window.print()">Download PDF</button>
+      <a class="btn outline" href="data/resume.json">resume.json</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>{{ resume.summary }}</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    {% for group in resume.skills %}
+    <div class="skills-line">
+      <strong>{{ group.group }}:</strong>
+      {{ group['items'] | join(' · ') }}
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+    {% for role in resume.experience %}
+    <div class="timeline-entry">
+      <h3>{{ role.title }} — {{ role.company }}</h3>
+      <div class="role-meta">{{ role.location }} · {{ role.start }} → {{ role.end }}</div>
+      <ul>
+        {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  {% if resume.consulting %}
+  <section>
+    <h2>Consulting Experience</h2>
+    {% for role in resume.consulting %}
+    <div class="timeline-entry">
+      <h3>{{ role.title }} — {{ role.company }}</h3>
+      <div class="role-meta">{{ role.location }} · {{ role.start }} → {{ role.end }}</div>
+      <ul>
+        {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if resume.freelance %}
+  <section>
+    <h2>Freelance Experience</h2>
+    {% for role in resume.freelance %}
+    <div class="timeline-entry">
+      <h3>{{ role.title }}</h3>
+      <div class="role-meta">{{ role.location }} · {{ role.start }} → {{ role.end }}</div>
+      <ul>
+        {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Education</h2>
+    {% for ed in resume.education %}
+    <div class="timeline-entry">
+      <h3>{{ ed.credential }} — {{ ed.institution }}</h3>
+      <div class="role-meta">{{ ed.location }} · {{ ed.end }}{% if ed.honors is defined and ed.honors %} · {{ ed.honors }}{% endif %}</div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Awards</h2>
+    <ul>
+      {% for award in resume.awards %}
+      <li><strong>{{ award.title }}</strong> — {{ award.from }}{% if award.note is defined and award.note %} · {{ award.note }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <ul>
+      {% for pub in resume.publications %}
+      <li><a href="{{ pub.url }}">{{ pub.title }}</a> — {{ pub.venue }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+</article>
+{% endblock %}
