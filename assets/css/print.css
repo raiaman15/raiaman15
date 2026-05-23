@@ -1,0 +1,91 @@
+/* === @media print: strip notebook aesthetic, produce ATS-friendly resume === */
+@media print {
+  @page {
+    size: A4;
+    margin: 1.2cm 1.4cm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    font-family: "Inter", Arial, sans-serif !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Hide everything except the resume content */
+  .site-header,
+  .site-footer,
+  .scroll-cue,
+  .theme-toggle,
+  .print-hide,
+  nav.site-nav,
+  .annotation,
+  .underline,
+  .skip-link {
+    display: none !important;
+  }
+
+  main, .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Resume layout */
+  .resume-print h1 {
+    font-size: 22pt !important;
+    font-family: "Inter", Arial, sans-serif !important;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0;
+    margin-bottom: 4pt;
+  }
+  .resume-print .contact-line {
+    text-align: center;
+    font-size: 9.5pt;
+    color: #000;
+    margin-bottom: 12pt;
+  }
+  .resume-print h2 {
+    font-size: 12pt !important;
+    font-family: "Inter", Arial, sans-serif !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid #000;
+    margin-top: 10pt;
+    margin-bottom: 6pt;
+    padding-bottom: 2pt;
+  }
+  .resume-print h3 {
+    font-size: 10.5pt !important;
+    font-family: "Inter", Arial, sans-serif !important;
+    font-weight: 600;
+    margin-bottom: 0;
+  }
+  .resume-print .role-meta {
+    font-size: 9.5pt;
+    color: #333;
+    margin-bottom: 3pt;
+  }
+  .resume-print ul {
+    padding-left: 16pt;
+    margin-block: 4pt 8pt;
+  }
+  .resume-print li {
+    margin-bottom: 2pt;
+  }
+  .resume-print a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+  .resume-print .skills-line {
+    margin-block-end: 4pt;
+  }
+  .timeline::before, .timeline-entry::before { display: none !important; }
+  .timeline, .timeline-entry { padding: 0 !important; }
+  /* Avoid awkward page breaks inside roles */
+  .timeline-entry, .resume-print section { page-break-inside: avoid; }
+}
