@@ -1,43 +1,35 @@
-/* === Entrance reveal: section fades up on scroll === */
+/* Reveal-on-scroll classes used with IntersectionObserver / GSAP fallback */
+
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity var(--dur-slow) var(--ease-out),
-              transform var(--dur-slow) var(--ease-out);
+  transform: translateY(28px);
+  transition: opacity 800ms var(--ease-out),
+              transform 800ms var(--ease-out);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Stagger children with --i custom property (0, 1, 2, ...) */
 .stagger > * {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--dur-base) var(--ease-out),
-              transform var(--dur-base) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 50ms);
+  transform: translateY(16px);
+  transition: opacity 500ms var(--ease-out),
+              transform 500ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
 }
-.stagger.is-visible > * {
-  opacity: 1;
-  transform: translateY(0);
+.stagger.is-visible > * { opacity: 1; transform: translateY(0); }
+
+/* Text-scramble container retains layout */
+.scramble {
+  display: inline-block;
+  min-height: 1em;
 }
 
-/* Annotation entrance: fade + slight rotate */
-.annotation.reveal { transform: translateY(4px) rotate(0deg); }
-.annotation.reveal.is-visible { transform: translateY(0) rotate(-1.5deg); }
-
-/* Reduced motion: strip animations, keep content visible */
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .stagger > *,
-  .annotation.reveal {
+  .reveal, .stagger > * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-  .section-title .underline path {
-    animation: none !important;
-    stroke-dashoffset: 0 !important;
   }
 }

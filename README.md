@@ -1,19 +1,21 @@
-### Hi, I'm Aman Rai
+### Aman Rai
 
-Staff ML Engineer & Senior Python Developer. 7+ years across backend, data engineering, and ML — building scalable infrastructure and shipping end-to-end products.
+**Staff ML Engineer & Senior Python Developer.** 7+ years across backend, ML infrastructure, and full-stack — with focused interest in where LLMs meet real products.
 
-**Now** · Building ML infrastructure and data analytics platforms.
+`Python` · `LLMs · RAG · Agents` · `Full-Stack` · `UI / UX`
 
-#### A few things I've built
-- 🛰️ **[Claude Code Mobile](https://github.com/raiaman15/claude-code-mobile)** — drive Claude Code from your phone
-- 🔍 **[GeoSearchEngine](https://github.com/raiaman15/GeoSearchEngine)** — a Laravel-based search engine
+> _Currently building ML infrastructure and data analytics platforms — and shipping AI capabilities to existing products via prompt engineering and LLMs._
+
+#### What I've built lately
+- 🛰️ **[Claude Code Mobile](https://github.com/raiaman15/claude-code-mobile)** — drive Claude Code from a phone
+- 🔍 **[GeoSearchEngine](https://github.com/raiaman15/GeoSearchEngine)** — Laravel search engine
 - 📊 Data pipelines, ML systems, and exploratory analyses across telecom, energy, healthcare
 
 #### Find me
-[Portfolio](https://raiaman15.github.io) · [LinkedIn](https://linkedin.com/in/raiaman15) · [ResearchGate](https://researchgate.net/profile/Aman_Rai10) · raiaman15@gmail.com
+[**Portfolio →**](https://raiaman15.github.io) · [LinkedIn](https://linkedin.com/in/raiaman15) · [ResearchGate](https://researchgate.net/profile/Aman_Rai10) · `raiaman15@gmail.com`
 
 <br>
 
 <p align="center">
-  <img alt="raiaman15's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=raiaman15&show_icons=true&theme=gruvbox_light&hide_border=true&bg_color=FAF7F0&title_color=D97757&icon_color=D97757&text_color=1A1815" />
+  <img alt="raiaman15's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=raiaman15&show_icons=true&theme=transparent&hide_border=true&title_color=22D3EE&icon_color=22D3EE&text_color=A8A8A2" />
 </p>

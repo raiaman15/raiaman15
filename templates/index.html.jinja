@@ -2,110 +2,198 @@
 
 {% block content %}
 
-{% include "partials/hero.html.jinja" %}
-
-<section class="section container" id="story">
-  <h2 class="section-title reveal">
-    Story
-    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2,8 Q60,2 120,7 T198,5" />
-    </svg>
-  </h2>
-  {% for paragraph in resume.story %}
-  <p class="reveal">{{ paragraph }}</p>
-  {% endfor %}
-</section>
-
-<section class="section container" id="work">
-  <h2 class="section-title reveal">
-    Work
-    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2,8 Q60,2 120,7 T198,5" />
-    </svg>
-  </h2>
-  <div class="timeline">
-    {% for entry in resume.experience %}
-      {% with entry=entry %}{% include "partials/timeline-entry.html.jinja" %}{% endwith %}
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section container" id="consulting">
-  <h2 class="section-title reveal">
-    Consulting & Freelance
-    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2,8 Q60,2 120,7 T198,5" />
-    </svg>
-  </h2>
-  <div class="timeline">
-    {% for entry in resume.consulting + resume.freelance %}
-      {% with entry=entry %}{% include "partials/timeline-entry.html.jinja" %}{% endwith %}
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section container" id="projects">
-  <h2 class="section-title reveal">
-    Projects
-    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2,8 Q60,2 120,7 T198,5" />
-    </svg>
-  </h2>
-  <div class="project-grid">
-    {% for project in projects %}
-      {% with project=project %}{% include "partials/polaroid-card.html.jinja" %}{% endwith %}
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section container" id="writing">
-  <h2 class="section-title reveal">
-    Writing
-    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2,8 Q60,2 120,7 T198,5" />
-    </svg>
-  </h2>
-  <ul style="list-style: none; padding: 0;">
-    {% for pub in writing.publications %}
-    <li class="reveal" style="margin-bottom: var(--space-4);">
-      <a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>
-      <div style="font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-light);">{{ pub.venue }} · {{ pub.year }}</div>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-
-<section class="section container" id="skills">
-  <h2 class="section-title reveal">
-    Skills
-    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2,8 Q60,2 120,7 T198,5" />
-    </svg>
-  </h2>
-  {% for group in resume.skills %}
-  <div class="skills-group reveal">
-    <h4>{{ group.group }}</h4>
-    <div class="tags">
-      {% for item in group['items'] %}<span class="tag">{{ item }}</span>{% endfor %}
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow reveal">
+      STAFF &middot; ML &middot; ENG <span class="dot">&#9679;</span> SHIPPING SINCE 2017
+    </div>
+    <h1 class="reveal">
+      {{ resume.name }}<br>
+      <em>builds with intent.</em>
+    </h1>
+    <p class="subtitle">
+      <span data-scramble='["Backend, ML infrastructure, full-stack — and the seam where LLMs meet real products.", "Python at scale. Prompt engineering. RAG. Agents. Evals.", "A builder who treats UI / UX as a system, not a layer.", "Researcher, engineer, designer — in that quiet order."]'>Backend, ML infrastructure, full-stack &#8212; and the seam where LLMs meet real products.</span>
+    </p>
+    <div class="badges">
+      <span class="badge">Python</span>
+      <span class="badge">LLMs &middot; RAG &middot; Agents</span>
+      <span class="badge">Full-Stack</span>
+      <span class="badge">UI / UX</span>
+      <span class="badge">Staff Level</span>
+    </div>
+    <div style="margin-top: var(--space-12); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+      <a href="resume.html" class="magnet">View resume <span class="arrow">&#8594;</span></a>
+      <a href="mailto:{{ resume.contact.email }}" class="magnet outline">Get in touch <span class="arrow">&#8594;</span></a>
     </div>
   </div>
-  {% endfor %}
+  <div class="scroll-cue">scroll</div>
 </section>
 
-<section class="section container" id="contact">
-  <h2 class="section-title reveal">
-    Contact
-    <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2,8 Q60,2 120,7 T198,5" />
-    </svg>
-  </h2>
-  <p class="hand reveal" style="font-family: var(--font-hand); font-size: var(--fs-2xl); color: var(--accent);">let's talk →</p>
-  <ul style="list-style: none; padding: 0; margin-top: var(--space-6);">
-    <li><a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a></li>
-    {% for link in resume.contact.links %}
-    <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a></li>
-    {% endfor %}
-  </ul>
+<!-- BENTO: NOW + AI EXPLORATION + WRITING preview -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">/ now</span>
+      <h2>What I&#8217;m <em>actually doing</em>, right now.</h2>
+    </div>
+
+    <div class="bento">
+      <!-- Now card (large) -->
+      <div class="bento-card span-8 glow reveal">
+        <span class="eyebrow">CURRENT ROLE</span>
+        <h3 style="font-size: clamp(1.75rem, 4vw, 2.5rem); margin-block: var(--space-4);">
+          {{ resume.experience[0].title }}<br>
+          <span style="color: var(--accent); font-style: italic;">@ {{ resume.experience[0].company }}</span>
+        </h3>
+        <p>{{ resume.now }}</p>
+        <p style="margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-faint);">
+          {{ resume.experience[0].start }} &#8594; present &middot; {{ resume.experience[0].location }}
+        </p>
+      </div>
+
+      <!-- AI exploration card (terminal feed) -->
+      <div class="bento-card span-4 reveal">
+        <span class="eyebrow" style="color: var(--accent-warm);">/ ai exploration</span>
+        <h3 style="margin-block: var(--space-4) var(--space-3);">Where my curiosity lives</h3>
+        <div class="ai-feed">
+          <div class="line accent">&gt; prompt-engineering --evals</div>
+          <div class="line muted">  // tighter system prompts, cheaper</div>
+          <div class="line accent">&gt; rag --hybrid-search</div>
+          <div class="line muted">  // semantic + bm25 reranking</div>
+          <div class="line warm">&gt; agents --tool-use</div>
+          <div class="line muted">  // production-grade reliability</div>
+          <div class="line accent">&gt; llm-ops --observability<span class="cursor"></span></div>
+        </div>
+      </div>
+
+      <!-- Story card (full width) -->
+      <div class="bento-card span-12 reveal">
+        <span class="eyebrow">/ story</span>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-block-start: var(--space-4);">
+          {% for paragraph in resume.story %}
+          <p style="font-family: var(--font-display); font-size: var(--fs-md); font-style: italic; color: var(--fg); line-height: 1.5;">{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE (clean editorial timeline) -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">/ experience</span>
+      <h2>A decade of <em>making the messy thing observable</em>.</h2>
+    </div>
+
+    <div class="timeline-v2 stagger">
+      {% for role in resume.experience + resume.consulting + resume.freelance %}
+      <div class="timeline-row" data-expanded="false">
+        <div class="when">{{ role.start }} &#8594; {{ role.end }}</div>
+        <div class="who">
+          <div class="role">{{ role.title }}</div>
+          <div class="company">{% if role.company is defined and role.company %}{{ role.company }}{% else %}Independent{% endif %}</div>
+        </div>
+        <div class="where">
+          {{ role.location }}
+          <button class="expand-toggle" type="button">+ Expand</button>
+        </div>
+        <div class="bullets">
+          <ul>
+            {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">/ projects</span>
+      <h2>Things I&#8217;ve <em>built and shipped</em>.</h2>
+      <p>A small selection &#8212; from agent tooling to data pipelines.</p>
+    </div>
+
+    <div class="project-grid stagger">
+      {% for project in projects %}
+      <a class="project-card" href="{{ project.url }}" target="_blank" rel="noopener">
+        <div class="year">{{ project.year }}</div>
+        <h3>{{ project.name }}</h3>
+        <div class="tagline">{{ project.tagline }}</div>
+        <p>{{ project.description }}</p>
+        <div class="stack">
+          {% for tech in project.stack %}<span class="tag">{{ tech }}</span>{% endfor %}
+        </div>
+        <div class="arrow">&#8599;</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">/ skills</span>
+      <h2>The <em>toolbox</em>.</h2>
+      <p>Grouped by where they sit in the stack &#8212; and what I actually reach for.</p>
+    </div>
+
+    <div class="skills-cloud-v2 stagger">
+      {% for group in resume.skills %}
+      <div class="skills-group-v2">
+        <div class="group-label">{{ group.group }}</div>
+        <div class="items">
+          {% for item in group['items'] %}<span class="skill-chip">{{ item }}</span>{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">/ writing</span>
+      <h2>Things I&#8217;ve <em>written down</em>.</h2>
+    </div>
+
+    <div class="writing-list stagger">
+      {% for pub in writing.publications %}
+      <a class="writing-row" href="{{ pub.url }}" target="_blank" rel="noopener">
+        <div class="year">{{ pub.year }}</div>
+        <div class="title">{{ pub.title }}</div>
+        <div class="venue">{{ pub.venue }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-block">
+  <div class="container-narrow">
+    <span class="eyebrow reveal">/ contact</span>
+    <h2 class="big reveal" style="margin-block-start: var(--space-6);">
+      Let&#8217;s build something<br>
+      <em>that actually ships.</em>
+    </h2>
+    <div class="actions reveal">
+      <a href="mailto:{{ resume.contact.email }}" class="magnet">{{ resume.contact.email }} <span class="arrow">&#8594;</span></a>
+      {% for link in resume.contact.links %}
+      <a href="{{ link.url }}" class="magnet outline" target="_blank" rel="noopener">{{ link.label }} <span class="arrow">&#8599;</span></a>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
 {% endblock %}

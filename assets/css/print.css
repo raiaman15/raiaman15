@@ -248,4 +248,15 @@
     flex: none !important;
     margin-bottom: 2pt;
   }
+
+  /* Strip v2 chrome for print */
+  .neural-bg, .scroll-cue, .magnet, .badge, .bento, .ai-feed, .scramble {
+    display: none !important;
+  }
+  .timeline-row[data-expanded] .bullets {
+    max-height: none !important;
+    opacity: 1 !important;
+    margin-block-start: 4pt !important;
+  }
+  .site-footer { display: none !important; }
 }

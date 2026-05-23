@@ -1,8 +1,13 @@
 {% extends "base.html.jinja" %}
 {% block content %}
-<section class="hero container" style="text-align: center;">
-  <h1>404</h1>
-  <p class="hand" style="font-family: var(--font-hand); font-size: var(--fs-2xl); color: var(--accent);">page slipped out of the notebook</p>
-  <p style="margin-top: var(--space-6);"><a class="btn" href="./">← back to start</a></p>
+<section class="hero" style="text-align: center;">
+  <div class="container">
+    <div class="eyebrow">/ 404</div>
+    <h1 style="font-size: clamp(6rem, 25vw, 12rem); margin-block: var(--space-6);"><em>404</em></h1>
+    <p class="subtitle">This page exists in latent space but not in our index.</p>
+    <div style="margin-top: var(--space-12); display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center;">
+      <a href="./" class="magnet">Back to start <span class="arrow">&#8594;</span></a>
+    </div>
+  </div>
 </section>
 {% endblock %}
