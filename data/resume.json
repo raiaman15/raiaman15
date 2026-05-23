@@ -1,0 +1,39 @@
+{
+  "name": "Aman Rai",
+  "tagline": "Staff ML Engineer & Senior Python Developer",
+  "summary": "Developer and Data Processing enthusiast building intelligent systems.",
+  "contact": {
+    "email": "raiaman15@gmail.com",
+    "location": "Noida, India",
+    "links": [
+      {"label": "LinkedIn", "url": "https://linkedin.com/in/raiaman15"},
+      {"label": "GitHub", "url": "https://github.com/raiaman15"}
+    ]
+  },
+  "skills": [
+    {"group": "Languages", "items": ["Python", "SQL"]}
+  ],
+  "experience": [
+    {
+      "company": "Acquia",
+      "title": "Staff Machine Learning Engineer",
+      "location": "Maharashtra, India",
+      "start": "2022-05",
+      "end": "present",
+      "bullets": ["Built and maintained ML systems at scale."]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Liverpool John Moores University",
+      "credential": "M.Sc. Data Science",
+      "location": "Liverpool, UK",
+      "end": "2020-06",
+      "honors": "Distinction"
+    }
+  ],
+  "publications": [],
+  "awards": [],
+  "consulting": [],
+  "freelance": []
+}
