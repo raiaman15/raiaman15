@@ -4,9 +4,10 @@
   "now": "Building scalable ML infrastructure and data analytics platforms.",
   "summary": "Developer and Data Processing enthusiast with 7+ years of full-time experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.",
   "story": [
-    "I started at Infosys solving fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.",
-    "Today I work on ML infrastructure and data-analytics platforms at staff level. Along the way I've published research, mentored interns, freelanced for NGOs, and consulted across renewable energy and healthcare.",
-    "I'm a builder first and a researcher second — but I try not to ship either without the other."
+    "I started at Infosys solving Fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.",
+    "Today I work at staff level on ML infrastructure and data analytics platforms — and I increasingly spend my time at the seam where LLMs meet real products: prompt engineering, RAG, agentic systems, and the unglamorous evals that make any of it ship.",
+    "Along the way I've published research, mentored interns, freelanced for NGOs, consulted across renewable energy and healthcare, and built full-stack products end to end — front of stack to back, design to deploy.",
+    "I'm a builder first and a researcher second. UI/UX is not a separate hat for me — it's how I think about every system I touch."
   ],
   "contact": {
     "email": "raiaman15@gmail.com",
@@ -19,12 +20,14 @@
     ]
   },
   "skills": [
-    { "group": "Languages", "items": ["Python", "SQL", "JavaScript", "HTML", "CSS"] },
-    { "group": "Frameworks", "items": ["Django", "REST API", "ORM", "Microservices"] },
-    { "group": "Data & ML", "items": ["NumPy", "Pandas", "Seaborn", "Plotly", "SciPy", "TensorFlow", "PySpark", "Machine Learning", "Big Data Engineering"] },
+    { "group": "Languages", "items": ["Python", "TypeScript", "JavaScript", "SQL"] },
+    { "group": "AI & LLMs", "items": ["Prompt Engineering", "LLMs", "RAG", "Agentic Systems", "OpenAI / Anthropic APIs", "Evals"] },
+    { "group": "Frontend & Design", "items": ["React", "HTML", "CSS", "UI / UX", "Design Systems", "Accessibility", "Information Architecture"] },
+    { "group": "Backend & Frameworks", "items": ["Django", "REST API", "GraphQL", "ORM", "Microservices", "Node.js"] },
+    { "group": "Data & ML", "items": ["NumPy", "Pandas", "Plotly", "SciPy", "TensorFlow", "PySpark", "Machine Learning", "Big Data Engineering"] },
     { "group": "Databases", "items": ["PostgreSQL", "MySQL", "InfluxDB"] },
-    { "group": "Cloud & Ops", "items": ["AWS", "CI/CD", "SDLC", "Agile"] },
-    { "group": "Practices", "items": ["Web Crawling", "Scripting", "Analytics", "Code Review", "TDD"] }
+    { "group": "Cloud & Ops", "items": ["AWS", "CI/CD", "Docker", "GitHub Actions"] },
+    { "group": "Practices", "items": ["TDD", "Agile", "Code Review", "Web Crawling", "Analytics"] }
   ],
   "experience": [
     {

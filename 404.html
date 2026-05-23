@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aman Rai — Staff ML Engineer & Senior Python Developer</title>
   <meta name="description" content="Developer and Data Processing enthusiast with 7+ years of full-time experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.">
+  <meta name="theme-color" content="#0A0A0B">
   <link rel="canonical" href="https://raiaman15.github.io/">
 
   <!-- OpenGraph / Twitter -->
@@ -15,10 +16,10 @@
   <meta property="og:image" content="https://raiaman15.github.io/assets/img/og-image.svg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts -->
+  <!-- Fonts: Fraunces (display variable), Geist (body), Geist Mono, Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap">
 
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -43,37 +44,54 @@
     "alumniOf": [
 { "@type": "EducationalOrganization", "name": "Liverpool John Moores University" },{ "@type": "EducationalOrganization", "name": "IIIT Bangalore" },{ "@type": "EducationalOrganization", "name": "AKGEC" }    ],
     "knowsAbout": [
-"Python","SQL","JavaScript","HTML","CSS","Django","REST API","ORM","Microservices","NumPy","Pandas","Seaborn","Plotly","SciPy","TensorFlow","PySpark","Machine Learning","Big Data Engineering","PostgreSQL","MySQL","InfluxDB","AWS","CI/CD","SDLC","Agile","Web Crawling","Scripting","Analytics","Code Review","TDD"    ]
+"Python","TypeScript","JavaScript","SQL","Prompt Engineering","LLMs","RAG","Agentic Systems","OpenAI / Anthropic APIs","Evals","React","HTML","CSS","UI / UX","Design Systems","Accessibility","Information Architecture","Django","REST API","GraphQL","ORM","Microservices","Node.js","NumPy","Pandas","Plotly","SciPy","TensorFlow","PySpark","Machine Learning","Big Data Engineering","PostgreSQL","MySQL","InfluxDB","AWS","CI/CD","Docker","GitHub Actions","TDD","Agile","Code Review","Web Crawling","Analytics"    ]
   }
   </script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
+
   <header class="site-header print-hide">
     <div class="container">
-      <a class="brand" href="./">Aman Rai</a>
+      <a class="brand" href="./">Aman Rai <span style="opacity:0.5">/</span> raiaman15</a>
       <nav class="site-nav">
-<a href="./">Home</a><a href="resume.html">Resume</a>        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>◐</button>
+<a href="./">Home</a><a href="resume.html">Resume</a>        <a href="data/resume.json">JSON</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" data-theme-toggle>&#9680;</button>
       </nav>
     </div>
   </header>
 
   <main id="main">
-<section class="hero container" style="text-align: center;">
-  <h1>404</h1>
-  <p class="hand" style="font-family: var(--font-hand); font-size: var(--fs-2xl); color: var(--accent);">page slipped out of the notebook</p>
-  <p style="margin-top: var(--space-6);"><a class="btn" href="./">← back to start</a></p>
+<section class="hero" style="text-align: center;">
+  <div class="container">
+    <div class="eyebrow">/ 404</div>
+    <h1 style="font-size: clamp(6rem, 25vw, 12rem); margin-block: var(--space-6);"><em>404</em></h1>
+    <p class="subtitle">This page exists in latent space but not in our index.</p>
+    <div style="margin-top: var(--space-12); display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center;">
+      <a href="./" class="magnet">Back to start <span class="arrow">&#8594;</span></a>
+    </div>
+  </div>
 </section>
   </main>
 
   <footer class="site-footer print-hide">
-    <div class="container" style="padding-block: var(--space-12); color: var(--ink-light); font-family: var(--font-mono); font-size: var(--fs-xs);">
-      © 2026 Aman Rai · built with Python + Jinja2 · <a href="data/resume.json">resume.json</a>
+    <div class="container">
+      <div>&#169; 2026 Aman Rai &middot; Built with Python &middot; Jinja2 &middot; GSAP &middot; Lenis</div>
+      <div>
+        <a href="data/resume.json">resume.json</a> &middot;
+        <a href="llms.txt">llms.txt</a> &middot;
+        <a href="https://github.com/raiaman15">GitHub</a>
+      </div>
     </div>
   </footer>
 
+  <!-- GSAP + Lenis (smooth scroll & scroll-driven motion) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
   <script src="assets/js/theme.js" defer></script>
-  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/portfolio-v2.js" defer></script>
 </body>
 </html>

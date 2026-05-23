@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   <meta name="description" content="{{ resume.summary }}">
+  <meta name="theme-color" content="#0A0A0B">
   <link rel="canonical" href="{{ site_url }}/{% if page == 'home' %}{% elif page == 'resume' %}resume.html{% endif %}">
 
   <!-- OpenGraph / Twitter -->
@@ -15,10 +16,10 @@
   <meta property="og:image" content="{{ site_url }}/assets/img/og-image.svg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts -->
+  <!-- Fonts: Fraunces (display variable), Geist (body), Geist Mono, Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap">
 
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -65,13 +66,16 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
+  {% if page == 'home' %}<canvas id="neural-bg" class="neural-bg print-hide" aria-hidden="true"></canvas>{% endif %}
+
   <header class="site-header print-hide">
     <div class="container">
-      <a class="brand" href="./">{{ resume.name }}</a>
+      <a class="brand" href="./">{{ resume.name }} <span style="opacity:0.5">/</span> raiaman15</a>
       <nav class="site-nav">
         {% if page != 'home' %}<a href="./">Home</a>{% endif %}
         {% if page != 'resume' %}<a href="resume.html">Resume</a>{% endif %}
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>◐</button>
+        <a href="data/resume.json">JSON</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" data-theme-toggle>&#9680;</button>
       </nav>
     </div>
   </header>
@@ -81,13 +85,23 @@
   </main>
 
   <footer class="site-footer print-hide">
-    <div class="container" style="padding-block: var(--space-12); color: var(--ink-light); font-family: var(--font-mono); font-size: var(--fs-xs);">
-      © {{ build_year }} {{ resume.name }} · built with Python + Jinja2 · <a href="data/resume.json">resume.json</a>
+    <div class="container">
+      <div>&#169; {{ build_year }} {{ resume.name }} &middot; Built with Python &middot; Jinja2 &middot; GSAP &middot; Lenis</div>
+      <div>
+        <a href="data/resume.json">resume.json</a> &middot;
+        <a href="llms.txt">llms.txt</a> &middot;
+        <a href="https://github.com/raiaman15">GitHub</a>
+      </div>
     </div>
   </footer>
 
+  <!-- GSAP + Lenis (smooth scroll & scroll-driven motion) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
   <script src="assets/js/theme.js" defer></script>
-  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/portfolio-v2.js" defer></script>
   {% if page == 'resume' %}
   <script src="assets/js/resume-3d.js" defer></script>
   {% endif %}
