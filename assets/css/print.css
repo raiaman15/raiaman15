@@ -36,8 +36,9 @@
     display: none !important;
   }
 
-  /* Hero visuals — pure decoration, hide on print */
-  .hero-visual, .visual-aura { display: none !important; }
+  /* Hero visuals + decorative characters — hide on print */
+  .hero-visual, .visual-aura, .now-character { display: none !important; }
+  .now-card { display: block !important; }
 
   main, .container, .resume-page {
     max-width: 100% !important;
