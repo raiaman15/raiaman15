@@ -727,3 +727,215 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* ============================================================
+   MOBILE RESPONSIVENESS PASS
+   Mobile-first calibration overriding desktop defaults where
+   the v2 layout was too dense / cramped on small viewports.
+   ============================================================ */
+
+/* === Brand & nav: collapse handle + JSON link on small screens === */
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.site-header .brand-sep { opacity: 0.4; }
+.site-header .brand-name { font-weight: 500; }
+.site-header .brand-handle { color: var(--ink-light); }
+
+@media (max-width: 640px) {
+  .site-header .container { padding-block: var(--space-2); padding-inline: var(--space-4); }
+  .site-header .brand-sep,
+  .site-header .brand-handle,
+  .site-header nav .nav-json { display: none; }
+  .site-header nav { gap: var(--space-2); }
+  .site-header nav a,
+  .site-header nav button { padding: 6px 10px; font-size: 11px; }
+  .theme-toggle { width: 30px; height: 30px; }
+}
+
+/* === Hero: tighter type scale + padding + stack order === */
+@media (max-width: 1080px) {
+  .hero { padding-block: var(--space-24) var(--space-12); }
+  /* keep visual ABOVE text but smaller */
+  .hero-visual { max-width: 380px; }
+}
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-16) var(--space-12);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 11vw, 5rem);
+    line-height: 0.98;
+  }
+  .hero .subtitle {
+    font-size: 1rem;
+    margin-block: var(--space-6);
+    min-height: 5em; /* room for the scramble across multiple lines */
+  }
+  .hero .eyebrow { margin-bottom: var(--space-4); font-size: 10px; letter-spacing: 0.16em; }
+  .hero .badges { gap: 6px; margin-block-start: var(--space-6); }
+  .hero .badge { padding: 4px 10px; font-size: 10px; }
+  .hero-grid { gap: var(--space-8); }
+  .hero-visual { max-width: 280px; }
+  .hero-visual .visual-aura { filter: blur(36px); }
+  .hero-visual .visual-floor { height: 18px; bottom: 6%; }
+  .scroll-cue { bottom: var(--space-6); font-size: 10px; }
+  .scroll-cue::after { height: 28px; }
+}
+@media (max-width: 420px) {
+  .hero-visual { max-width: 220px; }
+}
+
+/* === Hero CTA: stack full-width on tiny screens === */
+.hero-cta {
+  margin-top: var(--space-12);
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .hero-cta { flex-direction: column; align-items: stretch; gap: var(--space-2); margin-top: var(--space-8); }
+  .hero-cta .magnet { justify-content: center; width: 100%; }
+}
+
+/* === Section padding: tighter on mobile === */
+@media (max-width: 640px) {
+  .section { padding-block: var(--space-16); }
+  .section-header { margin-block-end: var(--space-8); }
+  .section-header p { font-size: var(--fs-base); }
+}
+
+/* === Bento: cleaner stack + tighter gaps === */
+@media (max-width: 640px) {
+  .bento { gap: var(--space-3); padding-block: var(--space-6); }
+  .bento-card { padding: var(--space-5); border-radius: var(--radius-md); }
+  .bento-card h3 { font-size: 1.5rem; }
+}
+
+/* === Story-grid: 2-col on desktop, single on mobile === */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  margin-block-start: var(--space-4);
+}
+.story-grid p {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  color: var(--fg);
+  line-height: 1.5;
+  max-width: none;
+}
+@media (max-width: 720px) {
+  .story-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .story-grid p { font-size: 1.05rem; }
+}
+
+/* === Now-card character: corner decoration on mobile === */
+@media (max-width: 720px) {
+  .now-card {
+    grid-template-columns: 1fr;
+    grid-template-areas: "content" "character";
+    position: relative;
+    padding-right: var(--space-5);
+  }
+  .now-card .now-content { grid-area: content; padding-right: 100px; }
+  .now-card .now-character {
+    grid-area: character;
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 96px;
+    height: 96px;
+    margin: 0;
+    opacity: 0.92;
+  }
+  .now-card h3 { font-size: 1.5rem !important; }
+}
+@media (max-width: 420px) {
+  .now-card .now-content { padding-right: 70px; }
+  .now-card .now-character { width: 64px; height: 64px; top: var(--space-3); right: var(--space-3); }
+}
+
+/* === Timeline: keep expand button visible on mobile (was hidden via .where) === */
+.timeline-row .where {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.timeline-row .where .loc { white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .timeline-row {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-4);
+  }
+  .timeline-row .when { grid-column: 1 / -1; font-size: 10px; }
+  .timeline-row .who .role { font-size: 1.05rem; line-height: 1.25; }
+  .timeline-row .who .company { font-size: 11px; }
+  /* show the .where wrapper (button), hide just the location text */
+  .timeline-row .where { font-size: 10px; gap: var(--space-2); }
+  .timeline-row .where .loc { display: none; }
+  .timeline-row .expand-toggle { font-size: 10px; padding: 3px 8px; }
+  .timeline-row .bullets { grid-column: 1 / -1; }
+  .timeline-row .bullets li { font-size: 13px; }
+}
+
+/* === Project grid: narrower minmax on mobile === */
+@media (max-width: 720px) {
+  .project-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .project-card { padding: var(--space-5); }
+  .project-card h3 { font-size: 1.35rem; }
+}
+
+/* === Skills cloud: narrower groups + tighter chips on mobile === */
+@media (max-width: 720px) {
+  .skills-cloud-v2 { grid-template-columns: 1fr; gap: var(--space-5); }
+  .skills-group-v2 .skill-chip { font-size: 12px; padding: 4px 10px; }
+  .skills-group-v2 .group-label { font-size: 10px; }
+}
+
+/* === Writing list: stack 3-col on mobile === */
+@media (max-width: 720px) {
+  .writing-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+  }
+  .writing-row .year { font-size: 12px; }
+  .writing-row .title { font-size: 1rem; }
+  .writing-row .venue { font-size: 10px; }
+}
+
+/* === Contact block: tighter big headline + stacked actions === */
+@media (max-width: 640px) {
+  .contact-block { padding-block: var(--space-16) var(--space-12); }
+  .contact-block .big { font-size: clamp(2rem, 9vw, 3rem); margin-block-end: var(--space-6); }
+  .contact-block .actions { flex-direction: column; align-items: stretch; gap: var(--space-2); margin-block-start: var(--space-6); }
+  .contact-block .actions .magnet { width: 100%; justify-content: center; }
+}
+
+/* === AI feed: tighter on mobile === */
+@media (max-width: 640px) {
+  .ai-feed { font-size: 12px; padding: var(--space-4); }
+}
+
+/* === Site footer: stack centered on mobile === */
+@media (max-width: 640px) {
+  .site-footer .container { flex-direction: column; gap: var(--space-3); text-align: center; }
+  .site-footer { padding-block: var(--space-6); font-size: 10px; }
+}
+
+/* === Container padding tweak: more room on very small === */
+@media (max-width: 420px) {
+  .container, .container-narrow { padding-inline: var(--space-4); }
+}

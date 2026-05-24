@@ -54,9 +54,9 @@
 <canvas id="neural-bg" class="neural-bg print-hide" aria-hidden="true"></canvas>
   <header class="site-header print-hide">
     <div class="container">
-      <a class="brand" href="./">Aman Rai <span style="opacity:0.5">/</span> raiaman15</a>
+      <a class="brand" href="./"><span class="brand-name">Aman Rai</span><span class="brand-sep">/</span><span class="brand-handle">raiaman15</span></a>
       <nav class="site-nav">
-<a href="resume.html">Resume</a>        <a href="data/resume.json">JSON</a>
+<a href="resume.html">Resume</a>        <a href="data/resume.json" class="nav-json">JSON</a>
         <button class="theme-toggle" type="button" aria-label="Toggle theme" data-theme-toggle>&#9680;</button>
       </nav>
     </div>
@@ -85,7 +85,7 @@
         <span class="badge">UI / UX</span>
         <span class="badge">Staff Level</span>
       </div>
-      <div style="margin-top: var(--space-12); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+      <div class="hero-cta">
         <a href="resume.html" class="magnet">View resume <span class="arrow">&#8594;</span></a>
         <a href="mailto:raiaman15@gmail.com" class="magnet outline">Get in touch <span class="arrow">&#8594;</span></a>
       </div>
@@ -143,11 +143,11 @@
       <!-- Story card (full width) -->
       <div class="bento-card span-12 reveal">
         <span class="eyebrow">/ story</span>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-block-start: var(--space-4);">
-          <p style="font-family: var(--font-display); font-size: var(--fs-md); font-style: italic; color: var(--fg); line-height: 1.5;">I started at Infosys solving Fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.</p>
-          <p style="font-family: var(--font-display); font-size: var(--fs-md); font-style: italic; color: var(--fg); line-height: 1.5;">Today I work at staff level on ML infrastructure and data analytics platforms — and I increasingly spend my time at the seam where LLMs meet real products: prompt engineering, RAG, agentic systems, and the unglamorous evals that make any of it ship.</p>
-          <p style="font-family: var(--font-display); font-size: var(--fs-md); font-style: italic; color: var(--fg); line-height: 1.5;">Along the way I've published research, mentored interns, freelanced for NGOs, consulted across renewable energy and healthcare, and built full-stack products end to end — front of stack to back, design to deploy.</p>
-          <p style="font-family: var(--font-display); font-size: var(--fs-md); font-style: italic; color: var(--fg); line-height: 1.5;">I'm a builder first and a researcher second. UI/UX is not a separate hat for me — it's how I think about every system I touch.</p>
+        <div class="story-grid">
+          <p>I started at Infosys solving Fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.</p>
+          <p>Today I work at staff level on ML infrastructure and data analytics platforms — and I increasingly spend my time at the seam where LLMs meet real products: prompt engineering, RAG, agentic systems, and the unglamorous evals that make any of it ship.</p>
+          <p>Along the way I've published research, mentored interns, freelanced for NGOs, consulted across renewable energy and healthcare, and built full-stack products end to end — front of stack to back, design to deploy.</p>
+          <p>I'm a builder first and a researcher second. UI/UX is not a separate hat for me — it's how I think about every system I touch.</p>
         </div>
       </div>
     </div>
@@ -170,7 +170,7 @@
           <div class="company">Acquia</div>
         </div>
         <div class="where">
-          Maharashtra, India
+          <span class="loc">Maharashtra, India</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">
@@ -185,7 +185,7 @@
           <div class="company">Oostelijke Onderneming LLP</div>
         </div>
         <div class="where">
-          Maharashtra, India
+          <span class="loc">Maharashtra, India</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">
@@ -200,7 +200,7 @@
           <div class="company">MontBit Technologies Limited</div>
         </div>
         <div class="where">
-          Vancouver, Canada
+          <span class="loc">Vancouver, Canada</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">
@@ -215,7 +215,7 @@
           <div class="company">Infosys Limited</div>
         </div>
         <div class="where">
-          Maharashtra, India
+          <span class="loc">Maharashtra, India</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">
@@ -230,7 +230,7 @@
           <div class="company">Prescinto Technologies Private Limited</div>
         </div>
         <div class="where">
-          Ahmedabad, India
+          <span class="loc">Ahmedabad, India</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">
@@ -245,7 +245,7 @@
           <div class="company">Sysbiome Technologies Private Limited</div>
         </div>
         <div class="where">
-          Noida, India
+          <span class="loc">Noida, India</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">
@@ -260,7 +260,7 @@
           <div class="company">Independent</div>
         </div>
         <div class="where">
-          Uttar Pradesh, India
+          <span class="loc">Uttar Pradesh, India</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">

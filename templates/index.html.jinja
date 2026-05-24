@@ -23,7 +23,7 @@
         <span class="badge">UI / UX</span>
         <span class="badge">Staff Level</span>
       </div>
-      <div style="margin-top: var(--space-12); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+      <div class="hero-cta">
         <a href="resume.html" class="magnet">View resume <span class="arrow">&#8594;</span></a>
         <a href="mailto:{{ resume.contact.email }}" class="magnet outline">Get in touch <span class="arrow">&#8594;</span></a>
       </div>
@@ -81,9 +81,9 @@
       <!-- Story card (full width) -->
       <div class="bento-card span-12 reveal">
         <span class="eyebrow">/ story</span>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-block-start: var(--space-4);">
+        <div class="story-grid">
           {% for paragraph in resume.story %}
-          <p style="font-family: var(--font-display); font-size: var(--fs-md); font-style: italic; color: var(--fg); line-height: 1.5;">{{ paragraph }}</p>
+          <p>{{ paragraph }}</p>
           {% endfor %}
         </div>
       </div>
@@ -108,7 +108,7 @@
           <div class="company">{% if role.company is defined and role.company %}{{ role.company }}{% else %}Independent{% endif %}</div>
         </div>
         <div class="where">
-          {{ role.location }}
+          <span class="loc">{{ role.location }}</span>
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">

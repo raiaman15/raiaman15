@@ -344,3 +344,88 @@
 @media (max-width: 720px) {
   .compact-role { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ============================================================
+   MOBILE RESPONSIVENESS PASS — Resume v2
+   ============================================================ */
+
+/* === Resume hero: tighter type + contact on mobile === */
+@media (max-width: 640px) {
+  .resume-page { padding-block: var(--space-16) var(--space-8); }
+  .resume-hero { margin-block-end: var(--space-12); }
+  .resume-hero h1 {
+    font-size: clamp(2.2rem, 11vw, 4rem);
+    line-height: 1.0;
+  }
+  .resume-hero .subtitle { font-size: 1.05rem; margin-block-end: var(--space-6); }
+  .resume-hero .contact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    margin-block-end: var(--space-2);
+  }
+  .resume-hero .contact .sep { display: inline; }
+  .resume-hero .actions { flex-direction: column; gap: var(--space-2); margin-block-start: var(--space-6); }
+  .resume-hero .actions .magnet { width: 100%; justify-content: center; }
+}
+
+/* === Resume bento: stacks earlier on small viewports === */
+@media (max-width: 640px) {
+  .resume-bento { gap: var(--space-3); margin-block-end: var(--space-12); }
+  .resume-bento .bento-card { padding: var(--space-5) var(--space-5); }
+  .resume-bento .summary-card p { font-size: 1.05rem; }
+  .resume-bento .summary-card p::before { font-size: 2.2em; }
+  .resume-bento .now-card .role { font-size: 1.25rem; }
+}
+
+/* === Resume sections: tighter padding + smaller heading === */
+@media (max-width: 640px) {
+  .resume-section { padding-block: var(--space-8); }
+  .resume-section > .header { margin-block-end: var(--space-6); }
+  .resume-section > .header h2 { font-size: 1.5rem; }
+}
+
+/* === Experience rows: stack on mobile, tight bullets === */
+@media (max-width: 640px) {
+  .exp-row { padding-block: var(--space-4); gap: var(--space-2); }
+  .exp-row .when { font-size: 10px; }
+  .exp-row .body .role { font-size: 1.1rem; }
+  .exp-row .body .meta { font-size: 11px; }
+  .exp-row .body .meta .where { display: block; margin-inline-start: 0; margin-block-start: 2px; }
+  .exp-row .body li { font-size: 13px; line-height: 1.5; }
+}
+
+/* === Compact roles (consulting/freelance) — mobile === */
+@media (max-width: 640px) {
+  .compact-role { padding-block: var(--space-2); }
+  .compact-role .when { font-size: 10px; }
+  .compact-role .body .role { font-size: 1rem; }
+  .compact-role .body .summary { font-size: 13px; }
+}
+
+/* === Education grid: 1-col on small === */
+@media (max-width: 640px) {
+  .edu-grid { grid-template-columns: 1fr; gap: var(--space-3); }
+  .edu-card { padding: var(--space-4); }
+  .edu-card .credential { font-size: 1.1rem; }
+  .edu-card .institution { font-size: 10px; }
+  .edu-card .meta { font-size: 10px; }
+}
+
+/* === Awards list: 1-col on small (was minmax 300px) === */
+@media (max-width: 720px) {
+  .awards-list { grid-template-columns: 1fr; gap: var(--space-2); }
+  .award-card { padding: var(--space-3) var(--space-4); }
+  .award-card .title { font-size: 1rem; }
+  .award-card .from { font-size: 10px; }
+  .award-card .note { font-size: 12px; }
+}
+
+/* === Publications: tighter on mobile === */
+@media (max-width: 640px) {
+  .pub-row { padding: var(--space-3) var(--space-4); gap: var(--space-1); }
+  .pub-row .title { font-size: 1rem; }
+  .pub-row .venue { font-size: 10px; }
+}
