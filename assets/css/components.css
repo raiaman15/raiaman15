@@ -786,8 +786,9 @@
   .hero-visual { max-width: 280px; }
   .hero-visual .visual-aura { filter: blur(36px); }
   .hero-visual .visual-floor { height: 18px; bottom: 6%; }
-  .scroll-cue { bottom: var(--space-6); font-size: 10px; }
-  .scroll-cue::after { height: 28px; }
+  /* Scroll cue is a desktop affordance — on mobile it overlaps the
+     CTAs once the hero contracts to content-height. Hide it. */
+  .scroll-cue { display: none; }
 }
 @media (max-width: 420px) {
   .hero-visual { max-width: 220px; }
