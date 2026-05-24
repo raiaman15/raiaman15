@@ -36,6 +36,9 @@
     display: none !important;
   }
 
+  /* Hero visuals — pure decoration, hide on print */
+  .hero-visual, .visual-aura { display: none !important; }
+
   main, .container, .resume-page {
     max-width: 100% !important;
     padding: 0 !important;
