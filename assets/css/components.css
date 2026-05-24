@@ -173,8 +173,12 @@
   .hero-visual .visual-aura { animation: none !important; }
 }
 
-/* === Now-card — character (engineer mirrored) inside the bento card === */
-.now-card {
+/* === Now-card — character (engineer mirrored) inside the bento card ===
+   :has() scopes the 2-col grid to only the home-page variant (which has
+   the .now-character child). The resume's 'Currently' card reuses the
+   .now-card class but has no character — it stays as a normal stacking
+   bento-card. */
+.now-card:has(.now-character) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-6);
@@ -198,7 +202,7 @@
   will-change: transform;
 }
 @media (max-width: 720px) {
-  .now-card { grid-template-columns: 1fr; }
+  .now-card:has(.now-character) { grid-template-columns: 1fr; }
   .now-card .now-character {
     justify-self: end;
     width: 130px;
@@ -864,9 +868,11 @@
 }
 
 /* === Now-card on mobile: character becomes a clean corner glyph ===
-   (Override of the desktop .now-card { display: grid; ... } rule.) */
+   (Override of the desktop .now-card { display: grid; ... } rule.)
+   Scoped via :has() so the resume's text-only 'Currently' card is not
+   touched — it just lays out normally as a block-level bento-card. */
 @media (max-width: 720px) {
-  .now-card {
+  .now-card:has(.now-character) {
     display: block !important;
     position: relative;
   }
