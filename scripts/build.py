@@ -152,6 +152,11 @@ def build_site(repo_root: Path | None = None, output_dir: Path | None = None) ->
            _render(env, "404.html.jinja", ctx | {"page": "404"}), out)
     _write(output_dir, "sitemap.xml",
            _build_sitemap(["index.html", "resume.html"]), out)
+    # README.md is the GitHub profile card — generated from the same data
+    # so 'years_experience', skills, projects, etc. never drift between
+    # the site and the profile.
+    _write(output_dir, "README.md",
+           _render(env, "README.md.jinja", ctx | {"page": "readme"}), out)
 
     return out
 

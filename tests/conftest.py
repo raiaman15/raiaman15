@@ -22,6 +22,8 @@ def valid_resume() -> dict:
     return {
         "name": "Aman Rai",
         "tagline": "Staff ML Engineer & Senior Python Developer",
+        "years_experience": "10+",
+        "career_start_year": 2017,
         "summary": "Developer and Data Processing enthusiast.",
         "contact": {
             "email": "raiaman15@gmail.com",

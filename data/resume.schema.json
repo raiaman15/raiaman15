@@ -3,7 +3,8 @@
   "title": "Resume",
   "type": "object",
   "required": [
-    "name", "tagline", "summary", "contact", "skills",
+    "name", "tagline", "years_experience", "career_start_year",
+    "summary", "contact", "skills",
     "experience", "education", "publications", "awards",
     "consulting", "freelance"
   ],
@@ -11,6 +12,8 @@
   "properties": {
     "name": { "type": "string", "minLength": 1 },
     "tagline": { "type": "string", "minLength": 1 },
+    "years_experience": { "type": "string", "minLength": 1, "description": "e.g. '10+' — used everywhere experience-count copy appears" },
+    "career_start_year": { "type": "integer", "minimum": 1990, "maximum": 2099 },
     "now": { "type": "string" },
     "summary": { "type": "string", "minLength": 1 },
     "story": { "type": "array", "items": { "type": "string" } },

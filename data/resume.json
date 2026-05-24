@@ -1,8 +1,10 @@
 {
   "name": "Aman Rai",
   "tagline": "Staff ML Engineer & Senior Python Developer",
+  "years_experience": "10+",
+  "career_start_year": 2017,
   "now": "Building scalable ML infrastructure and data analytics platforms.",
-  "summary": "Developer and Data Processing enthusiast with 7+ years of full-time experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.",
+  "summary": "Developer and Data Processing enthusiast with 10+ years of experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.",
   "story": [
     "I started at Infosys solving Fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.",
     "Today I work at staff level on ML infrastructure and data analytics platforms — and I increasingly spend my time at the seam where LLMs meet real products: prompt engineering, RAG, agentic systems, and the unglamorous evals that make any of it ship.",
