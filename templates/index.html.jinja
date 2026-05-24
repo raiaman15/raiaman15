@@ -31,7 +31,15 @@
 
     <div class="hero-visual" aria-hidden="true">
       <div class="visual-aura"></div>
-      <img class="visual-anchor" src="assets/img/thiings-programmer.png" alt="">
+      <picture>
+        <source srcset="assets/img/thiings-programmer.webp" type="image/webp">
+        <img class="visual-anchor"
+             src="assets/img/thiings-programmer.png"
+             width="720" height="720"
+             alt=""
+             fetchpriority="high"
+             decoding="async">
+      </picture>
       <div class="visual-floor"></div>
     </div>
   </div>
@@ -60,7 +68,16 @@
             {{ resume.experience[0].start }} &#8594; present &middot; {{ resume.experience[0].location }}
           </p>
         </div>
-        <img class="now-character" src="assets/img/thiings-computer-engineer.png" alt="" aria-hidden="true">
+        <picture>
+          <source srcset="assets/img/thiings-computer-engineer.webp" type="image/webp">
+          <img class="now-character"
+               src="assets/img/thiings-computer-engineer.png"
+               width="720" height="720"
+               alt=""
+               loading="lazy"
+               decoding="async"
+               aria-hidden="true">
+        </picture>
       </div>
 
       <!-- AI exploration card (terminal feed) -->

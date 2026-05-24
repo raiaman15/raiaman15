@@ -123,6 +123,11 @@
   filter: blur(64px);
   animation: aura-pulse 9s ease-in-out infinite;
 }
+/* <picture> is just a wrapper for srcset fallback — collapse it in layout
+   so existing rules apply directly to the inner <img>. */
+.hero-visual picture,
+.now-card picture { display: contents; }
+
 .hero-visual .visual-anchor {
   position: relative;
   z-index: 2;
