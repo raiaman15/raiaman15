@@ -812,11 +812,29 @@
   .section-header p { font-size: var(--fs-base); }
 }
 
-/* === Bento: cleaner stack + tighter gaps === */
-@media (max-width: 640px) {
-  .bento { gap: var(--space-3); padding-block: var(--space-6); }
-  .bento-card { padding: var(--space-5); border-radius: var(--radius-md); }
-  .bento-card h3 { font-size: 1.5rem; }
+/* === Bento — clean flex column on mobile ===
+   Critical fix: the desktop grid uses span values up to 12. At narrow
+   viewports we sidestep grid entirely (flex column) so no implicit
+   column expansion can occur regardless of which span class a child has. */
+@media (max-width: 720px) {
+  .bento {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+  .bento-card,
+  .bento-card.span-4,
+  .bento-card.span-6,
+  .bento-card.span-8,
+  .bento-card.span-12 {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+  }
+  .bento-card h3 { font-size: 1.4rem; }
 }
 
 /* === Story-grid: 2-col on desktop, single on mobile === */
@@ -839,30 +857,40 @@
   .story-grid p { font-size: 1.05rem; }
 }
 
-/* === Now-card character: corner decoration on mobile === */
+/* === Now-card on mobile: character becomes a clean corner glyph ===
+   (Override of the desktop .now-card { display: grid; ... } rule.) */
 @media (max-width: 720px) {
   .now-card {
-    grid-template-columns: 1fr;
-    grid-template-areas: "content" "character";
+    display: block !important;
     position: relative;
-    padding-right: var(--space-5);
   }
-  .now-card .now-content { grid-area: content; padding-right: 100px; }
+  .now-card .now-content { padding-right: 100px; }
   .now-card .now-character {
-    grid-area: character;
     position: absolute;
     top: var(--space-4);
     right: var(--space-4);
-    width: 96px;
-    height: 96px;
+    width: 84px;
+    height: 84px;
     margin: 0;
-    opacity: 0.92;
+    align-self: auto;
+    transform: scaleX(-1);
+    opacity: 0.95;
+    filter:
+      drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45))
+      drop-shadow(0 4px 8px rgba(255, 77, 46, 0.25));
   }
-  .now-card h3 { font-size: 1.5rem !important; }
+  .now-card h3 { font-size: 1.35rem !important; }
 }
-@media (max-width: 420px) {
-  .now-card .now-content { padding-right: 70px; }
-  .now-card .now-character { width: 64px; height: 64px; top: var(--space-3); right: var(--space-3); }
+@media (max-width: 480px) {
+  .now-card .now-content { padding-right: 0; }
+  .now-card .now-character {
+    /* Tiny mobile: move below as a centered badge so it doesn't crowd text */
+    position: static;
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin: var(--space-4) auto 0;
+  }
 }
 
 /* === Timeline: keep expand button visible on mobile (was hidden via .where) === */
