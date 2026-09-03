@@ -74,16 +74,24 @@
       <div class="when">{{ role.start }} → {{ role.end }}</div>
       <div class="body">
         <div class="role">{{ role.title }}</div>
-        <div class="meta">{{ role.company }}<span class="where">{{ role.location }}</span></div>
+        <div class="meta">{{ role.company }}<span class="where">{{ role.location }}{% if role.work_mode %} · {{ role.work_mode }}{% endif %}</span></div>
+        {% if role.annotation is defined and role.annotation %}
+        <div class="role-annotation"><span class="badge-dot">●</span> {{ role.annotation }}</div>
+        {% endif %}
         <ul>
           {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
         </ul>
+        {% if role.stack is defined and role.stack %}
+        <div class="role-stack">
+          {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
+        </div>
+        {% endif %}
       </div>
     </div>
     {% endfor %}
   </section>
 
-  <!-- Consulting & Freelance — compact -->
+  <!-- Consulting & Freelance -->
   {% if resume.consulting or resume.freelance %}
   <section class="resume-section">
     <div class="header">
@@ -95,8 +103,15 @@
       <div class="compact-role">
         <div class="when">{{ role.start }} → {{ role.end }}</div>
         <div class="body">
-          <div class="role">{{ role.title }} <span class="at">@ {{ role.company }}</span></div>
-          <div class="summary">{{ role.bullets[0] }}</div>
+          <div class="role">{{ role.title }} <span class="at">@ {{ role.company }}</span><span class="where"> · {{ role.location }}</span></div>
+          <ul class="role-bullets">
+            {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
+          </ul>
+          {% if role.stack is defined and role.stack %}
+          <div class="role-stack">
+            {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
+          </div>
+          {% endif %}
         </div>
       </div>
       {% endfor %}
@@ -104,8 +119,40 @@
       <div class="compact-role">
         <div class="when">{{ role.start }} → {{ role.end }}</div>
         <div class="body">
-          <div class="role">{{ role.title }} <span class="at">(independent)</span></div>
-          <div class="summary">{{ role.bullets[0] }}</div>
+          <div class="role">{{ role.title }} <span class="at">(independent)</span><span class="where"> · {{ role.location }}</span></div>
+          <ul class="role-bullets">
+            {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
+          </ul>
+          {% if role.stack is defined and role.stack %}
+          <div class="role-stack">
+            {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Featured Projects -->
+  {% if projects %}
+  <section class="resume-section">
+    <div class="header">
+      <span class="label">05</span>
+      <h2>Featured Projects</h2>
+    </div>
+    <div class="resume-projects">
+      {% for project in projects[:4] %}
+      <div class="resume-project-card">
+        <div class="top">
+          <a class="name" href="{{ project.url }}" target="_blank" rel="noopener" data-print-url="{{ project.url | replace('https://', '') | replace('http://', '') | replace('www.', '') }}">{{ project.name }} <span class="arrow print-hide">↗</span></a>
+          <span class="year">{{ project.year }}</span>
+        </div>
+        <div class="tagline">{{ project.tagline }}</div>
+        <p class="desc">{{ project.description }}</p>
+        <div class="stack">
+          {% for tech in project.stack %}<span class="tag">{{ tech }}</span>{% endfor %}
         </div>
       </div>
       {% endfor %}
@@ -116,16 +163,22 @@
   <!-- Education -->
   <section class="resume-section">
     <div class="header">
-      <span class="label">05</span>
+      <span class="label">06</span>
       <h2>Education</h2>
     </div>
     <div class="edu-grid">
       {% for ed in resume.education %}
       <div class="edu-card">
-        <div class="institution">{{ ed.institution }}</div>
+        <div class="institution">
+          {% if ed.url is defined and ed.url %}
+          <a href="{{ ed.url }}" target="_blank" rel="noopener">{{ ed.institution }}</a>
+          {% else %}
+          {{ ed.institution }}
+          {% endif %}
+        </div>
         <div class="credential">{{ ed.credential }}</div>
         <div class="meta">
-          <span>{{ ed.location }} · {{ ed.end }}</span>
+          <span>{{ ed.location }} · {% if ed.start is defined and ed.start %}{{ ed.start }} → {% endif %}{{ ed.end }}</span>
           {% if ed.honors is defined and ed.honors %}<span>{{ ed.honors }}</span>{% endif %}
         </div>
       </div>
@@ -136,13 +189,16 @@
   <!-- Awards -->
   <section class="resume-section">
     <div class="header">
-      <span class="label">06</span>
-      <h2>Awards</h2>
+      <span class="label">07</span>
+      <h2>Awards &amp; Honors</h2>
     </div>
     <div class="awards-list">
       {% for award in resume.awards %}
       <div class="award-card">
-        <div class="title">{{ award.title }}</div>
+        <div class="top">
+          <div class="title">{{ award.title }}</div>
+          {% if award.year is defined and award.year %}<div class="year">{{ award.year }}</div>{% endif %}
+        </div>
         <div class="from">{{ award.from }}</div>
         {% if award.note is defined and award.note %}<div class="note">{{ award.note }}</div>{% endif %}
       </div>
@@ -153,18 +209,40 @@
   <!-- Publications -->
   <section class="resume-section">
     <div class="header">
-      <span class="label">07</span>
+      <span class="label">08</span>
       <h2>Publications</h2>
     </div>
     <div class="pubs-list">
       {% for pub in resume.publications %}
       <a class="pub-row" href="{{ pub.url }}" target="_blank" rel="noopener">
         <div class="title">{{ pub.title }}</div>
-        <div class="venue">{{ pub.venue }}</div>
+        <div class="meta">
+          <span class="venue">{{ pub.venue }}</span>
+          {% if pub.year is defined and pub.year %}<span class="year">({{ pub.year }})</span>{% endif %}
+        </div>
       </a>
       {% endfor %}
     </div>
   </section>
+
+  {% if resume.languages is defined and resume.languages %}
+  <!-- Languages -->
+  <section class="resume-section">
+    <div class="header">
+      <span class="label">09</span>
+      <h2>Languages</h2>
+    </div>
+    <div class="languages-list">
+      {% for lang in resume.languages %}
+      <div class="language-chip">
+        <span class="name">{{ lang.language }}</span>
+        <span class="sep">·</span>
+        <span class="fluency">{{ lang.fluency }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
 </article>
 {% endblock %}

@@ -39,8 +39,8 @@ $ ethos    → builder · researcher · designer — in that quiet order
 
 ### `/ writing`
 
-{% for pub in writing.publications -%}
-- _[{{ pub.title }}]({{ pub.url }})_ — {{ pub.venue }}
+{% for pub in resume.publications -%}
+- _[{{ pub.title }}]({{ pub.url }})_ — {{ pub.venue }} ({{ pub.year }})
 {% endfor %}
 
 ### `/ education`

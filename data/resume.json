@@ -36,6 +36,7 @@
       "company": "Acquia",
       "title": "Staff Machine Learning Engineer",
       "location": "Maharashtra, India",
+      "work_mode": "Remote",
       "start": "2022-05",
       "end": "present",
       "bullets": [
@@ -45,12 +46,14 @@
         "Reviewed code across the team, reinforcing best practices and consistency.",
         "Added AI capabilities to an existing product using prompt engineering and LLMs."
       ],
+      "stack": ["Python", "LLMs", "RAG", "Prompt Engineering", "ML Infrastructure", "Docker", "CI/CD"],
       "annotation": "scaled infra to 99.95% recovery SLO"
     },
     {
       "company": "Oostelijke Onderneming LLP",
       "title": "Senior Python Developer",
       "location": "Maharashtra, India",
+      "work_mode": "Remote",
       "start": "2021-02",
       "end": "2022-05",
       "bullets": [
@@ -58,24 +61,28 @@
         "Ran the development pipeline (Agile, TDD, CI/CD) with a scalable design architecture.",
         "Performed code reviews ensuring codebase consistency and best practices.",
         "Initiated project documentation and automation scripts to onboard future developers."
-      ]
+      ],
+      "stack": ["Python", "Django", "PostgreSQL", "TDD", "CI/CD", "Docker"]
     },
     {
       "company": "MontBit Technologies Limited",
       "title": "IT Project Manager",
       "location": "Vancouver, Canada",
+      "work_mode": "Remote",
       "start": "2020-06",
       "end": "2021-02",
       "bullets": [
         "Engineered a sellable end-to-end e-learning product (web + mobile) within three months.",
         "Coordinated drafting of IT development, marketing, and operations processes in two months.",
         "Improved sales analytics by building a dashboard that tracked progress and classified leads."
-      ]
+      ],
+      "stack": ["Python", "React", "Analytics", "Agile", "Process Engineering"]
     },
     {
       "company": "Infosys Limited",
       "title": "Senior Systems Engineer",
       "location": "Maharashtra, India",
+      "work_mode": "On-site",
       "start": "2017-02",
       "end": "2020-06",
       "bullets": [
@@ -84,6 +91,7 @@
         "Built a manager-facing dashboard for visibility and progress reporting.",
         "Recognized as Top Performer for automation initiatives."
       ],
+      "stack": ["Python", "SQL", "JavaScript", "Automation", "Dashboards"],
       "annotation": "Top Performer award"
     }
   ],
@@ -97,7 +105,8 @@
       "bullets": [
         "Contributed to data pipelines that fed consumable data to the data-science team.",
         "Helped develop and enhance API endpoints serving end-customer insights."
-      ]
+      ],
+      "stack": ["Python", "Data Pipelines", "REST APIs", "Clean Energy"]
     },
     {
       "company": "Sysbiome Technologies Private Limited",
@@ -107,7 +116,8 @@
       "end": "2019-12",
       "bullets": [
         "Contributed to a prototype web application for a QR-code based use case."
-      ]
+      ],
+      "stack": ["Python", "Web Prototyping"]
     }
   ],
   "freelance": [
@@ -119,24 +129,27 @@
       "bullets": [
         "Led the development of a Web & Mobile App for an NGO, delivered within seven months.",
         "Remotely managed a diverse team of developers and ran three internships for freshers."
-      ]
+      ],
+      "stack": ["React Native", "Python", "Team Leadership", "Mentorship"]
     }
   ],
   "awards": [
-    { "title": "Top Performer Employee", "from": "Infosys Limited", "note": "For automation initiatives" },
-    { "title": "Letter of Appreciation", "from": "AKTU", "note": "For development of e-learning platform" },
-    { "title": "Google Foo-bar Selection", "from": "Google", "note": "Invited to the Foo-bar coding challenge" },
-    { "title": "Indian Computing Olympiad (State Level)", "from": "ICO", "note": "Selected at state level" }
+    { "title": "Top Performer Employee", "from": "Infosys Limited", "year": 2019, "note": "For automation initiatives" },
+    { "title": "Letter of Appreciation", "from": "AKTU", "year": 2015, "note": "For development of e-learning platform" },
+    { "title": "Google Foo-bar Selection", "from": "Google", "year": 2019, "note": "Invited to the Foo-bar coding challenge" },
+    { "title": "Indian Computing Olympiad (State Level)", "from": "ICO", "year": 2011, "note": "Selected at state level" }
   ],
   "publications": [
     {
       "title": "A Conceptual Framework for E-learning",
       "venue": "IEEE International Conference on MOOC",
+      "year": 2015,
       "url": "https://www.researchgate.net/publication/274021451_A_Conceptual_Framework_for_E-learning"
     },
     {
       "title": "A Concept for Securing Data on Web-Pages",
       "venue": "National Conference on Cyber Security",
+      "year": 2019,
       "url": "https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages"
     }
   ],
@@ -145,22 +158,33 @@
       "institution": "Liverpool John Moores University",
       "credential": "M.Sc. Data Science",
       "location": "Liverpool, UK",
+      "start": "2019-06",
       "end": "2020-06",
-      "honors": "Distinction"
+      "honors": "Distinction",
+      "url": "https://www.ljmu.ac.uk"
     },
     {
       "institution": "IIIT Bangalore",
       "credential": "PG Diploma in Data Science",
       "location": "Karnataka, India",
+      "start": "2018-06",
       "end": "2019-06",
-      "honors": "CGPA 3.6/4"
+      "honors": "CGPA 3.6/4",
+      "url": "https://www.iiitb.ac.in"
     },
     {
       "institution": "AKGEC",
       "credential": "B.Tech Computer Science",
       "location": "Uttar Pradesh, India",
+      "start": "2012-08",
       "end": "2016-05",
-      "honors": "CGPA 3/4"
+      "honors": "CGPA 3/4",
+      "url": "https://www.akgec.ac.in"
     }
+  ],
+  "certifications": [],
+  "languages": [
+    { "language": "English", "fluency": "Professional Working" },
+    { "language": "Hindi", "fluency": "Native" }
   ]
 }

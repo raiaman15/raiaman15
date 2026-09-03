@@ -36,3 +36,23 @@ def test_resume_html_is_well_formed(built, tmp_path):
     assert soup.find("html") is not None
     assert soup.find("head") is not None
     assert soup.find("body") is not None
+
+
+def test_resume_html_renders_all_consulting_bullets(built, tmp_path):
+    content = (tmp_path / "resume.html").read_text()
+    assert "Contributed to data pipelines that fed consumable data" in content
+    assert "Helped develop and enhance API endpoints" in content
+
+
+def test_resume_html_renders_projects_and_languages(built, tmp_path):
+    content = (tmp_path / "resume.html").read_text()
+    assert "Featured Projects" in content
+    assert "GeoSearchEngine" in content
+    assert "English" in content
+    assert "Hindi" in content
+
+
+def test_resume_html_renders_annotations(built, tmp_path):
+    content = (tmp_path / "resume.html").read_text()
+    assert "scaled infra to 99.95% recovery SLO" in content
+

@@ -129,9 +129,17 @@
           <button class="expand-toggle" type="button">+ Expand</button>
         </div>
         <div class="bullets">
+          {% if role.annotation is defined and role.annotation %}
+          <div class="role-annotation"><span class="badge-dot">●</span> {{ role.annotation }}</div>
+          {% endif %}
           <ul>
             {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
           </ul>
+          {% if role.stack is defined and role.stack %}
+          <div class="role-stack">
+            {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
+          </div>
+          {% endif %}
         </div>
       </div>
       {% endfor %}
@@ -196,7 +204,7 @@
     </div>
 
     <div class="writing-list stagger">
-      {% for pub in writing.publications %}
+      {% for pub in resume.publications %}
       <a class="writing-row" href="{{ pub.url }}" target="_blank" rel="noopener">
         <div class="year">{{ pub.year }}</div>
         <div class="title">{{ pub.title }}</div>

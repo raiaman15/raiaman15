@@ -449,6 +449,39 @@
   margin-block-start: var(--space-4);
 }
 .timeline-row .bullets ul { padding-inline-start: var(--space-4); }
+.role-annotation {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--accent-warm);
+  background: rgba(255, 77, 46, 0.08);
+  border: 1px solid rgba(255, 77, 46, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  margin-block-end: var(--space-3);
+}
+.role-annotation .badge-dot {
+  font-size: 8px;
+  color: var(--accent-warm);
+}
+.role-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin-block-start: var(--space-3);
+}
+.stack-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  letter-spacing: 0.02em;
+}
 .timeline-row .expand-toggle {
   background: none;
   border: 1px solid var(--border);
