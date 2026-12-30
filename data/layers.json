@@ -1,0 +1,116 @@
+{
+  "layers": [
+    {
+      "id": "interface",
+      "name": "Interface",
+      "heading": "What people touch",
+      "picture": "A home rental listing on a screen, its house standing on the plate, a recipe on a phone, and books with a graduation cap",
+      "colour": "#f2b632",
+      "dark": "#8a5a00",
+      "proof": [
+        {
+          "claim": "Took an e-learning product, web and mobile, from nothing to sellable within three months",
+          "source": "MontBit, 2020 to 2021"
+        },
+        {
+          "claim": "Led a web and mobile app for an NGO, delivered within seven months",
+          "source": "Freelance, 2018 to 2020"
+        },
+        {
+          "claim": "Designed and shipped a home rental app for owners and tenants",
+          "source": "EaseMyLease, live",
+          "url": "https://easymylease.in"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "Agents",
+      "heading": "What thinks, and what checks it",
+      "picture": "Robots at laptops linked to a planner robot in front of its task board, a dark robot checking papers with a magnifier, and a person pressing the approve button at a gate",
+      "colour": "#e5533d",
+      "dark": "#b8341f",
+      "proof": [
+        {
+          "claim": "Built a multi-agent data analyst: 31 agents, read-only data access, and one that checks each claim",
+          "source": "Data analyst for Jupyter"
+        },
+        {
+          "claim": "Published Claude Code plugins in which Claude plans and reviews while isolated Codex workers write the code",
+          "source": "3 plugins, 10 skills"
+        },
+        {
+          "claim": "Added language model features to an existing product",
+          "source": "Acquia, since May 2022"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Services",
+      "heading": "What connects it",
+      "picture": "Two chat windows and a globe wired into one server tower, a keypad with 46 tool keys, and a padlock with its key",
+      "colour": "#4a86dc",
+      "dark": "#285fb0",
+      "proof": [
+        {
+          "claim": "Opened a live product to ChatGPT and Claude: 46 tools over MCP, with OAuth 2.1 sign-in",
+          "source": "EaseMyLease, live",
+          "url": "https://easymylease.in"
+        },
+        {
+          "claim": "Kept a live backend running for data processing and analytics",
+          "source": "Oostelijke Onderneming, 2021 to 2022"
+        },
+        {
+          "claim": "Built API endpoints that serve insights to end customers",
+          "source": "Prescinto, 2020"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "heading": "What it knows",
+      "picture": "Mixed blocks poured into a funnel, sorted by a machine into neat rows, next to databases and a dashboard",
+      "colour": "#35946c",
+      "dark": "#1f6e4d",
+      "proof": [
+        {
+          "claim": "Designed and built an analytics platform on which clients run their own analysis",
+          "source": "Acquia, since May 2022"
+        },
+        {
+          "claim": "Run 42 Dagster jobs behind a catalogue of 1,326 recipes",
+          "source": "MyFoodCraving, early stage"
+        },
+        {
+          "claim": "Built pipelines that fed a clean energy data science team",
+          "source": "Prescinto, 2020"
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "name": "Infrastructure",
+      "heading": "What keeps it up",
+      "picture": "Server racks, a crane stacking containers, and boxes passing a checking gate on a conveyor belt",
+      "colour": "#5a5f86",
+      "dark": "#44496e",
+      "proof": [
+        {
+          "claim": "Strengthened machine learning infrastructure for resilience and rapid recovery",
+          "source": "Acquia, since May 2022"
+        },
+        {
+          "claim": "Built the development and release pipelines the team works on",
+          "source": "Acquia, since May 2022"
+        },
+        {
+          "claim": "Put row-level security on all 63 public tables, with nightly backups",
+          "source": "MyFoodCraving, early stage"
+        }
+      ]
+    }
+  ]
+}

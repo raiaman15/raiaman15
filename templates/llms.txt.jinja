@@ -1,0 +1,27 @@
+{% autoescape false %}
+# {{ resume.name }}
+
+> {{ resume.tagline }} at {{ resume.experience[0].company }}, in {{ resume.contact.location }}. {{ resume.summary }}
+
+## What {{ resume.name.split()[0] }} has built, by layer
+{% for layer in layers %}
+
+### {{ layer.name }}: {{ layer.heading }}
+{% for item in layer.proof %}
+- {{ item.claim }} ({{ item.source }})
+{% endfor %}
+{% endfor %}
+
+## Pages
+- [Portfolio]({{ site_url }}/)
+- [Resume]({{ site_url }}/resume.html)
+- [Resume as PDF]({{ site_url }}/{{ pdf_name }})
+- [Resume as JSON]({{ site_url }}/data/resume.json)
+- [Projects as JSON]({{ site_url }}/data/projects.json)
+- [Layers and proof as JSON]({{ site_url }}/data/layers.json)
+
+## Elsewhere
+{% for link in resume.contact.links %}
+- [{{ link.label }}]({{ link.url }})
+{% endfor %}
+{% endautoescape %}

@@ -1,15 +1,43 @@
-# raiaman15 — Personal Portfolio
+# Aman Rai
 
-> Aman Rai. Staff ML Engineer & Senior Python Developer. 7+ years across Backend, Data Engineering, and ML.
+> Staff Machine Learning Engineer at Acquia, in Noida, India. Working since 2017 across machine learning infrastructure, data platforms and agent systems, in a software product company, a large services firm, startups, consulting and a non-profit. Directs AI coding agents across several products: sets the requirements, decides the design and approves each release.
 
-## Primary URLs
-- Portfolio: https://raiaman15.github.io/
-- Resume page: https://raiaman15.github.io/resume.html
-- Resume data (machine-readable JSON): https://raiaman15.github.io/data/resume.json
-- Projects data: https://raiaman15.github.io/data/projects.json
-- Writing/publications data: https://raiaman15.github.io/data/writing.json
+## What Aman has built, by layer
 
-## Social
-- LinkedIn: https://linkedin.com/in/raiaman15
-- GitHub: https://github.com/raiaman15
-- ResearchGate: https://researchgate.net/profile/Aman_Rai10
+### Interface: What people touch
+- Took an e-learning product, web and mobile, from nothing to sellable within three months (MontBit, 2020 to 2021)
+- Led a web and mobile app for an NGO, delivered within seven months (Freelance, 2018 to 2020)
+- Designed and shipped a home rental app for owners and tenants (EaseMyLease, live)
+
+### Agents: What thinks, and what checks it
+- Built a multi-agent data analyst: 31 agents, read-only data access, and one that checks each claim (Data analyst for Jupyter)
+- Published Claude Code plugins in which Claude plans and reviews while isolated Codex workers write the code (3 plugins, 10 skills)
+- Added language model features to an existing product (Acquia, since May 2022)
+
+### Services: What connects it
+- Opened a live product to ChatGPT and Claude: 46 tools over MCP, with OAuth 2.1 sign-in (EaseMyLease, live)
+- Kept a live backend running for data processing and analytics (Oostelijke Onderneming, 2021 to 2022)
+- Built API endpoints that serve insights to end customers (Prescinto, 2020)
+
+### Data: What it knows
+- Designed and built an analytics platform on which clients run their own analysis (Acquia, since May 2022)
+- Run 42 Dagster jobs behind a catalogue of 1,326 recipes (MyFoodCraving, early stage)
+- Built pipelines that fed a clean energy data science team (Prescinto, 2020)
+
+### Infrastructure: What keeps it up
+- Strengthened machine learning infrastructure for resilience and rapid recovery (Acquia, since May 2022)
+- Built the development and release pipelines the team works on (Acquia, since May 2022)
+- Put row-level security on all 63 public tables, with nightly backups (MyFoodCraving, early stage)
+
+## Pages
+- [Portfolio](https://raiaman15.github.io/)
+- [Resume](https://raiaman15.github.io/resume.html)
+- [Resume as PDF](https://raiaman15.github.io/aman-rai-resume.pdf)
+- [Resume as JSON](https://raiaman15.github.io/data/resume.json)
+- [Projects as JSON](https://raiaman15.github.io/data/projects.json)
+- [Layers and proof as JSON](https://raiaman15.github.io/data/layers.json)
+
+## Elsewhere
+- [LinkedIn](https://linkedin.com/in/raiaman15)
+- [GitHub](https://github.com/raiaman15)
+- [ResearchGate](https://researchgate.net/profile/Aman_Rai10)

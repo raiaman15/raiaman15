@@ -1,16 +1,8 @@
 {
   "name": "Aman Rai",
-  "tagline": "Staff ML Engineer & Senior Python Developer",
-  "years_experience": "10+",
+  "tagline": "Staff Machine Learning Engineer",
   "career_start_year": 2017,
-  "now": "Building scalable ML infrastructure and data analytics platforms.",
-  "summary": "Developer and Data Processing enthusiast with 10+ years of experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.",
-  "story": [
-    "I started at Infosys solving Fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.",
-    "Today I work at staff level on ML infrastructure and data analytics platforms — and I increasingly spend my time at the seam where LLMs meet real products: prompt engineering, RAG, agentic systems, and the unglamorous evals that make any of it ship.",
-    "Along the way I've published research, mentored interns, freelanced for NGOs, consulted across renewable energy and healthcare, and built full-stack products end to end — front of stack to back, design to deploy.",
-    "I'm a builder first and a researcher second. UI/UX is not a separate hat for me — it's how I think about every system I touch."
-  ],
+  "summary": "Working since 2017 across machine learning infrastructure, data platforms and agent systems, in a software product company, a large services firm, startups, consulting and a non-profit. Directs AI coding agents across several products: sets the requirements, decides the design and approves each release.",
   "contact": {
     "email": "raiaman15@gmail.com",
     "phone": "+91 7007488735",
@@ -22,18 +14,27 @@
     ]
   },
   "skills": [
-    { "group": "AI & LLMs", "items": ["Agentic Systems", "Evals", "LLMs", "OpenAI / Anthropic APIs", "Prompt Engineering", "RAG"] },
-    { "group": "Backend & Frameworks", "items": ["Django", "GraphQL", "Microservices", "Node.js", "ORM", "REST API"] },
-    { "group": "Cloud & Ops", "items": ["AWS", "CI/CD", "Docker", "GitHub Actions"] },
-    { "group": "Data & ML", "items": ["Analytics", "Big Data Engineering", "Machine Learning", "NumPy", "Pandas", "Plotly", "PySpark", "SciPy", "TensorFlow", "Web Crawling"] },
-    { "group": "Databases", "items": ["InfluxDB", "MySQL", "PostgreSQL"] },
-    { "group": "Frontend & Design", "items": ["Accessibility", "CSS", "Design Systems", "HTML", "Information Architecture", "React", "UI / UX"] },
-    { "group": "Languages", "items": ["JavaScript", "Python", "SQL", "TypeScript"] },
-    { "group": "Practices", "items": ["Agile", "Code Review", "TDD"] }
+    {
+      "group": "AI",
+      "layer": "agents",
+      "items": ["Machine learning", "Agent systems", "Evaluation", "MCP", "Prompt engineering", "Claude Code", "OpenAI and Anthropic APIs", "Computer vision"]
+    },
+    { "group": "Services", "layer": "services", "items": ["Python", "Django", "REST", "GraphQL", "Microservices", "Node.js"] },
+    { "group": "Data", "layer": "data", "items": ["Dagster", "PostgreSQL", "MySQL", "SQL", "PySpark", "pandas", "NumPy", "SciPy", "Plotly"] },
+    {
+      "group": "Interface",
+      "layer": "interface",
+      "items": ["TypeScript", "JavaScript", "React", "Flutter", "Design systems", "Accessibility", "UI and UX design"]
+    },
+    { "group": "Infrastructure", "layer": "infra", "items": ["AWS", "Docker", "CI/CD", "GitHub Actions", "Cloudflare Workers", "Supabase"] },
+    { "group": "Practice", "items": ["Test-driven development", "Code review", "Agile"] }
   ],
   "experience": [
     {
       "company": "Acquia",
+      "short": "Acquia",
+      "kind": "Software product company",
+      "layers": ["agents", "services", "data", "infra"],
       "title": "Staff Machine Learning Engineer",
       "location": "Maharashtra, India",
       "work_mode": "Remote",
@@ -46,11 +47,13 @@
         "Reviewed code across the team, reinforcing best practices and consistency.",
         "Added AI capabilities to an existing product using prompt engineering and LLMs."
       ],
-      "stack": ["Python", "LLMs", "RAG", "Prompt Engineering", "ML Infrastructure", "Docker", "CI/CD"],
-      "annotation": "scaled infra to 99.95% recovery SLO"
+      "stack": ["Python", "LLMs", "Prompt Engineering", "ML Infrastructure", "Docker", "CI/CD"]
     },
     {
       "company": "Oostelijke Onderneming LLP",
+      "short": "Oostelijke Onderneming",
+      "kind": "Data processing and analytics",
+      "layers": ["services", "data", "infra"],
       "title": "Senior Python Developer",
       "location": "Maharashtra, India",
       "work_mode": "Remote",
@@ -62,10 +65,18 @@
         "Performed code reviews ensuring codebase consistency and best practices.",
         "Initiated project documentation and automation scripts to onboard future developers."
       ],
-      "stack": ["Python", "Django", "PostgreSQL", "TDD", "CI/CD", "Docker"]
+      "stack": ["Python", "Django", "PostgreSQL", "TDD", "CI/CD", "Docker"],
+      "resume_bullets": [
+        "Maintained a live software backend handling efficient data processing and analytics.",
+        "Ran the development pipeline (Agile, TDD, CI/CD) with a scalable design architecture.",
+        "Performed code reviews ensuring codebase consistency and best practices."
+      ]
     },
     {
       "company": "MontBit Technologies Limited",
+      "short": "MontBit",
+      "kind": "E-learning product",
+      "layers": ["interface", "data"],
       "title": "IT Project Manager",
       "location": "Vancouver, Canada",
       "work_mode": "Remote",
@@ -76,10 +87,17 @@
         "Coordinated drafting of IT development, marketing, and operations processes in two months.",
         "Improved sales analytics by building a dashboard that tracked progress and classified leads."
       ],
-      "stack": ["Python", "React", "Analytics", "Agile", "Process Engineering"]
+      "stack": ["Python", "React", "Analytics", "Agile", "Process Engineering"],
+      "resume_bullets": [
+        "Engineered a sellable end-to-end e-learning product (web + mobile) within three months.",
+        "Improved sales analytics by building a dashboard that tracked progress and classified leads."
+      ]
     },
     {
       "company": "Infosys Limited",
+      "short": "Infosys",
+      "kind": "Large services firm",
+      "layers": ["interface", "services"],
       "title": "Senior Systems Engineer",
       "location": "Maharashtra, India",
       "work_mode": "On-site",
@@ -92,12 +110,19 @@
         "Recognized as Top Performer for automation initiatives."
       ],
       "stack": ["Python", "SQL", "JavaScript", "Automation", "Dashboards"],
-      "annotation": "Top Performer award"
+      "resume_bullets": [
+        "Automated parts of a manual client process (Fortune 500), reducing human error and turnaround time.",
+        "Built a manager-facing dashboard for visibility and progress reporting.",
+        "Recognized as Top Performer for automation initiatives."
+      ]
     }
   ],
   "consulting": [
     {
       "company": "Prescinto Technologies Private Limited",
+      "short": "Prescinto",
+      "kind": "Clean energy",
+      "layers": ["services", "data"],
       "title": "Consultant",
       "location": "Ahmedabad, India",
       "start": "2020-01",
@@ -106,10 +131,16 @@
         "Contributed to data pipelines that fed consumable data to the data-science team.",
         "Helped develop and enhance API endpoints serving end-customer insights."
       ],
-      "stack": ["Python", "Data Pipelines", "REST APIs", "Clean Energy"]
+      "stack": ["Python", "Data Pipelines", "REST APIs", "Clean Energy"],
+      "resume_bullets": [
+        "Contributed to data pipelines and customer-facing API endpoints in clean energy."
+      ]
     },
     {
       "company": "Sysbiome Technologies Private Limited",
+      "short": "Sysbiome",
+      "kind": "Prototype",
+      "layers": ["interface"],
       "title": "Consultant",
       "location": "Noida, India",
       "start": "2019-06",
@@ -117,11 +148,17 @@
       "bullets": [
         "Contributed to a prototype web application for a QR-code based use case."
       ],
-      "stack": ["Python", "Web Prototyping"]
+      "stack": ["Python", "Web Prototyping"],
+      "resume_bullets": [
+        "Contributed to a prototype web application for a QR-code use case."
+      ]
     }
   ],
   "freelance": [
     {
+      "short": "Freelance",
+      "kind": "Non-profit app",
+      "layers": ["interface", "services"],
       "title": "Freelance Team Lead",
       "location": "Uttar Pradesh, India",
       "start": "2018-01",
@@ -130,7 +167,10 @@
         "Led the development of a Web & Mobile App for an NGO, delivered within seven months.",
         "Remotely managed a diverse team of developers and ran three internships for freshers."
       ],
-      "stack": ["React Native", "Python", "Team Leadership", "Mentorship"]
+      "stack": ["React Native", "Python", "Team Leadership", "Mentorship"],
+      "resume_bullets": [
+        "Led an NGO’s web and mobile app to delivery in seven months; ran three internships."
+      ]
     }
   ],
   "awards": [

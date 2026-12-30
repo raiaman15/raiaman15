@@ -1,4 +1,5 @@
 """Tests for the static-site build pipeline."""
+import json
 from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
@@ -38,21 +39,41 @@ def test_resume_html_is_well_formed(built, tmp_path):
     assert soup.find("body") is not None
 
 
-def test_resume_html_renders_all_consulting_bullets(built, tmp_path):
-    content = (tmp_path / "resume.html").read_text()
-    assert "Contributed to data pipelines that fed consumable data" in content
-    assert "Helped develop and enhance API endpoints" in content
+def test_index_html_shows_every_layer_with_its_proof(built, tmp_path, repo_root):
+    soup = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
+    layers = json.loads((repo_root / "data" / "layers.json").read_text())["layers"]
+    for layer in layers:
+        panel = soup.find(id=layer["id"])
+        text = panel.get_text(" ", strip=True)
+        assert layer["heading"] in text
+        for proof in layer["proof"]:
+            assert proof["claim"] in text
 
 
-def test_resume_html_renders_projects_and_languages(built, tmp_path):
+def test_index_html_lists_every_role(built, tmp_path, repo_root):
+    text = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser").get_text()
+    resume = json.loads((repo_root / "data" / "resume.json").read_text())
+    for role in resume["experience"] + resume["consulting"] + resume["freelance"]:
+        assert role["short"] in text
+
+
+def test_resume_html_renders_every_role(built, tmp_path, repo_root):
+    text = BeautifulSoup((tmp_path / "resume.html").read_text(), "html.parser").get_text()
+    resume = json.loads((repo_root / "data" / "resume.json").read_text())
+    for role in resume["experience"] + resume["consulting"] + resume["freelance"]:
+        for bullet in role.get("resume_bullets", role["bullets"]):
+            assert bullet in text
+
+
+def test_resume_html_renders_products_and_languages(built, tmp_path):
     content = (tmp_path / "resume.html").read_text()
-    assert "Featured Projects" in content
-    assert "GeoSearchEngine" in content
+    assert "EaseMyLease" in content
     assert "English" in content
     assert "Hindi" in content
 
 
-def test_resume_html_renders_annotations(built, tmp_path):
-    content = (tmp_path / "resume.html").read_text()
-    assert "scaled infra to 99.95% recovery SLO" in content
-
+def test_readme_and_llms_txt_come_from_the_data(built, tmp_path):
+    for name in ("README.md", "llms.txt"):
+        content = (tmp_path / name).read_text()
+        assert "Staff Machine Learning Engineer" in content
+        assert "What thinks, and what checks it" in content

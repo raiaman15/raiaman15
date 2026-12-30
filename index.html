@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aman Rai — Staff ML Engineer & Senior Python Developer</title>
-  <meta name="description" content="Developer and Data Processing enthusiast with 10+ years of experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.">
-  <meta name="theme-color" content="#0A0A0B">
+  <title>Aman Rai — Staff Machine Learning Engineer</title>
+  <meta name="description" content="Working since 2017 across machine learning infrastructure, data platforms and agent systems, in a software product company, a large services firm, startups, consulting and a non-profit. Directs AI coding agents across several products: sets the requirements, decides the design and approves each release.">
+  <meta name="theme-color" content="#edf0f2">
   <link rel="canonical" href="https://raiaman15.github.io/">
 
   <!-- OpenGraph / Twitter -->
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Aman Rai — Staff ML Engineer & Senior Python Developer">
-  <meta property="og:description" content="Developer and Data Processing enthusiast with 10+ years of experience spanning Marketing, Renewable Energy, EdTech and Telecommunication domains, from enterprises to startups. Comfortable across backend engineering, data pipelines, and ML infrastructure — and equally at home shipping end-to-end products.">
+  <meta property="og:title" content="Aman Rai — Staff Machine Learning Engineer">
+  <meta property="og:description" content="Working since 2017 across machine learning infrastructure, data platforms and agent systems, in a software product company, a large services firm, startups, consulting and a non-profit. Directs AI coding agents across several products: sets the requirements, decides the design and approves each release.">
   <meta property="og:url" content="https://raiaman15.github.io/">
-  <meta property="og:image" content="https://raiaman15.github.io/assets/img/og-image.svg">
+  <meta property="og:image" content="https://raiaman15.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A stack of five coloured layers: interface, agents, services, data and infrastructure">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons -->
@@ -21,16 +24,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 
-  <!-- Fonts: Fraunces (display variable), Geist (body), Geist Mono, Caveat -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap">
+  <!-- The same content for machines -->
+  <link rel="alternate" type="application/json" href="data/resume.json" title="Resume as JSON">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Site summary for language models">
 
-  <!-- Preload the hero image so it paints fast (LCP candidate) -->
-  <link rel="preload" as="image" href="assets/img/thiings-programmer.webp" type="image/webp" fetchpriority="high">
-
-  <!-- Styles (bundled + minified by build.py) -->
-  <link rel="stylesheet" href="assets/css/portfolio.min.css">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rethink-sans-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.min.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" as="image" type="image/webp" href="assets/img/stack/agents.webp">
 
   <!-- JSON-LD: schema.org/Person -->
   <script type="application/ld+json">
@@ -38,442 +39,261 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Aman Rai",
-    "jobTitle": "Staff ML Engineer & Senior Python Developer",
+    "jobTitle": "Staff Machine Learning Engineer",
     "email": "mailto:raiaman15@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Noida, India" },
     "url": "https://raiaman15.github.io",
-    "sameAs": [
-"https://linkedin.com/in/raiaman15","https://github.com/raiaman15","https://researchgate.net/profile/Aman_Rai10"    ],
+    "sameAs": ["https://linkedin.com/in/raiaman15", "https://github.com/raiaman15", "https://researchgate.net/profile/Aman_Rai10"],
     "worksFor": { "@type": "Organization", "name": "Acquia" },
     "alumniOf": [
-{ "@type": "EducationalOrganization", "name": "Liverpool John Moores University" },{ "@type": "EducationalOrganization", "name": "IIIT Bangalore" },{ "@type": "EducationalOrganization", "name": "AKGEC" }    ],
-    "knowsAbout": [
-"Agentic Systems","Evals","LLMs","OpenAI / Anthropic APIs","Prompt Engineering","RAG","Django","GraphQL","Microservices","Node.js","ORM","REST API","AWS","CI/CD","Docker","GitHub Actions","Analytics","Big Data Engineering","Machine Learning","NumPy","Pandas","Plotly","PySpark","SciPy","TensorFlow","Web Crawling","InfluxDB","MySQL","PostgreSQL","Accessibility","CSS","Design Systems","HTML","Information Architecture","React","UI / UX","JavaScript","Python","SQL","TypeScript","Agile","Code Review","TDD"    ]
+      { "@type": "EducationalOrganization", "name": "Liverpool John Moores University" },
+      { "@type": "EducationalOrganization", "name": "IIIT Bangalore" },
+      { "@type": "EducationalOrganization", "name": "AKGEC" }
+    ],
+    "knowsAbout": ["Machine learning", "Agent systems", "Evaluation", "MCP", "Prompt engineering", "Claude Code", "OpenAI and Anthropic APIs", "Computer vision", "Python", "Django", "REST", "GraphQL", "Microservices", "Node.js", "Dagster", "PostgreSQL", "MySQL", "SQL", "PySpark", "pandas", "NumPy", "SciPy", "Plotly", "TypeScript", "JavaScript", "React", "Flutter", "Design systems", "Accessibility", "UI and UX design", "AWS", "Docker", "CI/CD", "GitHub Actions", "Cloudflare Workers", "Supabase", "Test-driven development", "Code review", "Agile"]
   }
   </script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-
-<canvas id="neural-bg" class="neural-bg print-hide" aria-hidden="true"></canvas>
-  <header class="site-header print-hide">
-    <div class="container">
-      <a class="brand" href="./"><span class="brand-name">Aman Rai</span><span class="brand-sep">/</span><span class="brand-handle">raiaman15</span></a>
-      <nav class="site-nav">
-<a href="resume.html">Resume</a>        <a href="data/resume.json" class="nav-json">JSON</a>
-        <button class="theme-toggle" type="button" aria-label="Toggle theme" data-theme-toggle>&#9680;</button>
-      </nav>
-    </div>
+  <header class="site-header wrap">
+    <a class="brand" href="./">Aman Rai</a>
+    <nav aria-label="Main">
+      <a href="./#career">Career</a>
+      <a href="resume.html">Resume</a>
+      <a href="mailto:raiaman15@gmail.com">Email</a>
+    </nav>
   </header>
-
   <main id="main">
+<section class="hero wrap">
+  <div class="intro">
+    <h1>I build the whole stack, agents included.</h1>
+    <p class="lead">Staff Machine Learning Engineer at Acquia, in Noida, India. Pick a layer to see what I’ve built there.</p>
+  </div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow reveal">
-        STAFF &middot; ML &middot; ENG <span class="dot">&#9679;</span> SHIPPING SINCE 2017
-      </div>
-      <h1 class="reveal">
-        Aman Rai<br>
-        <em>builds with intent.</em>
-      </h1>
-      <p class="subtitle">
-        <span data-scramble='["Backend, ML infrastructure, full-stack — and the seam where LLMs meet real products.", "Python at scale. Prompt engineering. RAG. Agents. Evals.", "A builder who treats UI / UX as a system, not a layer.", "Researcher, engineer, designer — in that quiet order."]'>Backend, ML infrastructure, full-stack &#8212; and the seam where LLMs meet real products.</span>
+  <div class="stack" data-stack data-open="1" style="--open: 1" aria-hidden="true">
+    <div class="plate" data-plate="infra" style="--i: 4">
+      <img src="assets/img/stack/infra.webp" width="1280" height="1002" alt="">
+      <span class="hit"></span>
+    </div>
+    <div class="plate" data-plate="data" style="--i: 3">
+      <img src="assets/img/stack/data.webp" width="1280" height="1002" alt="">
+      <span class="hit"></span>
+    </div>
+    <div class="plate" data-plate="services" style="--i: 2">
+      <img src="assets/img/stack/services.webp" width="1280" height="1002" alt="">
+      <span class="hit"></span>
+    </div>
+    <div class="plate" data-plate="agents" style="--i: 1">
+      <img src="assets/img/stack/agents.webp" width="1280" height="1002" alt="">
+      <span class="hit"></span>
+    </div>
+    <div class="plate" data-plate="interface" style="--i: 0">
+      <img src="assets/img/stack/interface.webp" width="1280" height="1002" alt="">
+      <span class="hit"></span>
+    </div>
+  </div>
+
+  <div class="layers" data-layers aria-label="Layers of the stack">
+    <a href="#interface" id="tab-interface" data-tab="interface" style="--colour: #f2b632">Interface</a>
+    <a href="#agents" id="tab-agents" data-tab="agents" style="--colour: #e5533d">Agents</a>
+    <a href="#services" id="tab-services" data-tab="services" style="--colour: #4a86dc">Services</a>
+    <a href="#data" id="tab-data" data-tab="data" style="--colour: #35946c">Data</a>
+    <a href="#infra" id="tab-infra" data-tab="infra" style="--colour: #5a5f86">Infrastructure</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="panel" id="interface" data-panel="interface" aria-labelledby="heading-interface" style="--dark: #8a5a00">
+    <div class="panel-head">
+      <h2 id="heading-interface">What people touch</h2>
+      <p>TypeScript, JavaScript, React, Flutter, Design systems, Accessibility, UI and UX design</p>
+    </div>
+    <ul class="proof">
+      <li>
+        <p class="claim">Took an e-learning product, web and mobile, from nothing to sellable within three months</p>
+        <p>MontBit, 2020 to 2021</p>
+      </li>
+      <li>
+        <p class="claim">Led a web and mobile app for an NGO, delivered within seven months</p>
+        <p>Freelance, 2018 to 2020</p>
+      </li>
+      <li>
+        <p class="claim">Designed and shipped a home rental app for owners and tenants</p>
+        <p><a href="https://easymylease.in">EaseMyLease, live</a></p>
+      </li>
+    </ul>
+    <img class="closeup" src="assets/img/stack/interface.webp" width="1280" height="1002" loading="lazy" alt="A home rental listing on a screen, its house standing on the plate, a recipe on a phone, and books with a graduation cap">
+  </section>
+  <section class="panel is-open" id="agents" data-panel="agents" aria-labelledby="heading-agents" style="--dark: #b8341f">
+    <div class="panel-head">
+      <h2 id="heading-agents">What thinks, and what checks it</h2>
+      <p>Machine learning, Agent systems, Evaluation, MCP, Prompt engineering, Claude Code, OpenAI and Anthropic APIs, Computer vision</p>
+    </div>
+    <ul class="proof">
+      <li>
+        <p class="claim">Built a multi-agent data analyst: 31 agents, read-only data access, and one that checks each claim</p>
+        <p>Data analyst for Jupyter</p>
+      </li>
+      <li>
+        <p class="claim">Published Claude Code plugins in which Claude plans and reviews while isolated Codex workers write the code</p>
+        <p>3 plugins, 10 skills</p>
+      </li>
+      <li>
+        <p class="claim">Added language model features to an existing product</p>
+        <p>Acquia, since May 2022</p>
+      </li>
+    </ul>
+    <img class="closeup" src="assets/img/stack/agents.webp" width="1280" height="1002" loading="lazy" alt="Robots at laptops linked to a planner robot in front of its task board, a dark robot checking papers with a magnifier, and a person pressing the approve button at a gate">
+  </section>
+  <section class="panel" id="services" data-panel="services" aria-labelledby="heading-services" style="--dark: #285fb0">
+    <div class="panel-head">
+      <h2 id="heading-services">What connects it</h2>
+      <p>Python, Django, REST, GraphQL, Microservices, Node.js</p>
+    </div>
+    <ul class="proof">
+      <li>
+        <p class="claim">Opened a live product to ChatGPT and Claude: 46 tools over MCP, with OAuth 2.1 sign-in</p>
+        <p><a href="https://easymylease.in">EaseMyLease, live</a></p>
+      </li>
+      <li>
+        <p class="claim">Kept a live backend running for data processing and analytics</p>
+        <p>Oostelijke Onderneming, 2021 to 2022</p>
+      </li>
+      <li>
+        <p class="claim">Built API endpoints that serve insights to end customers</p>
+        <p>Prescinto, 2020</p>
+      </li>
+    </ul>
+    <img class="closeup" src="assets/img/stack/services.webp" width="1280" height="1002" loading="lazy" alt="Two chat windows and a globe wired into one server tower, a keypad with 46 tool keys, and a padlock with its key">
+  </section>
+  <section class="panel" id="data" data-panel="data" aria-labelledby="heading-data" style="--dark: #1f6e4d">
+    <div class="panel-head">
+      <h2 id="heading-data">What it knows</h2>
+      <p>Dagster, PostgreSQL, MySQL, SQL, PySpark, pandas, NumPy, SciPy, Plotly</p>
+    </div>
+    <ul class="proof">
+      <li>
+        <p class="claim">Designed and built an analytics platform on which clients run their own analysis</p>
+        <p>Acquia, since May 2022</p>
+      </li>
+      <li>
+        <p class="claim">Run 42 Dagster jobs behind a catalogue of 1,326 recipes</p>
+        <p>MyFoodCraving, early stage</p>
+      </li>
+      <li>
+        <p class="claim">Built pipelines that fed a clean energy data science team</p>
+        <p>Prescinto, 2020</p>
+      </li>
+    </ul>
+    <img class="closeup" src="assets/img/stack/data.webp" width="1280" height="1002" loading="lazy" alt="Mixed blocks poured into a funnel, sorted by a machine into neat rows, next to databases and a dashboard">
+  </section>
+  <section class="panel" id="infra" data-panel="infra" aria-labelledby="heading-infra" style="--dark: #44496e">
+    <div class="panel-head">
+      <h2 id="heading-infra">What keeps it up</h2>
+      <p>AWS, Docker, CI/CD, GitHub Actions, Cloudflare Workers, Supabase</p>
+    </div>
+    <ul class="proof">
+      <li>
+        <p class="claim">Strengthened machine learning infrastructure for resilience and rapid recovery</p>
+        <p>Acquia, since May 2022</p>
+      </li>
+      <li>
+        <p class="claim">Built the development and release pipelines the team works on</p>
+        <p>Acquia, since May 2022</p>
+      </li>
+      <li>
+        <p class="claim">Put row-level security on all 63 public tables, with nightly backups</p>
+        <p>MyFoodCraving, early stage</p>
+      </li>
+    </ul>
+    <img class="closeup" src="assets/img/stack/infra.webp" width="1280" height="1002" loading="lazy" alt="Server racks, a crane stacking containers, and boxes passing a checking gate on a conveyor belt">
+  </section>
+</div>
+
+<section class="wrap split" id="career" aria-labelledby="career-heading">
+  <div>
+    <h2 id="career-heading">Where I built it</h2>
+    <p>The colours show which layers I worked on in each place.</p>
+  </div>
+  <ul class="roles">
+    <li>
+      <p><strong>Acquia</strong><br>Staff Machine Learning Engineer</p>
+      <p class="when">Software product company<br>May 2022 to now</p>
+      <p class="chips">
+        <span class="sr-only">Layers: Agents, Services, Data, Infrastructure</span>
+<span class="chip"></span><span class="chip" style="background: #e5533d"></span><span class="chip" style="background: #4a86dc"></span><span class="chip" style="background: #35946c"></span><span class="chip" style="background: #5a5f86"></span>
       </p>
-      <div class="badges">
-        <span class="badge">Python</span>
-        <span class="badge">LLMs &middot; RAG &middot; Agents</span>
-        <span class="badge">Full-Stack</span>
-        <span class="badge">UI / UX</span>
-        <span class="badge">Staff Level</span>
-      </div>
-      <div class="hero-cta">
-        <a href="resume.html" class="magnet">View resume <span class="arrow">&#8594;</span></a>
-        <a href="mailto:raiaman15@gmail.com" class="magnet outline">Get in touch <span class="arrow">&#8594;</span></a>
-      </div>
-    </div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <div class="visual-aura"></div>
-      <picture>
-        <source srcset="assets/img/thiings-programmer.webp" type="image/webp">
-        <img class="visual-anchor"
-             src="assets/img/thiings-programmer.png"
-             width="720" height="720"
-             alt=""
-             fetchpriority="high"
-             decoding="async">
-      </picture>
-      <div class="visual-floor"></div>
-    </div>
-  </div>
-  <div class="scroll-cue">scroll</div>
+    </li>
+    <li>
+      <p><strong>Oostelijke Onderneming</strong><br>Senior Python Developer</p>
+      <p class="when">Data processing and analytics<br>Feb 2021 to May 2022</p>
+      <p class="chips">
+        <span class="sr-only">Layers: Services, Data, Infrastructure</span>
+<span class="chip"></span><span class="chip"></span><span class="chip" style="background: #4a86dc"></span><span class="chip" style="background: #35946c"></span><span class="chip" style="background: #5a5f86"></span>
+      </p>
+    </li>
+    <li>
+      <p><strong>MontBit</strong><br>IT Project Manager</p>
+      <p class="when">E-learning product<br>Jun 2020 to Feb 2021</p>
+      <p class="chips">
+        <span class="sr-only">Layers: Interface, Data</span>
+<span class="chip" style="background: #f2b632"></span><span class="chip"></span><span class="chip"></span><span class="chip" style="background: #35946c"></span><span class="chip"></span>
+      </p>
+    </li>
+    <li>
+      <p><strong>Infosys</strong><br>Senior Systems Engineer</p>
+      <p class="when">Large services firm<br>Feb 2017 to Jun 2020</p>
+      <p class="chips">
+        <span class="sr-only">Layers: Interface, Services</span>
+<span class="chip" style="background: #f2b632"></span><span class="chip"></span><span class="chip" style="background: #4a86dc"></span><span class="chip"></span><span class="chip"></span>
+      </p>
+    </li>
+    <li>
+      <p><strong>Prescinto</strong><br>Consultant</p>
+      <p class="when">Clean energy<br>Jan 2020 to Jun 2020</p>
+      <p class="chips">
+        <span class="sr-only">Layers: Services, Data</span>
+<span class="chip"></span><span class="chip"></span><span class="chip" style="background: #4a86dc"></span><span class="chip" style="background: #35946c"></span><span class="chip"></span>
+      </p>
+    </li>
+    <li>
+      <p><strong>Sysbiome</strong><br>Consultant</p>
+      <p class="when">Prototype<br>Jun 2019 to Dec 2019</p>
+      <p class="chips">
+        <span class="sr-only">Layers: Interface</span>
+<span class="chip" style="background: #f2b632"></span><span class="chip"></span><span class="chip"></span><span class="chip"></span><span class="chip"></span>
+      </p>
+    </li>
+    <li>
+      <p><strong>Freelance</strong><br>Freelance Team Lead</p>
+      <p class="when">Non-profit app<br>Jan 2018 to Dec 2020</p>
+      <p class="chips">
+        <span class="sr-only">Layers: Interface, Services</span>
+<span class="chip" style="background: #f2b632"></span><span class="chip"></span><span class="chip" style="background: #4a86dc"></span><span class="chip"></span><span class="chip"></span>
+      </p>
+    </li>
+  </ul>
 </section>
 
-<!-- BENTO: NOW + AI EXPLORATION + WRITING preview -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ now</span>
-      <h2>What I&#8217;m <em>actually doing</em>, right now.</h2>
-    </div>
-
-    <div class="bento">
-      <!-- Now card (large) — includes the engineer character on the right -->
-      <div class="bento-card span-8 glow reveal now-card">
-        <div class="now-content">
-          <span class="eyebrow">CURRENT ROLE</span>
-          <h3 style="font-size: clamp(1.75rem, 4vw, 2.5rem); margin-block: var(--space-4);">
-            Staff Machine Learning Engineer<br>
-            <span style="color: var(--accent); font-style: italic;">@ Acquia</span>
-          </h3>
-          <p>Building scalable ML infrastructure and data analytics platforms.</p>
-          <p style="margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-faint);">
-            2022-05 &#8594; present &middot; Maharashtra, India
-          </p>
-        </div>
-        <picture>
-          <source srcset="assets/img/thiings-computer-engineer.webp" type="image/webp">
-          <img class="now-character"
-               src="assets/img/thiings-computer-engineer.png"
-               width="720" height="720"
-               alt=""
-               loading="lazy"
-               decoding="async"
-               aria-hidden="true">
-        </picture>
-      </div>
-
-      <!-- AI exploration card (terminal feed) -->
-      <div class="bento-card span-4 reveal">
-        <span class="eyebrow" style="color: var(--accent-warm);">/ ai exploration</span>
-        <h3 style="margin-block: var(--space-4) var(--space-3);">Where my curiosity lives</h3>
-        <div class="ai-feed">
-          <div class="line accent">&gt; prompt-engineering --evals</div>
-          <div class="line muted">  // tighter system prompts, cheaper</div>
-          <div class="line accent">&gt; rag --hybrid-search</div>
-          <div class="line muted">  // semantic + bm25 reranking</div>
-          <div class="line warm">&gt; agents --tool-use</div>
-          <div class="line muted">  // production-grade reliability</div>
-          <div class="line accent">&gt; llm-ops --observability<span class="cursor"></span></div>
-        </div>
-      </div>
-
-      <!-- Story card (full width) -->
-      <div class="bento-card span-12 reveal">
-        <span class="eyebrow">/ story</span>
-        <div class="story-grid">
-          <p>I started at Infosys solving Fortune-500 process problems with scripting and dashboards. That turned into a decade-long thread: take the messy thing, make it observable, then make it better.</p>
-          <p>Today I work at staff level on ML infrastructure and data analytics platforms — and I increasingly spend my time at the seam where LLMs meet real products: prompt engineering, RAG, agentic systems, and the unglamorous evals that make any of it ship.</p>
-          <p>Along the way I've published research, mentored interns, freelanced for NGOs, consulted across renewable energy and healthcare, and built full-stack products end to end — front of stack to back, design to deploy.</p>
-          <p>I'm a builder first and a researcher second. UI/UX is not a separate hat for me — it's how I think about every system I touch.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="wrap split" aria-labelledby="study-heading">
+  <h2 id="study-heading">Study and research</h2>
+  <ul class="study">
+    <li><strong>M.Sc. Data Science</strong>, Liverpool John Moores University, 2020, Distinction</li>
+    <li><strong>PG Diploma in Data Science</strong>, IIIT Bangalore, 2019, CGPA 3.6/4</li>
+    <li><strong>B.Tech Computer Science</strong>, AKGEC, 2016, CGPA 3/4</li>
+    <li><a href="https://www.researchgate.net/publication/274021451_A_Conceptual_Framework_for_E-learning">A Conceptual Framework for E-learning</a>, IEEE International Conference on MOOC, 2015</li>
+    <li><a href="https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages">A Concept for Securing Data on Web-Pages</a>, National Conference on Cyber Security, 2019</li>
+  </ul>
 </section>
 
-<!-- EXPERIENCE (clean editorial timeline) -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ experience</span>
-      <h2>A decade of <em>making the messy thing observable</em>.</h2>
-    </div>
-
-    <div class="timeline-v2 stagger">
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">2022-05 &#8594; present</div>
-        <div class="who">
-          <div class="role">Staff Machine Learning Engineer</div>
-          <div class="company">Acquia</div>
-        </div>
-        <div class="where">
-          <span class="loc">Maharashtra, India</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          <ul>
-<li>Enhanced ML infrastructure for resilience and rapid recovery.</li><li>Built scalable development and release pipelines with maintainable architecture.</li><li>Designed and developed a data analytics platform for clients to perform their own analytics.</li><li>Reviewed code across the team, reinforcing best practices and consistency.</li><li>Added AI capabilities to an existing product using prompt engineering and LLMs.</li>          </ul>
-        </div>
-      </div>
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">2021-02 &#8594; 2022-05</div>
-        <div class="who">
-          <div class="role">Senior Python Developer</div>
-          <div class="company">Oostelijke Onderneming LLP</div>
-        </div>
-        <div class="where">
-          <span class="loc">Maharashtra, India</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          <ul>
-<li>Maintained a live software backend handling efficient data processing and analytics.</li><li>Ran the development pipeline (Agile, TDD, CI/CD) with a scalable design architecture.</li><li>Performed code reviews ensuring codebase consistency and best practices.</li><li>Initiated project documentation and automation scripts to onboard future developers.</li>          </ul>
-        </div>
-      </div>
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">2020-06 &#8594; 2021-02</div>
-        <div class="who">
-          <div class="role">IT Project Manager</div>
-          <div class="company">MontBit Technologies Limited</div>
-        </div>
-        <div class="where">
-          <span class="loc">Vancouver, Canada</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          <ul>
-<li>Engineered a sellable end-to-end e-learning product (web + mobile) within three months.</li><li>Coordinated drafting of IT development, marketing, and operations processes in two months.</li><li>Improved sales analytics by building a dashboard that tracked progress and classified leads.</li>          </ul>
-        </div>
-      </div>
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">2017-02 &#8594; 2020-06</div>
-        <div class="who">
-          <div class="role">Senior Systems Engineer</div>
-          <div class="company">Infosys Limited</div>
-        </div>
-        <div class="where">
-          <span class="loc">Maharashtra, India</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          <ul>
-<li>Studied and improved existing client processes (Fortune 500) using web development and scripting.</li><li>Automated parts of a manual process, reducing human error and turnaround time.</li><li>Built a manager-facing dashboard for visibility and progress reporting.</li><li>Recognized as Top Performer for automation initiatives.</li>          </ul>
-        </div>
-      </div>
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">2020-01 &#8594; 2020-06</div>
-        <div class="who">
-          <div class="role">Consultant</div>
-          <div class="company">Prescinto Technologies Private Limited</div>
-        </div>
-        <div class="where">
-          <span class="loc">Ahmedabad, India</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          <ul>
-<li>Contributed to data pipelines that fed consumable data to the data-science team.</li><li>Helped develop and enhance API endpoints serving end-customer insights.</li>          </ul>
-        </div>
-      </div>
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">2019-06 &#8594; 2019-12</div>
-        <div class="who">
-          <div class="role">Consultant</div>
-          <div class="company">Sysbiome Technologies Private Limited</div>
-        </div>
-        <div class="where">
-          <span class="loc">Noida, India</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          <ul>
-<li>Contributed to a prototype web application for a QR-code based use case.</li>          </ul>
-        </div>
-      </div>
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">2018-01 &#8594; 2020-12</div>
-        <div class="who">
-          <div class="role">Freelance Team Lead</div>
-          <div class="company">Independent</div>
-        </div>
-        <div class="where">
-          <span class="loc">Uttar Pradesh, India</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          <ul>
-<li>Led the development of a Web & Mobile App for an NGO, delivered within seven months.</li><li>Remotely managed a diverse team of developers and ran three internships for freshers.</li>          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ projects</span>
-      <h2>Things I&#8217;ve <em>built and shipped</em>.</h2>
-      <p>A small selection &#8212; from agent tooling to data pipelines.</p>
-    </div>
-
-    <div class="project-grid stagger">
-      <a class="project-card" href="https://github.com/raiaman15/GeoSearchEngine" target="_blank" rel="noopener">
-        <div class="year">2018</div>
-        <h3>GeoSearchEngine</h3>
-        <div class="tagline">A Laravel-based search engine</div>
-        <p>A search engine implementation in PHP with Laravel — an early exploration of building search systems end to end.</p>
-        <div class="stack">
-<span class="tag">PHP</span><span class="tag">Laravel</span>        </div>
-        <div class="arrow">&#8599;</div>
-      </a>
-      <a class="project-card" href="https://github.com/raiaman15/claude-code-mobile" target="_blank" rel="noopener">
-        <div class="year">2025</div>
-        <h3>Claude Code Mobile</h3>
-        <div class="tagline">Drive Claude Code from your phone</div>
-        <p>A wrapper that lets you control Claude Code from a mobile device — exploring how coding agents can be embedded in non-desktop workflows.</p>
-        <div class="stack">
-<span class="tag">Agents</span><span class="tag">Mobile</span><span class="tag">Tooling</span>        </div>
-        <div class="arrow">&#8599;</div>
-      </a>
-      <a class="project-card" href="https://github.com/raiaman15/1-Stock-Market-Analysis--MySQL" target="_blank" rel="noopener">
-        <div class="year">2019</div>
-        <h3>Stock Market Analysis</h3>
-        <div class="tagline">NSE stock data exploration</div>
-        <p>Exploratory analysis of NSE stock data (Eicher Motors, Hero, Bajaj Auto, TVS Motors, Infosys, TCS) covering Jan-2015 to Jul-2018.</p>
-        <div class="stack">
-<span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">EDA</span>        </div>
-        <div class="arrow">&#8599;</div>
-      </a>
-      <a class="project-card" href="https://github.com/raiaman15/4-Telecom-Churn-Case-Study--Group--Python" target="_blank" rel="noopener">
-        <div class="year">2019</div>
-        <h3>Telecom Churn Prediction</h3>
-        <div class="tagline">Predicting customer churn at scale</div>
-        <p>Customer-level churn prediction for a leading telecom firm. Built predictive models and surfaced the key indicators of churn.</p>
-        <div class="stack">
-<span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">ML</span>        </div>
-        <div class="arrow">&#8599;</div>
-      </a>
-      <a class="project-card" href="https://github.com/raiaman15/5-NYC-Parking-Case-Study--Group--PySpark" target="_blank" rel="noopener">
-        <div class="year">2019</div>
-        <h3>NYC Parking Tickets Analysis</h3>
-        <div class="tagline">PySpark on multi-year ticket data</div>
-        <p>Exploratory analysis of NYC parking tickets across multiple years using PySpark.</p>
-        <div class="stack">
-<span class="tag">PySpark</span><span class="tag">Big Data</span>        </div>
-        <div class="arrow">&#8599;</div>
-      </a>
-      <a class="project-card" href="https://github.com/raiaman15/5-Data-Ingestion-and-Processing--Hive" target="_blank" rel="noopener">
-        <div class="year">2019</div>
-        <h3>NYC Taxi Data Pipeline</h3>
-        <div class="tagline">Ingestion + processing in Hive</div>
-        <p>Data ingestion and processing of NYC Taxi trip-level data using Hive — more than just lat/long, the full pickup/drop-off picture.</p>
-        <div class="stack">
-<span class="tag">Hive</span><span class="tag">Data Engineering</span>        </div>
-        <div class="arrow">&#8599;</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ skills</span>
-      <h2>The <em>toolbox</em>.</h2>
-      <p>Grouped by where they sit in the stack &#8212; and what I actually reach for.</p>
-    </div>
-
-    <div class="skills-cloud-v2 stagger">
-      <div class="skills-group-v2">
-        <div class="group-label">AI & LLMs</div>
-        <div class="items">
-<span class="skill-chip">Agentic Systems</span><span class="skill-chip">Evals</span><span class="skill-chip">LLMs</span><span class="skill-chip">OpenAI / Anthropic APIs</span><span class="skill-chip">Prompt Engineering</span><span class="skill-chip">RAG</span>        </div>
-      </div>
-      <div class="skills-group-v2">
-        <div class="group-label">Backend & Frameworks</div>
-        <div class="items">
-<span class="skill-chip">Django</span><span class="skill-chip">GraphQL</span><span class="skill-chip">Microservices</span><span class="skill-chip">Node.js</span><span class="skill-chip">ORM</span><span class="skill-chip">REST API</span>        </div>
-      </div>
-      <div class="skills-group-v2">
-        <div class="group-label">Cloud & Ops</div>
-        <div class="items">
-<span class="skill-chip">AWS</span><span class="skill-chip">CI/CD</span><span class="skill-chip">Docker</span><span class="skill-chip">GitHub Actions</span>        </div>
-      </div>
-      <div class="skills-group-v2">
-        <div class="group-label">Data & ML</div>
-        <div class="items">
-<span class="skill-chip">Analytics</span><span class="skill-chip">Big Data Engineering</span><span class="skill-chip">Machine Learning</span><span class="skill-chip">NumPy</span><span class="skill-chip">Pandas</span><span class="skill-chip">Plotly</span><span class="skill-chip">PySpark</span><span class="skill-chip">SciPy</span><span class="skill-chip">TensorFlow</span><span class="skill-chip">Web Crawling</span>        </div>
-      </div>
-      <div class="skills-group-v2">
-        <div class="group-label">Databases</div>
-        <div class="items">
-<span class="skill-chip">InfluxDB</span><span class="skill-chip">MySQL</span><span class="skill-chip">PostgreSQL</span>        </div>
-      </div>
-      <div class="skills-group-v2">
-        <div class="group-label">Frontend & Design</div>
-        <div class="items">
-<span class="skill-chip">Accessibility</span><span class="skill-chip">CSS</span><span class="skill-chip">Design Systems</span><span class="skill-chip">HTML</span><span class="skill-chip">Information Architecture</span><span class="skill-chip">React</span><span class="skill-chip">UI / UX</span>        </div>
-      </div>
-      <div class="skills-group-v2">
-        <div class="group-label">Languages</div>
-        <div class="items">
-<span class="skill-chip">JavaScript</span><span class="skill-chip">Python</span><span class="skill-chip">SQL</span><span class="skill-chip">TypeScript</span>        </div>
-      </div>
-      <div class="skills-group-v2">
-        <div class="group-label">Practices</div>
-        <div class="items">
-<span class="skill-chip">Agile</span><span class="skill-chip">Code Review</span><span class="skill-chip">TDD</span>        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WRITING -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ writing</span>
-      <h2>Things I&#8217;ve <em>written down</em>.</h2>
-    </div>
-
-    <div class="writing-list stagger">
-      <a class="writing-row" href="https://www.researchgate.net/publication/274021451_A_Conceptual_Framework_for_E-learning" target="_blank" rel="noopener">
-        <div class="year">2015</div>
-        <div class="title">A Conceptual Framework for E-learning</div>
-        <div class="venue">IEEE International Conference on MOOC</div>
-      </a>
-      <a class="writing-row" href="https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages" target="_blank" rel="noopener">
-        <div class="year">2019</div>
-        <div class="title">A Concept for Securing Data on Web-Pages</div>
-        <div class="venue">National Conference on Cyber Security</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section contact-block">
-  <div class="container-narrow">
-    <span class="eyebrow reveal">/ contact</span>
-    <h2 class="big reveal" style="margin-block-start: var(--space-6);">
-      Let&#8217;s build something<br>
-      <em>that actually ships.</em>
-    </h2>
-    <div class="actions reveal">
-      <a href="mailto:raiaman15@gmail.com" class="magnet">raiaman15@gmail.com <span class="arrow">&#8594;</span></a>
-      <a href="https://linkedin.com/in/raiaman15" class="magnet outline" target="_blank" rel="noopener">LinkedIn <span class="arrow">&#8599;</span></a>
-      <a href="https://github.com/raiaman15" class="magnet outline" target="_blank" rel="noopener">GitHub <span class="arrow">&#8599;</span></a>
-      <a href="https://researchgate.net/profile/Aman_Rai10" class="magnet outline" target="_blank" rel="noopener">ResearchGate <span class="arrow">&#8599;</span></a>
-    </div>
-  </div>
-</section>
-
+<footer class="wrap site-footer">
+  <a class="mail" href="mailto:raiaman15@gmail.com">raiaman15@gmail.com</a>
+  <a href="https://linkedin.com/in/raiaman15">LinkedIn</a>
+  <a href="https://github.com/raiaman15">GitHub</a>
+  <a href="https://researchgate.net/profile/Aman_Rai10">ResearchGate</a>
+</footer>
   </main>
-
-  <footer class="site-footer print-hide">
-    <div class="container">
-      <div>&#169; 2026 Aman Rai &middot; Built with Python &middot; Jinja2 &middot; GSAP &middot; Lenis</div>
-      <div>
-        <a href="data/resume.json">resume.json</a> &middot;
-        <a href="llms.txt">llms.txt</a> &middot;
-        <a href="https://github.com/raiaman15">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- GSAP + Lenis (smooth scroll & scroll-driven motion) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
-
-  <script src="assets/js/theme.min.js" defer></script>
-  <script src="assets/js/portfolio-v2.min.js" defer></script>
+  <script src="assets/js/stack.min.js" defer></script>
 </body>
 </html>

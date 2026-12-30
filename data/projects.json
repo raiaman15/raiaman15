@@ -1,4 +1,35 @@
 {
+  "products": [
+    {
+      "slug": "jupyter-analyst",
+      "name": "Data analyst for Jupyter",
+      "tagline": "A multi-agent analyst that works inside a notebook",
+      "description": "Built a multi-agent analyst with 31 agents, read-only data access, a separate agent that checks every claim, and 15 evaluation cases.",
+      "stack": ["Agents", "Evaluation", "Python"]
+    },
+    {
+      "slug": "easemylease",
+      "name": "EaseMyLease",
+      "tagline": "A home rental app that people can also run from ChatGPT or Claude",
+      "description": "Shipped a home rental web app that people can also run from ChatGPT or Claude: 46 MCP tools, OAuth 2.1 sign-in, and binding steps kept for a person.",
+      "stack": ["MCP", "OAuth 2.1", "TypeScript"],
+      "url": "https://easymylease.in"
+    },
+    {
+      "slug": "myfoodcraving",
+      "name": "MyFoodCraving",
+      "tagline": "The data platform behind a catalogue of 1,326 recipes, at an early stage",
+      "description": "Run a 42-job Dagster pipeline behind a catalogue of 1,326 recipes, on Postgres with row-level security on every public table.",
+      "stack": ["Dagster", "PostgreSQL", "Python"]
+    },
+    {
+      "slug": "claude-code-plugins",
+      "name": "Claude Code plugins",
+      "tagline": "Claude plans and reviews while isolated Codex workers write the code",
+      "description": "Published plugins in which Claude plans and reviews while isolated Codex workers write the code.",
+      "stack": ["Claude Code", "Codex"]
+    }
+  ],
   "projects": [
     {
       "slug": "geo-search-engine",
@@ -7,18 +38,8 @@
       "description": "A search engine implementation in PHP with Laravel — an early exploration of building search systems end to end.",
       "stack": ["PHP", "Laravel"],
       "url": "https://github.com/raiaman15/GeoSearchEngine",
-      "year": 2018,
+      "year": 2016,
       "note": "first OSS project that picked up stars"
-    },
-    {
-      "slug": "claude-code-mobile",
-      "name": "Claude Code Mobile",
-      "tagline": "Drive Claude Code from your phone",
-      "description": "A wrapper that lets you control Claude Code from a mobile device — exploring how coding agents can be embedded in non-desktop workflows.",
-      "stack": ["Agents", "Mobile", "Tooling"],
-      "url": "https://github.com/raiaman15/claude-code-mobile",
-      "year": 2025,
-      "note": "agents are the new keyboards"
     },
     {
       "slug": "stock-market-analysis",
@@ -36,7 +57,8 @@
       "description": "Customer-level churn prediction for a leading telecom firm. Built predictive models and surfaced the key indicators of churn.",
       "stack": ["Python", "Pandas", "ML"],
       "url": "https://github.com/raiaman15/4-Telecom-Churn-Case-Study--Group--Python",
-      "year": 2019
+      "year": 2019,
+      "note": "group coursework"
     },
     {
       "slug": "nyc-parking",
@@ -45,7 +67,8 @@
       "description": "Exploratory analysis of NYC parking tickets across multiple years using PySpark.",
       "stack": ["PySpark", "Big Data"],
       "url": "https://github.com/raiaman15/5-NYC-Parking-Case-Study--Group--PySpark",
-      "year": 2019
+      "year": 2019,
+      "note": "group coursework"
     },
     {
       "slug": "ny-taxi-hive",
