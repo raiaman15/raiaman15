@@ -1,38 +1,62 @@
 {% extends "base.html.jinja" %}
-{% set start = 'agents' %}
 
 {% block head %}
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="preload" as="image" type="image/webp" href="assets/img/stack/{{ start }}.webp">
+  <link rel="preload" as="image" type="image/webp" href="assets/film/start.webp" media="(min-aspect-ratio: 9/10)">
+  <link rel="preload" as="image" type="image/webp" href="assets/film/start-tall.webp" media="(max-aspect-ratio: 9/10)">
 {% endblock %}
 
 {% block content %}
-<section class="hero wrap">
-  <div class="intro">
-    <h1>I build the whole stack, agents included.</h1>
-    <p class="lead">{{ resume.tagline }} at {{ resume.experience[0].company }}, in {{ resume.contact.location }}. Pick a layer to see what I’ve built there.</p>
-  </div>
+{# The scroll film. Without 3D, without JavaScript or with reduced motion, the picture, the title and the layer
+   sections below it tell the same story. film/src/film.js moves everything in here. #}
+<section class="film" id="film" data-base="assets/film/" data-version="{{ film_version }}" aria-labelledby="film-title">
+  <div class="stage">
+    <picture class="poster">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/film/start-tall.webp">
+      <img src="assets/film/start.webp" width="1600" height="1000" alt="A stack of five coloured plates. On the top one stand a house, a phone, books and a large screen">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
 
-  {# The picture repeats the layer links below it, so it is hidden from screen readers. #}
-  <div class="stack" data-stack data-open="{{ (layers | map(attribute='id') | list).index(start) }}" style="--open: {{ (layers | map(attribute='id') | list).index(start) }}" aria-hidden="true">
-    {% for layer in layers | reverse %}
-    <div class="plate" data-plate="{{ layer.id }}" style="--i: {{ loop.revindex0 }}">
-      <img src="assets/img/stack/{{ layer.id }}.webp" width="1280" height="1002" alt="">
-      <span class="hit"></span>
+    <div class="title">
+      <h1 id="film-title">I build the whole stack.</h1>
+      <p>{{ resume.name }}, {{ resume.tagline }}</p>
+      <i class="hint" aria-hidden="true"></i>
     </div>
-    {% endfor %}
-  </div>
 
-  <div class="layers" data-layers aria-label="Layers of the stack">
     {% for layer in layers %}
-    <a href="#{{ layer.id }}" id="tab-{{ layer.id }}" data-tab="{{ layer.id }}" style="--colour: {{ layer.colour }}">{{ layer.name }}</a>
+    {% for line in layer.beats %}
+    <p class="say" data-layer="{{ layers.index(layer) }}" data-beat="{{ loop.index0 }}">{{ line }}</p>
     {% endfor %}
+    {% for work in layer.work %}
+    <p class="tag" data-layer="{{ layers.index(layer) }}" data-tag="{{ loop.index0 }}">
+      {% if work.url is defined %}<a href="{{ work.url }}">{{ work.name }}</a>{% else %}<b>{{ work.name }}</b>{% endif %}
+
+      <span>{{ work.line }}</span>
+    </p>
+    {% endfor %}
+    {% endfor %}
+
+    {% for line in ending.beats %}
+    <p class="say" data-layer="5" data-beat="{{ loop.index0 }}">{{ line }}</p>
+    {% endfor %}
+    {% for layer in layers %}
+    <p class="tag mine {{ loop.cycle('is-left', 'is-right') }}" data-layer="5" data-tag="{{ loop.index0 }}" style="--colour: {{ layer.colour }}"><b>{{ layer.mine }}</b></p>
+    {% endfor %}
+    <p class="end"><a class="button" href="resume.html">See my resume</a> <a href="mailto:{{ resume.contact.email }}">Email me</a></p>
+
+    <p class="floor" aria-hidden="true" data-names="{{ layers | map(attribute='name') | join('|') }}"></p>
+    <nav class="rail" aria-label="Layers of the stack">
+      {% for layer in layers %}
+      <button type="button" style="--colour: {{ layer.colour }}"><span class="sr-only">{{ layer.name }}</span></button>
+      {% endfor %}
+    </nav>
+    <button type="button" class="play" aria-label="Play"><i aria-hidden="true"></i><span class="play-word" aria-hidden="true">Play</span></button>
   </div>
 </section>
 
-<div class="wrap">
+<div class="wrap panels">
   {% for layer in layers %}
-  <section class="panel{{ ' is-open' if layer.id == start }}" id="{{ layer.id }}" data-panel="{{ layer.id }}" aria-labelledby="heading-{{ layer.id }}" style="--dark: {{ layer.dark }}">
+  <section class="panel" id="{{ layer.id }}" aria-labelledby="heading-{{ layer.id }}" style="--dark: {{ layer.dark }}">
     <div class="panel-head">
       <h2 id="heading-{{ layer.id }}">{{ layer.heading }}</h2>
       {% for group in resume.skills if group.layer is defined and group.layer == layer.id %}
@@ -52,15 +76,32 @@
   {% endfor %}
 </div>
 
+<section class="wrap split" id="solo" aria-labelledby="solo-heading">
+  <div>
+    <h2 id="solo-heading">{{ ending.heading }}</h2>
+    {% for line in ending.text %}
+    <p>{{ line }}</p>
+    {% endfor %}
+  </div>
+  <ul class="rows">
+    {% for product in products %}
+    <li>
+      <p class="name">{% if product.url is defined %}<a href="{{ product.url }}">{{ product.name }}</a>{% else %}{{ product.name }}{% endif %}</p>
+      <p>{{ product.tagline }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
 <section class="wrap split" id="career" aria-labelledby="career-heading">
   <div>
     <h2 id="career-heading">Where I built it</h2>
     <p>The colours show which layers I worked on in each place.</p>
   </div>
-  <ul class="roles">
+  <ul class="rows roles">
     {% for role in resume.experience + resume.consulting + resume.freelance %}
     <li>
-      <p><strong>{{ role.short }}</strong><br>{{ role.title }}</p>
+      <p class="name">{{ role.short }}<span>{{ role.title }}</span></p>
       <p class="when">{{ role.kind }}<br>{{ role.start | month }} to {{ role.end | month }}</p>
       <p class="chips">
         <span class="sr-only">Layers: {% for layer in layers if layer.id in role.layers %}{{ layer.name }}{{ "" if loop.last else ", " }}{% endfor %}</span>
@@ -93,5 +134,5 @@
 {% endblock %}
 
 {% block scripts %}
-  <script src="assets/js/stack.min.js" defer></script>
+  <script type="module" src="assets/js/film.js?v={{ film_version }}"></script>
 {% endblock %}

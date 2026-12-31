@@ -1,0 +1,13 @@
+{
+  "name": "stack-film",
+  "private": true,
+  "type": "module",
+  "description": "The scroll film on the home page. `npm run build` writes assets/js/film.js, which is kept in git.",
+  "scripts": {
+    "build": "esbuild src/film.js --bundle --minify --format=esm --target=es2022 --legal-comments=none --banner:js=\"/* three.js, MIT License, Copyright 2010-2026 three.js authors */\" --outfile=../assets/js/film.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

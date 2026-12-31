@@ -1,9 +1,10 @@
 """Render static site from JSON data + Jinja2 templates.
 
-Also minifies each CSS and JS file, so the live site serves the .min files
-(templates reference the minified paths).
+Also minifies each CSS file, so the live site serves the .min files (templates
+reference the minified paths). The film's script is bundled separately, see film/.
 """
 from __future__ import annotations
+import hashlib
 import json
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -11,7 +12,6 @@ from pathlib import Path
 from typing import Any
 
 import rcssmin
-import rjsmin
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from scripts.validate import validate_resume
@@ -25,7 +25,6 @@ SITE_URL = "https://raiaman15.github.io"
 PDF_NAME = "aman-rai-resume.pdf"  # printed from resume.html by scripts/resume_pdf.py
 
 CSS_FILES = ["site.css", "resume.css"]
-JS_FILES = ["stack.js"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -84,11 +83,18 @@ def _build_sitemap(pages: list[str]) -> str:
 
 
 def _minify_assets(output_dir: Path, out: BuildOutput) -> None:
-    """Minify every CSS and JS file into <output_dir>/assets/{css,js}/*.min.*"""
-    for kind, names, minify in (("css", CSS_FILES, rcssmin.cssmin), ("js", JS_FILES, rjsmin.jsmin)):
-        for name in names:
-            text = (ASSETS / kind / name).read_text(encoding="utf-8")
-            _write(output_dir, f"assets/{kind}/{name.replace('.', '.min.')}", minify(text), out)
+    """Minify every CSS file into <output_dir>/assets/css/*.min.css"""
+    for name in CSS_FILES:
+        text = (ASSETS / "css" / name).read_text(encoding="utf-8")
+        _write(output_dir, f"assets/css/{name.replace('.', '.min.')}", rcssmin.cssmin(text), out)
+
+
+def _film_version() -> str:
+    """Changes with the film's script or models, so that browsers fetch the new ones."""
+    digest = hashlib.sha256()
+    for path in [ASSETS / "js" / "film.js", *sorted((ASSETS / "film").glob("*"))]:
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
 
 
 def build_site(repo_root: Path | None = None, output_dir: Path | None = None) -> BuildOutput:
@@ -98,10 +104,10 @@ def build_site(repo_root: Path | None = None, output_dir: Path | None = None) ->
 
     resume = _load_json("resume.json")
     projects = _load_json("projects.json")
-    layers = _load_json("layers.json")["layers"]
+    stack = _load_json("layers.json")
     validate_resume(resume)
 
-    # Minify CSS + JS before rendering templates (templates reference .min paths)
+    # Minify CSS before rendering templates (templates reference .min paths)
     _minify_assets(output_dir, out)
 
     env = _env()
@@ -111,7 +117,9 @@ def build_site(repo_root: Path | None = None, output_dir: Path | None = None) ->
         "resume": resume,
         "products": projects["products"],
         "projects": projects["projects"],
-        "layers": layers,
+        "layers": stack["layers"],
+        "ending": stack["ending"],
+        "film_version": _film_version(),
         "title": f"{resume['name']} — {resume['tagline']}",
         "build_year": datetime.now(timezone.utc).year,
     }

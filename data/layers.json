@@ -7,6 +7,28 @@
       "picture": "A home rental listing on a screen, its house standing on the plate, a recipe on a phone, and books with a graduation cap",
       "colour": "#f2b632",
       "dark": "#8a5a00",
+      "beats": [
+        "It starts with a tap.",
+        "On the web or on a phone.",
+        "To find a home, cook a meal or learn.",
+        "Every control from one design system."
+      ],
+      "work": [
+        {
+          "name": "EaseMyLease",
+          "line": "Home rental app, live",
+          "url": "https://easymylease.in"
+        },
+        {
+          "name": "MyFoodCraving",
+          "line": "Recipes, early stage"
+        },
+        {
+          "name": "MontBit",
+          "line": "E-learning on web and mobile, sellable in three months"
+        }
+      ],
+      "mine": "I design what people touch",
       "proof": [
         {
           "claim": "Took an e-learning product, web and mobile, from nothing to sellable within three months",
@@ -30,6 +52,27 @@
       "picture": "Robots at laptops linked to a planner robot in front of its task board, a dark robot checking papers with a magnifier, and a person pressing the approve button at a gate",
       "colour": "#e5533d",
       "dark": "#b8341f",
+      "beats": [
+        "One agent plans the work.",
+        "Others do it side by side.",
+        "Another checks every claim.",
+        "Nothing ships until a person says yes."
+      ],
+      "work": [
+        {
+          "name": "Data analyst for Jupyter",
+          "line": "31 agents, one of them checks each claim"
+        },
+        {
+          "name": "Claude Code plugins",
+          "line": "Claude plans, Codex workers write the code"
+        },
+        {
+          "name": "Acquia",
+          "line": "Language model features in an existing product"
+        }
+      ],
+      "mine": "I direct the agents",
       "proof": [
         {
           "claim": "Built a multi-agent data analyst: 31 agents, read-only data access, and one that checks each claim",
@@ -52,6 +95,28 @@
       "picture": "Two chat windows and a globe wired into one server tower, a keypad with 46 tool keys, and a padlock with its key",
       "colour": "#4a86dc",
       "dark": "#285fb0",
+      "beats": [
+        "AI assistants plug straight in.",
+        "One server answers them all.",
+        "46 tools, one key each.",
+        "Every one behind a sign-in."
+      ],
+      "work": [
+        {
+          "name": "EaseMyLease",
+          "line": "46 tools over MCP, OAuth 2.1 sign-in",
+          "url": "https://easymylease.in"
+        },
+        {
+          "name": "Oostelijke Onderneming",
+          "line": "Live backend for data processing"
+        },
+        {
+          "name": "Prescinto",
+          "line": "API endpoints for end customers"
+        }
+      ],
+      "mine": "I connect it all",
       "proof": [
         {
           "claim": "Opened a live product to ChatGPT and Claude: 46 tools over MCP, with OAuth 2.1 sign-in",
@@ -75,6 +140,27 @@
       "picture": "Mixed blocks poured into a funnel, sorted by a machine into neat rows, next to databases and a dashboard",
       "colour": "#35946c",
       "dark": "#1f6e4d",
+      "beats": [
+        "Data arrives in a mess.",
+        "Pipelines put it in order.",
+        "It gets a place to live.",
+        "Then it answers questions."
+      ],
+      "work": [
+        {
+          "name": "Acquia",
+          "line": "Analytics platform that clients run themselves"
+        },
+        {
+          "name": "MyFoodCraving",
+          "line": "42 jobs behind 1,326 recipes"
+        },
+        {
+          "name": "Prescinto",
+          "line": "Pipelines for clean energy data"
+        }
+      ],
+      "mine": "I turn data into answers",
       "proof": [
         {
           "claim": "Designed and built an analytics platform on which clients run their own analysis",
@@ -97,6 +183,27 @@
       "picture": "Server racks, a crane stacking containers, and boxes passing a checking gate on a conveyor belt",
       "colour": "#5a5f86",
       "dark": "#44496e",
+      "beats": [
+        "Every release passes a check.",
+        "Then it is lifted into place.",
+        "Servers keep it running.",
+        "And it recovers when one fails."
+      ],
+      "work": [
+        {
+          "name": "Acquia",
+          "line": "Machine learning infrastructure that recovers fast"
+        },
+        {
+          "name": "Acquia",
+          "line": "Release pipelines the team works on"
+        },
+        {
+          "name": "MyFoodCraving",
+          "line": "63 tables with row-level security, nightly backups"
+        }
+      ],
+      "mine": "I ship it and keep it up",
       "proof": [
         {
           "claim": "Strengthened machine learning infrastructure for resilience and rapid recovery",
@@ -112,5 +219,16 @@
         }
       ]
     }
-  ]
+  ],
+  "ending": {
+    "beats": [
+      "One tap, five layers.",
+      "One person can run them all."
+    ],
+    "heading": "A company of one",
+    "text": [
+      "I decide what to build, set the requirements, choose the design and approve every release.",
+      "AI agents do most of the building and check each other’s work, across all five layers."
+    ]
+  }
 }

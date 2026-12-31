@@ -22,6 +22,18 @@ def test_every_layer_has_proof_skills_and_a_picture(layers, resume, repo_root):
         assert (repo_root / "assets" / "img" / "stack" / f"{layer['id']}.webp").exists()
 
 
+def test_every_layer_has_its_part_in_the_film(layers, repo_root):
+    film = repo_root / "assets" / "film"
+    for layer in layers:
+        assert len(layer["beats"]) == 4, f"{layer['id']} needs four captions"
+        assert len(layer["work"]) == 3, f"{layer['id']} needs three projects"
+        assert layer["mine"], f"{layer['id']} does not say what one person can do"
+        assert (film / f"{layer['id']}.bin").exists()
+        assert (film / f"{layer['id']}.webp").exists()
+    assert (film / "owner.bin").exists()
+    assert (repo_root / "assets" / "js" / "film.js").exists()
+
+
 def test_roles_and_skills_name_real_layers(layers, resume):
     known = {layer["id"] for layer in layers}
     roles = resume["experience"] + resume["consulting"] + resume["freelance"]
