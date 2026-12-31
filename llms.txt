@@ -5,7 +5,7 @@
 ## How Aman builds AI products, layer by layer
 
 ### Foundations: What I know, and keep learning
-- Software engineering since 2015. (Freelance, Infosys, Prescinto, MontBit, Oostelijke Onderneming, Acquia) I started as a freelancer. Then came Fortune 500 clients at Infosys, clean energy, e-learning and data companies. Today I work on a software product at Acquia.
+- Software engineering since 2015. (Freelance, Infosys, Prescinto, MontBit, Oostelijke Onderneming, Acquia) I started as a freelancer, with websites and web apps for small companies and startups. Then came Fortune 500 clients at Infosys, clean energy, e-learning and data companies. Today I work on a software product at Acquia.
 - Data science and machine learning. (M.Sc. with Distinction, now Staff Machine Learning Engineer) First a PG Diploma from IIIT Bangalore, then the M.Sc. from Liverpool John Moores University, and machine learning in my daily work since.
 - New tools, tested before I trust them. (I compared 23 data tools on 51 features before building my own) I read, try a tool on a real task and keep only what holds up. Each choice is written down with its reason.
 

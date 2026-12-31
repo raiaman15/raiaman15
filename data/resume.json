@@ -149,19 +149,20 @@
   "freelance": [
     {
       "short": "Freelance",
-      "kind": "Non-profit app",
+      "kind": "Small companies, startups and a non-profit",
       "layers": ["data", "interface"],
       "title": "Freelancer and team lead",
       "location": "Uttar Pradesh, India",
       "start": "2015",
       "end": "2020-12",
       "bullets": [
+        "Built websites and web applications for small companies and startups.",
         "Led the development of a Web & Mobile App for an NGO, delivered within seven months.",
         "Remotely managed a diverse team of developers and ran three internships for freshers."
       ],
       "stack": ["React Native", "Python", "Team Leadership", "Mentorship"],
       "resume_bullets": [
-        "Led an NGO’s web and mobile app to delivery in seven months; ran three internships."
+        "Built websites and web applications for small companies and startups. Led an NGO’s web and mobile app to delivery in seven months; ran three internships."
       ]
     }
   ],
