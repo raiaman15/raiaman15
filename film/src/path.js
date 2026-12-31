@@ -26,8 +26,9 @@ export function wayThrough(keys) {
 
 const EVEN = .65 // 0: every beat takes the same scroll, 1: the camera moves the same with every pixel of scroll
 
-/** Gives the beats in which the camera travels far more of the scroll. Returns the way from scroll to beat and back, both from 0 to `total`. */
-export function evenly(way, total) {
+/** Gives the beats in which the camera travels far more of the scroll. `busy(u)` is 1 where things move although the camera does not.
+    Returns the way from scroll to beat and back, both from 0 to `total`. */
+export function evenly(way, total, busy) {
   const N = Math.round(total * 25), far = v => v.size * 2.6, look = v => {
     const a = v.turn * Math.PI / 180, b = v.tilt * Math.PI / 180, d = far(v)
     return [v.x + d * Math.sin(a) * Math.cos(b), v.y + d * Math.sin(b), v.z + d * Math.cos(a) * Math.cos(b)]
@@ -37,7 +38,7 @@ export function evenly(way, total) {
     return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) / far(a)
   })
   const mean = speed.reduce((a, b) => a + b) / N, sums = [0]
-  for (const v of speed) sums.push(sums.at(-1) + (1 - EVEN) + EVEN * v / mean)
+  speed.forEach((v, i) => sums.push(sums.at(-1) + (1 - EVEN) + EVEN * Math.max(v / mean, 1.1 * busy(i / N * total))))
   const all = sums[N], find = (from, to) => v => {
     let lo = 0, hi = N
     while (hi - lo > 1) { const m = (lo + hi) >> 1; if (from(m) <= v) lo = m; else hi = m }

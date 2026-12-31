@@ -1,5 +1,14 @@
 # Decisions
 
+## 31 Dec 2026: the stack shows a builder
+
+Aman wants a hiring company to see one person who delivers AI products from idea to live. The five layers of a software diagram said "I know the parts". The new story is "one idea becomes a finished product".
+
+- **From the ground up:** foundations, workshop, intelligence, data and tools, interface, live, and the finished products on top. Every part names the real work it comes from, so proof comes with each skill.
+- **Products are switches:** the site is designed as if all current products are finished. Each one has `show` in `data/projects.json`, and one that is not finished when the site goes live stays off.
+- **Even scroll:** the camera used to stop at every object and jump to the next. It now follows one curve that slows down but does not stop.
+- **One file for each plate** in `art/plates/` and `film/src/acts/`, so a layer can be changed alone.
+
 ## 31 Dec 2026: the stack becomes a scroll film
 
 Aman asked for scrolling alone to tell the story, with small animations inside each layer, the related projects shown on the objects, and the page around it kept quiet. The camera follows one tap down through the five layers and ends on what one person can run.

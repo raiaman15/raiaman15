@@ -2,7 +2,7 @@
   "name": "Aman Rai",
   "tagline": "Staff Machine Learning Engineer",
   "career_start_year": 2017,
-  "summary": "Working since 2017 across machine learning infrastructure, data platforms and agent systems, in a software product company, a large services firm, startups, consulting and a non-profit. Directs AI coding agents across several products: sets the requirements, decides the design and approves each release.",
+  "summary": "Builds AI products end to end, alone: sets the requirements, chooses the design, directs a crew of AI agents that write the code, and approves every release. In software since 2017, then data science and machine learning, at a product company, a large services firm, startups and a non-profit.",
   "contact": {
     "email": "raiaman15@gmail.com",
     "phone": "+91 7007488735",
@@ -14,27 +14,19 @@
     ]
   },
   "skills": [
-    {
-      "group": "AI",
-      "layer": "agents",
-      "items": ["Machine learning", "Agent systems", "Evaluation", "MCP", "Prompt engineering", "Claude Code", "OpenAI and Anthropic APIs", "Computer vision"]
-    },
-    { "group": "Services", "layer": "services", "items": ["Python", "Django", "REST", "GraphQL", "Microservices", "Node.js"] },
-    { "group": "Data", "layer": "data", "items": ["Dagster", "PostgreSQL", "MySQL", "SQL", "PySpark", "pandas", "NumPy", "SciPy", "Plotly"] },
-    {
-      "group": "Interface",
-      "layer": "interface",
-      "items": ["TypeScript", "JavaScript", "React", "Flutter", "Design systems", "Accessibility", "UI and UX design"]
-    },
-    { "group": "Infrastructure", "layer": "infra", "items": ["AWS", "Docker", "CI/CD", "GitHub Actions", "Cloudflare Workers", "Supabase"] },
-    { "group": "Practice", "items": ["Test-driven development", "Code review", "Agile"] }
+    { "group": "Foundations", "layer": "foundations", "items": ["Python", "SQL", "TypeScript", "JavaScript", "Machine learning", "Statistics", "pandas", "NumPy", "SciPy", "Plotly"] },
+    { "group": "Building with AI", "layer": "workshop", "items": ["Claude Code", "Multi-agent workflows", "Prompt engineering", "TDD", "Code review", "Agile"] },
+    { "group": "AI in products", "layer": "intelligence", "items": ["OpenAI and Anthropic APIs", "Embeddings and retrieval", "Evaluation", "Computer vision"] },
+    { "group": "Data and tools", "layer": "data", "items": ["MCP", "REST", "GraphQL", "Django", "Microservices", "Node.js", "PostgreSQL", "MySQL", "Dagster", "PySpark"] },
+    { "group": "Interface", "layer": "interface", "items": ["React", "Flutter", "Design systems", "Accessibility", "UI and UX design"] },
+    { "group": "Live", "layer": "live", "items": ["AWS", "Docker", "CI/CD", "GitHub Actions", "Cloudflare Workers", "Supabase"] }
   ],
   "experience": [
     {
       "company": "Acquia",
       "short": "Acquia",
       "kind": "Software product company",
-      "layers": ["agents", "services", "data", "infra"],
+      "layers": ["intelligence", "data", "live"],
       "title": "Staff Machine Learning Engineer",
       "location": "Maharashtra, India",
       "work_mode": "Remote",
@@ -53,7 +45,7 @@
       "company": "Oostelijke Onderneming LLP",
       "short": "Oostelijke Onderneming",
       "kind": "Data processing and analytics",
-      "layers": ["services", "data", "infra"],
+      "layers": ["data", "live"],
       "title": "Senior Python Developer",
       "location": "Maharashtra, India",
       "work_mode": "Remote",
@@ -76,7 +68,7 @@
       "company": "MontBit Technologies Limited",
       "short": "MontBit",
       "kind": "E-learning product",
-      "layers": ["interface", "data"],
+      "layers": ["data", "interface"],
       "title": "IT Project Manager",
       "location": "Vancouver, Canada",
       "work_mode": "Remote",
@@ -97,7 +89,7 @@
       "company": "Infosys Limited",
       "short": "Infosys",
       "kind": "Large services firm",
-      "layers": ["interface", "services"],
+      "layers": ["data", "interface"],
       "title": "Senior Systems Engineer",
       "location": "Maharashtra, India",
       "work_mode": "On-site",
@@ -122,7 +114,7 @@
       "company": "Prescinto Technologies Private Limited",
       "short": "Prescinto",
       "kind": "Clean energy",
-      "layers": ["services", "data"],
+      "layers": ["data"],
       "title": "Consultant",
       "location": "Ahmedabad, India",
       "start": "2020-01",
@@ -158,7 +150,7 @@
     {
       "short": "Freelance",
       "kind": "Non-profit app",
-      "layers": ["interface", "services"],
+      "layers": ["data", "interface"],
       "title": "Freelance Team Lead",
       "location": "Uttar Pradesh, India",
       "start": "2018-01",

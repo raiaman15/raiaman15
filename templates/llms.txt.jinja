@@ -3,13 +3,18 @@
 
 > {{ resume.tagline }} at {{ resume.experience[0].company }}, in {{ resume.contact.location }}. {{ resume.summary }}
 
-## What {{ resume.name.split()[0] }} has built, by layer
+## How {{ resume.name.split()[0] }} builds AI products, layer by layer
 {% for layer in layers %}
 
-### {{ layer.name }}: {{ layer.heading }}
-{% for item in layer.proof %}
-- {{ item.claim }} ({{ item.source }})
+### {{ layer.name }}: {{ layer.line }}
+{% for part in layer.parts %}
+- {{ part.text }} ({{ part.proof }})
 {% endfor %}
+{% endfor %}
+
+## {{ finished.name }}
+{% for product in products %}
+- {{ product.name }}: {{ product.description }}
 {% endfor %}
 
 ## Pages
@@ -18,7 +23,7 @@
 - [Resume as PDF]({{ site_url }}/{{ pdf_name }})
 - [Resume as JSON]({{ site_url }}/data/resume.json)
 - [Projects as JSON]({{ site_url }}/data/projects.json)
-- [Layers and proof as JSON]({{ site_url }}/data/layers.json)
+- [Layers as JSON]({{ site_url }}/data/layers.json)
 
 ## Elsewhere
 {% for link in resume.contact.links %}

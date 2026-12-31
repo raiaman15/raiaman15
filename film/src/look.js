@@ -24,14 +24,10 @@ export function table(width, height) {
 const MOVE = /* glsl */`
 attribute vec4 facing;
 uniform highp sampler2D uParts;
-uniform float uRange, uOpen;
+uniform float uRange;
 vec4 partRow(int row) { return texelFetch(uParts, ivec2(row, int(aPart.w * 32767. + .5)), 0); }
 vec3 inPart(vec3 p) { vec4 q = vec4(p, 1.); return vec3(dot(partRow(0), q), dot(partRow(1), q), dot(partRow(2), q)); }
-vec3 ownPlace() {
-  vec3 p = aPart.xyz * uRange;
-  if (aPart.w < .00001 && p.y > ${(TOP + .001).toFixed(3)}) p.y = mix(${(TOP - .03).toFixed(3)}, p.y, uOpen);
-  return p;
-}
+vec3 ownPlace() { return aPart.xyz * uRange; }
 `
 
 const PAINT_HEAD = /* glsl */`
@@ -57,12 +53,23 @@ varying vec4 vLook;
 uniform sampler2D uGround;
 uniform vec3 uSky, uBack;
 uniform vec4 uSpark;
-uniform float uGlow, uOpen, uCover, uBright;
+uniform vec4 uSpots[4], uOpens;
+uniform float uGlow, uCover, uBright;
+/** How far the things around a place on the plate have come up: their shade comes up with them. */
+float openAt(vec2 p) {
+  float sum = 0., all = 0.;
+  for (int i = 0; i < 4; i++) {
+    vec2 d = max(abs(p - uSpots[i].xy) - uSpots[i].zw, 0.);
+    float w = 1. / (.02 + dot(d, d)); w *= w;
+    sum += w * clamp(uOpens[i], 0., 1.); all += w;
+  }
+  return sum / all;
+}
 `
 
 const LIGHT = /* glsl */`
 vec3 soft = vLight;
-if (vGround.z > .5) { vec3 g = texture2D(uGround, vGround.xy).rgb; soft = mix(vec3(.98), max(g * g * uBright, vec3(.3)), uOpen); }
+if (vGround.z > .5) { vec3 g = texture2D(uGround, vGround.xy).rgb; soft = mix(vec3(.98), max(g * g * uBright, vec3(.3)), openAt((vGround.xy - .5) * ${SIDE.toFixed(1)})); }
 soft *= uSky * uCover;
 vec3 toSpark = uSpark.xyz - vPlace; float far = dot(toSpark, toSpark);
 vec3 facingWorld = inverseTransformDirection(geometryNormal, viewMatrix);

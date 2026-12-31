@@ -10,10 +10,12 @@ makes every curve coarser, for the live 3D version of the same models.
 """
 from __future__ import annotations
 
+import tempfile
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from functools import lru_cache
 from math import cos, pi, radians, sin
+from pathlib import Path
 
 import bmesh
 import bpy
@@ -24,6 +26,7 @@ Points = Sequence[tuple[float, float]]
 INK, WHITE, PAPER, STEEL = "#1d2433", "#ffffff", "#f3efe6", "#c9d0da"
 YELLOW, RED, BLUE, GREEN, SLATE = "#f2b632", "#e5533d", "#4a86dc", "#35946c", "#5a5f86"
 WOOD, LEAF, GLOW = "#e0ad7f", "#5cb872", "#7dffb0"
+PLUM, TEAL, SKY, MINT, BLUSH, CREAM = "#8a6bd1", "#2f8f9d", "#a9d4fb", "#d3efdc", "#f9d2ca", "#fbe3a4"
 
 _parents: list[bpy.types.Object] = []
 _fine = True
@@ -200,10 +203,37 @@ def slab(at: Vec3, w: float, h: float, depth: float, colour: str, r: float = 0.1
     return prism(rounded(w, h, min(r, w / 2.01, h / 2.01)), at, depth, colour, flat, bevel, **look)
 
 
+@lru_cache(maxsize=1)
+def _font() -> bpy.types.VectorFont:
+    """The site's own typeface, as a file that Blender can read."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
+    font = TTFont(Path(__file__).resolve().parent.parent / "assets" / "fonts" / "mona-sans-latin.woff2")
+    font = instantiateVariableFont(font, {"wght": 700, "wdth": 104}, overlap=OverlapMode.REMOVE)
+    font.flavor = None
+    file = Path(tempfile.mkdtemp()) / "mona-sans.ttf"
+    font.save(file)
+    return bpy.data.fonts.load(str(file))
+
+
+def text(words: str, at: Vec3, height: float, colour: str, flat: bool = False, side: str = "CENTER",
+         depth: float = .02, **look: float) -> bpy.types.Object:
+    """Raised letters on a front face, or on a top face when `flat`."""
+    curve = bpy.data.curves.new("text", "FONT")
+    curve.body, curve.font, curve.size, curve.align_x, curve.align_y = words, _font(), height, side, "CENTER"
+    curve.extrude, curve.resolution_u, curve.space_character = depth, 3 if _fine else 1, .98
+    obj = _add(curve, at, material(colour, **look))
+    obj.rotation_euler = (0 if flat else radians(90), 0, 0)
+    return obj
+
+
 CHECK: Points = [(-.5, .02), (-.33, .19), (-.12, -.02), (.35, .45), (.52, .28), (-.12, -.36)]
 PLAY: Points = [(-.32, -.42), (.46, 0), (-.32, .42)]
 ARROW: Points = [(0, 0), (0, -1), (.24, -.78), (.4, -1.14), (.58, -1.06), (.42, -.7), (.72, -.7)]
 BOLT: Points = [(-.11, .56), (.38, .56), (.09, .11), (.41, .11), (-.27, -.61), (-.05, -.07), (-.38, -.07)]
+HEART: Points = [(.031 * 16 * sin(a) ** 3, .031 * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)) + .04)
+                 for a in (2 * pi * i / 28 for i in range(28))]
+STAR: Points = [((.5 if i % 2 == 0 else .22) * sin(pi * i / 5), (.5 if i % 2 == 0 else .22) * cos(pi * i / 5)) for i in range(10)]
 SHIELD: Points = [(0, .6), (.5, .42), (.5, -.05), (.32, -.4), (0, -.62), (-.32, -.4), (-.5, -.05), (-.5, .42)]
 
 

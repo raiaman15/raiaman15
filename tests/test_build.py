@@ -45,9 +45,9 @@ def test_index_html_shows_every_layer_with_its_proof(built, tmp_path, repo_root)
     for layer in layers:
         panel = soup.find(id=layer["id"])
         text = panel.get_text(" ", strip=True)
-        assert layer["heading"] in text
-        for proof in layer["proof"]:
-            assert proof["claim"] in text
+        assert layer["name"] in text
+        for part in layer["parts"]:
+            assert part["text"] in text
 
 
 def test_index_html_lists_every_role(built, tmp_path, repo_root):
@@ -72,8 +72,11 @@ def test_resume_html_renders_products_and_languages(built, tmp_path):
     assert "Hindi" in content
 
 
-def test_readme_and_llms_txt_come_from_the_data(built, tmp_path):
+def test_readme_and_llms_txt_come_from_the_data(built, tmp_path, repo_root):
+    layers = json.loads((repo_root / "data" / "layers.json").read_text())["layers"]
     for name in ("README.md", "llms.txt"):
         content = (tmp_path / name).read_text()
         assert "Staff Machine Learning Engineer" in content
-        assert "What thinks, and what checks it" in content
+        for layer in layers:
+            assert layer["name"] in content
+            assert layer["parts"][0]["text"] in content

@@ -40,7 +40,7 @@
   <section>
     <h2>Selected builds</h2>
     <ul>
-      {% for product in products %}
+      {% for product in products if product.resume %}
       <li><strong>{{ product.name }}.</strong> {{ product.description }}</li>
       {% endfor %}
     </ul>

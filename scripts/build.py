@@ -97,6 +97,17 @@ def _film_version() -> str:
     return digest.hexdigest()[:8]
 
 
+def _layers(layers: list[dict[str, Any]], products: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The layers, without the names of products that are switched off in projects.json."""
+    hidden = [p["name"] for p in products if not p["show"]]
+    unnamed = {"proof": "From one of my own products"}
+    return [
+        layer | {"parts": [{"text": part["text"]} | unnamed if any(name in part["proof"] for name in hidden) else part
+                           for part in layer["parts"]]}
+        for layer in layers
+    ]
+
+
 def build_site(repo_root: Path | None = None, output_dir: Path | None = None) -> BuildOutput:
     """Render full site. Returns BuildOutput listing written files."""
     output_dir = output_dir or ROOT
@@ -115,9 +126,11 @@ def build_site(repo_root: Path | None = None, output_dir: Path | None = None) ->
         "site_url": SITE_URL,
         "pdf_name": PDF_NAME,
         "resume": resume,
-        "products": projects["products"],
+        "products": [p for p in projects["products"] if p["show"]],
         "projects": projects["projects"],
-        "layers": stack["layers"],
+        "layers": _layers(stack["layers"], projects["products"]),
+        "opening": stack["opening"],
+        "finished": stack["products"],
         "ending": stack["ending"],
         "film_version": _film_version(),
         "title": f"{resume['name']} — {resume['tagline']}",

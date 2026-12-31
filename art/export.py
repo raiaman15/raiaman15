@@ -6,7 +6,7 @@ Blender computes beforehand (sky, plus sun light that bounces off other things).
 The page adds the direct sun and its shadows itself. The light that falls on a
 plate is a picture, because shades of things standing on it need sharp detail.
 
-    uv run --no-project --python 3.11 --with bpy==4.5.18 --with pillow python -m art.export [layer ...]
+    uv run --no-project --python 3.11 --with bpy==4.5.18 --with pillow --with fonttools --with brotli --with skia-pathops python -m art.export [layer ...]
 
 File: gzip of [length of head: uint32][head: JSON][vertices][triangles], see pack().
 """
@@ -122,7 +122,7 @@ def read_shapes(looks: list[str]) -> tuple[list[bpy.types.Object | None], list[S
     for obj in bpy.context.scene.objects:
         if "part" in obj:
             owners.setdefault(path_of(obj), obj)
-        if obj.type not in ("MESH", "CURVE"):
+        if obj.type not in ("MESH", "CURVE", "FONT"):
             continue
         owner, shape = owner_of(obj), obj.evaluated_get(graph)
         mesh = shape.to_mesh()
@@ -152,7 +152,9 @@ def weld(pieces: list[tuple]) -> Shape:
     for at, normal, look in pieces:
         key = np.round(np.hstack((at * 2000, normal * 60))).astype(np.int64)
         _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
-        a, n, f = split_long(at[first], normal[first], back.reshape(-1, 3))
+        corners = back.reshape(-1, 3)
+        corners = corners[(corners != np.roll(corners, 1, axis=1)).all(axis=1)]  # slivers crash Blender
+        a, n, f = split_long(at[first], normal[first], corners)
         ats.append(a), normals.append(n), looks.append(np.full(len(a), look)), faces.append(f + count)
         count += len(a)
     return Shape(np.vstack(ats), np.vstack(normals), np.hstack(looks), np.vstack(faces))
@@ -311,7 +313,7 @@ def pack(parts: list[dict], shapes: list[Shape], lights: list[np.ndarray], looks
     order, flat = number_by_use(faces, len(at))
     following = np.concatenate(([0], np.maximum.accumulate(flat)[:-1] + 1))  # the next new vertex
     unit = float(np.abs(at).max()) / 32767
-    head = {"unit": unit, "vertices": len(order), "corners": len(flat), "solid": int((~clear).sum() * 3),
+    head = {"unit": unit, "plate": len(shapes[0].faces) * 3, "vertices": len(order), "corners": len(flat), "solid": int((~clear).sum() * 3),
             "bright": BRIGHTEST, "looks": [look_values(name) for name in looks], "parts": parts}
     text = json.dumps(head, separators=(",", ":")).encode()
     body = planes(np.round(at[order] / unit), 2) + planes(node[order, None], 2)
@@ -345,6 +347,7 @@ def describe(owners: list, names: list[str], shapes: list[Shape]) -> list[dict]:
 
 def export(name: str, samples: int, out: Path) -> None:
     kit.material.cache_clear()
+    kit._font.cache_clear()
     kit.web()
     scene = studio(64, samples)
     LAYERS[name]()
@@ -356,7 +359,7 @@ def export(name: str, samples: int, out: Path) -> None:
     places = [o.matrix_world.copy() if o else Matrix() for o in owners]
     loose = [is_loose(o) for o in owners]
     for obj in list(scene.objects):
-        if obj.type in ("MESH", "CURVE"):
+        if obj.type in ("MESH", "CURVE", "FONT"):
             bpy.data.objects.remove(obj)
     sky()
     scene.cycles.use_denoising = False
@@ -371,7 +374,8 @@ def export(name: str, samples: int, out: Path) -> None:
         if not free:
             ground = ground_light()
         for i, piece in zip(chosen, np.split(light, np.cumsum([len(shapes[i].at) for i in chosen])[:-1])):
-            lights[i] = piece
+            # Things that stand at the rim must not leave a stain on the plate when they are gone.
+            lights[i] = piece if owners[i] else np.maximum(piece, np.median(piece, axis=0) * .85)
         bpy.data.objects.remove(joined)
     out.mkdir(parents=True, exist_ok=True)
     file = out / f"{name}.bin"

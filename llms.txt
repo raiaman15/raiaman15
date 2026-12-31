@@ -1,33 +1,52 @@
 # Aman Rai
 
-> Staff Machine Learning Engineer at Acquia, in Noida, India. Working since 2017 across machine learning infrastructure, data platforms and agent systems, in a software product company, a large services firm, startups, consulting and a non-profit. Directs AI coding agents across several products: sets the requirements, decides the design and approves each release.
+> Staff Machine Learning Engineer at Acquia, in Noida, India. Builds AI products end to end, alone: sets the requirements, chooses the design, directs a crew of AI agents that write the code, and approves every release. In software since 2017, then data science and machine learning, at a product company, a large services firm, startups and a non-profit.
 
-## What Aman has built, by layer
+## How Aman builds AI products, layer by layer
 
-### Interface: What people touch
-- Took an e-learning product, web and mobile, from nothing to sellable within three months (MontBit, 2020 to 2021)
-- Led a web and mobile app for an NGO, delivered within seven months (Freelance, 2018 to 2020)
-- Designed and shipped a home rental app for owners and tenants (EaseMyLease, live)
+### Foundations: What I know, and keep learning
+- Software engineering since 2017. (Infosys, Prescinto, MontBit, Oostelijke Onderneming, Acquia)
+- Data science and machine learning. (M.Sc. with Distinction, now Staff Machine Learning Engineer)
+- New tools, tested before I trust them. (I compared 23 data tools on 51 features before building my own)
 
-### Agents: What thinks, and what checks it
-- Built a context layer that gives every coding agent the same facts about a project (ContextHub, preview)
-- Published Claude Code plugins in which Claude plans and reviews while isolated Codex workers write the code (3 plugins, 10 skills)
-- Added language model features to an existing product (Acquia, since May 2022)
+### Workshop: How I build with AI
+- Every product starts with a clear brief. (I set the requirements and choose the design)
+- Every agent works from the same facts. (ContextHub, one shared context for coding agents)
+- Claude plans. A crew of agents builds side by side. (My Claude Code plugins: 3 plugins, 10 skills)
+- Faults go back. Nothing ships without my yes. (Automated tests, then my own approval)
 
-### Services: What connects it
-- Opened a live product to ChatGPT and Claude: 46 tools over MCP, with OAuth 2.1 sign-in (EaseMyLease, live)
-- Kept a live backend running for data processing and analytics (Oostelijke Onderneming, 2021 to 2022)
-- Built API endpoints that serve insights to end customers (Prescinto, 2020)
+### Intelligence: It thinks
+- A language model turns plain words into data. (Acquia, language model features in an existing product)
+- Search finds what fits by meaning. (NGO help platform, each need matched to verified NGOs)
+- Some models run on your own computer. (PicArtist picks the best photos and cuts people out)
 
-### Data: What it knows
-- Designed and built an analytics platform on which clients run their own analysis (Acquia, since May 2022)
-- Run 42 Dagster jobs behind a catalogue of 1,326 recipes (MyFoodCraving, early stage)
-- Built pipelines that fed a clean energy data science team (Prescinto, 2020)
+### Data and tools: It knows things and can act
+- Pipelines turn mixed sources into clean data. (MyFoodCraving, 42 jobs behind 1,326 recipes)
+- Every table has its own lock. (MyFoodCraving, access rules on all 63 tables)
+- AI assistants plug in and use the app. (EaseMyLease, 46 MCP tools for ChatGPT, Claude and Gemini)
+- It signs people in, takes a payment and sends a message. (NGO help platform and EaseMyLease)
 
-### Infrastructure: What keeps it up
-- Strengthened machine learning infrastructure for resilience and rapid recovery (Acquia, since May 2022)
-- Built the development and release pipelines the team works on (Acquia, since May 2022)
-- Put row-level security on all 63 public tables, with nightly backups (MyFoodCraving, early stage)
+### Interface: People use it
+- On the web. (EaseMyLease, a home rental app, live)
+- A whole home in 3D. (My 3D smart home, with 80 device concepts)
+- One codebase, five phone apps. (EaseMyDisease, for owner, reception, doctor, nurse and patient)
+- Shared parts keep every screen alike. (EaseMyDisease, 117 parts in one design system)
+
+### Live: It runs, and recovers
+- Every version passes the same gate. (Acquia, release pipelines the team works on)
+- Private data stays private. (Permission checks and audits in my products)
+- When one server fails, another takes over. (Acquia, machine learning infrastructure built to recover fast)
+
+## Finished products
+- EaseMyLease: Shipped a home rental web app that people can also run from ChatGPT, Claude or Gemini: 46 MCP tools, OAuth 2.1 sign-in, and binding steps kept for a person.
+- 3D smart home: Built a website in which people walk through a home in 3D and meet 80 device concepts, drawn from code.
+- MyFoodCraving: Built a recipe product with apps for eaters and home chefs: 42 Dagster jobs keep 1,326 recipes in order, on Postgres with row-level security on all 63 tables.
+- PicArtist: Built a Mac app that picks the best photos, cuts people out and lays out a print book, with vision models that run on the computer itself.
+- EaseMyDisease: Built five clinic apps from one Flutter codebase, for owner, reception, doctor, nurse and patient, on one design system of 117 parts.
+- NGO help platform: Built a platform that matches each need to verified NGOs with embeddings and one model call, and takes donations by UPI.
+- Temporal data framework: Built a data framework on top of Temporal, with assets, partitions, backfills, checks and a data UI, after comparing 23 data tools on 51 features.
+- ContextHub: Built one living context that gives every coding agent the same facts about a project.
+- Claude Code plugins: Published plugins in which Claude plans and reviews while Codex workers write code.
 
 ## Pages
 - [Portfolio](https://raiaman15.github.io/)
@@ -35,7 +54,7 @@
 - [Resume as PDF](https://raiaman15.github.io/aman-rai-resume.pdf)
 - [Resume as JSON](https://raiaman15.github.io/data/resume.json)
 - [Projects as JSON](https://raiaman15.github.io/data/projects.json)
-- [Layers and proof as JSON](https://raiaman15.github.io/data/layers.json)
+- [Layers as JSON](https://raiaman15.github.io/data/layers.json)
 
 ## Elsewhere
 - [LinkedIn](https://linkedin.com/in/raiaman15)
