@@ -38,11 +38,11 @@ def _load_json(name: str) -> dict[str, Any]:
 
 
 def _month(value: str) -> str:
-    """Format '2022-05' as 'May 2022' and 'present' as 'now'."""
+    """Format '2022-05' as 'May 2022', '2015' as '2015' and 'present' as 'now'."""
     if value == "present":
         return "now"
-    year, month = value.split("-")
-    return f"{MONTHS[int(month) - 1]} {year}"
+    year, _, month = value.partition("-")
+    return f"{MONTHS[int(month) - 1]} {year}" if month else year
 
 
 def _env() -> Environment:
@@ -102,9 +102,17 @@ def _layers(layers: list[dict[str, Any]], products: list[dict[str, Any]]) -> lis
     hidden = [p["name"] for p in products if not p["show"]]
     unnamed = {"proof": "From one of my own products"}
     return [
-        layer | {"parts": [{"text": part["text"]} | unnamed if any(name in part["proof"] for name in hidden) else part
+        layer | {"parts": [{"text": part["text"]} | unnamed if any(name in json.dumps(part) for name in hidden) else part
                            for part in layer["parts"]]}
         for layer in layers
+    ]
+
+
+def _products(products: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The products that are switched on, each with a link to its page, or to a demo when it has no public one."""
+    return [
+        p | {"links": [{"label": p["url"].split("//")[1], "url": p["url"]} if "url" in p else {"label": "Ask for a demo", "demo": p["name"]}]}
+        for p in products if p["show"]
     ]
 
 
@@ -126,7 +134,7 @@ def build_site(repo_root: Path | None = None, output_dir: Path | None = None) ->
         "site_url": SITE_URL,
         "pdf_name": PDF_NAME,
         "resume": resume,
-        "products": [p for p in projects["products"] if p["show"]],
+        "products": _products(projects["products"]),
         "projects": projects["projects"],
         "layers": _layers(stack["layers"], projects["products"]),
         "opening": stack["opening"],

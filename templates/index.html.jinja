@@ -1,4 +1,5 @@
 {% extends "base.html.jinja" %}
+{% from "links.html.jinja" import links %}
 
 {% block head %}
   <script>document.documentElement.classList.add("js")</script>
@@ -28,12 +29,32 @@
     {% for layer in layers %}
     <p class="say name" data-at="{{ layer.id }}.name"><b>{{ layer.name }}</b> <small>{{ layer.line }}</small></p>
     {% for part in layer.parts %}
-    <p class="say" data-at="{{ layer.id }}.{{ loop.index0 }}">{{ part.text }} <small>{% if part.url is defined %}<a href="{{ part.url }}">{{ part.proof }}</a>{% else %}{{ part.proof }}{% endif %}</small></p>
+    <article class="say card" data-at="{{ layer.id }}.{{ loop.index0 }}" style="--colour: {{ layer.colour }}">
+      <p class="where">{{ layer.name }}</p>
+      <h2>{{ part.text }}</h2>
+      <p class="by">{{ part.proof }}</p>
+      {% if part.detail is defined %}
+      <p class="more">{{ part.detail }}</p>
+      {{ links(part.links, resume.contact.email) }}
+      {% endif %}
+    </article>
     {% endfor %}
     {% endfor %}
     <p class="say name" data-at="products.name"><b>{{ finished.name }}</b> <small>{{ finished.line }}</small></p>
     {% for product in products %}
-    <p class="say" data-at="products.{{ loop.index0 }}" data-product="{{ product.slug }}" data-uses="{{ product.layers | join(' ') }}">{% if product.url is defined %}<a href="{{ product.url }}">{{ product.name }}</a>{% else %}{{ product.name }}{% endif %} <small>{{ product.tagline }}</small></p>
+    <article class="say card" data-at="products.{{ loop.index0 }}" data-product="{{ product.slug }}" data-uses="{{ product.layers | join(' ') }}">
+      <p class="where">{{ finished.one }}</p>
+      <h2>{{ product.name }}</h2>
+      <p class="by">{{ product.tagline }}</p>
+      <p class="more">{{ product.description }}</p>
+      <p class="tools"><span class="sr-only">Built with </span>{{ product.stack | join(", ") }}</p>
+      <ul class="on-layers" aria-label="Layers it stands on">
+        {% for layer in layers if layer.id in product.layers %}
+        <li style="--colour: {{ layer.colour }}">{{ layer.name }}</li>
+        {% endfor %}
+      </ul>
+      {{ links(product.links, resume.contact.email) }}
+    </article>
     {% endfor %}
     {% for line in ending.beats %}
     <p class="say" data-at="ending.{{ loop.index0 }}">{{ line }}</p>
@@ -51,7 +72,11 @@
       <button type="button" style="--colour: {{ layer.colour }}" data-name="{{ layer.name }}"><span class="sr-only">{{ layer.name }}</span></button>
       {% endfor %}
     </nav>
-    <button type="button" class="play" aria-label="Play"><i aria-hidden="true"></i><span class="play-word" aria-hidden="true">Play</span></button>
+    <div class="controls">
+      <button type="button" class="back" aria-label="Back" disabled><i aria-hidden="true"></i></button>
+      <button type="button" class="play" aria-label="Play"><i aria-hidden="true"></i><span class="play-word" aria-hidden="true">Play</span></button>
+      <button type="button" class="onward" aria-label="Next"><i aria-hidden="true"></i></button>
+    </div>
   </div>
 </section>
 
@@ -66,7 +91,11 @@
       {% for part in layer.parts %}
       <li>
         <p class="claim">{{ part.text }}</p>
-        <p>{% if part.url is defined %}<a href="{{ part.url }}">{{ part.proof }}</a>{% else %}{{ part.proof }}{% endif %}</p>
+        <p class="by">{{ part.proof }}</p>
+        {% if part.detail is defined %}
+        <p>{{ part.detail }}</p>
+        {{ links(part.links, resume.contact.email) }}
+        {% endif %}
       </li>
       {% endfor %}
     </ul>
@@ -85,8 +114,11 @@
   <ul class="rows">
     {% for product in products %}
     <li>
-      <p class="name">{% if product.url is defined %}<a href="{{ product.url }}">{{ product.name }}</a>{% else %}{{ product.name }}{% endif %}</p>
-      <p>{{ product.tagline }}</p>
+      <p class="name">{{ product.name }}</p>
+      <div>
+        <p>{{ product.tagline }}</p>
+        {{ links(product.links, resume.contact.email) }}
+      </div>
     </li>
     {% endfor %}
   </ul>

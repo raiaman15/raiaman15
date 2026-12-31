@@ -1,5 +1,5 @@
 // Reads the files that art/export.py writes: one mesh per layer, whose vertices know their part.
-import { BufferAttribute, BufferGeometry, TextureLoader, LinearFilter } from 'three'
+import { BufferAttribute, BufferGeometry, DataArrayTexture, ImageBitmapLoader, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
 
 /** Columns of differences, low bytes first, back to numbers. */
 function columns(bytes, start, count, wide, size, into, places) {
@@ -34,27 +34,55 @@ export async function load(url) {
   const bytes = new Uint8Array(await new Response(open).arrayBuffer())
   const long = new DataView(bytes.buffer).getUint32(0, true)
   const head = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + long)))
-  const n = head.vertices, place = new Int16Array(n * 4), facing = new Int8Array(n * 4), light = new Uint8Array(n * 4)
+  const n = head.vertices, place = new Int16Array(n * 4), facing = new Int8Array(n * 4), light = new Uint8Array(n * 4), print = new Uint16Array(n * 2)
   let at = 4 + long
   at = columns(bytes, at, n, 4, 2, place, [0, 1, 2])
   at = columns(bytes, at, n, 4, 2, place, [3])
   at = columns(bytes, at, n, 4, 1, facing, [0, 1, 2])
   at = columns(bytes, at, n, 4, 1, facing, [3])
   at = columns(bytes, at, n, 4, 1, light, [0, 1, 2])
+  at = columns(bytes, at, n, 2, 2, print, [0, 1])
   const shape = new BufferGeometry()
   shape.setAttribute('position', new BufferAttribute(place, 4, true))
   shape.setAttribute('normal', new BufferAttribute(facing, 4, true))
   shape.setAttribute('light', new BufferAttribute(light, 4, true))
+  shape.setAttribute('uv', new BufferAttribute(print, 2, true))
   shape.setIndex(new BufferAttribute(corners(bytes, at, head.corners), 1))
   shape.addGroup(0, head.solid, 0)
-  if (head.corners > head.solid) shape.addGroup(head.solid, head.corners - head.solid, 1)
+  shape.addGroup(head.solid, head.corners - head.solid, 1)
   return { head, shape }
 }
 
+/** The light on a plate. */
 export async function picture(url) {
   const map = await new TextureLoader().loadAsync(url)
   map.flipY = false
   map.generateMipmaps = false
   map.minFilter = LinearFilter
+  return map
+}
+
+/** Screens, labels and papers of a plate, drawn in art/prints/. */
+export async function prints(url, sharp) {
+  const map = await new TextureLoader().loadAsync(url)
+  map.flipY = false
+  map.colorSpace = SRGBColorSpace
+  map.minFilter = LinearMipmapLinearFilter
+  map.anisotropy = sharp
+  return map
+}
+
+/** Wood, linen, stone and so on, one below the other in a single picture. */
+export async function surfaces(url, sharp) {
+  const image = await new ImageBitmapLoader().setOptions({ colorSpaceConversion: 'none' }).loadAsync(url), side = image.width, many = image.height / side
+  const paper = Object.assign(document.createElement('canvas'), { width: side, height: image.height }), pen = paper.getContext('2d', { willReadFrequently: true })
+  pen.drawImage(image, 0, 0)
+  const map = new DataArrayTexture(new Uint8Array(pen.getImageData(0, 0, side, image.height).data.buffer), side, side, many)
+  map.wrapS = map.wrapT = RepeatWrapping
+  map.magFilter = LinearFilter
+  map.minFilter = LinearMipmapLinearFilter
+  map.generateMipmaps = true
+  map.anisotropy = sharp
+  map.needsUpdate = true
   return map
 }

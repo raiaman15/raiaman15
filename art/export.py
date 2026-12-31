@@ -6,7 +6,7 @@ Blender computes beforehand (sky, plus sun light that bounces off other things).
 The page adds the direct sun and its shadows itself. The light that falls on a
 plate is a picture, because shades of things standing on it need sharp detail.
 
-    uv run --no-project --python 3.11 --with bpy==4.5.18 --with pillow --with fonttools --with brotli --with skia-pathops python -m art.export [layer ...]
+    uv run --no-project --python 3.11 --with bpy==4.5.18 --with pillow --with fonttools --with brotli --with skia-pathops --with scikit-image python -m art.export [layer ...]
 
 File: gzip of [length of head: uint32][head: JSON][vertices][triangles], see pack().
 """
@@ -19,6 +19,7 @@ import logging
 import struct
 from collections import defaultdict
 from dataclasses import dataclass
+from math import radians
 from pathlib import Path
 
 import bpy
@@ -28,12 +29,14 @@ from PIL import Image, ImageFilter
 
 from art import kit
 from art.kit import rgba
-from art.stack import LAYERS, TOP, studio
+from art.plates import NAMES, scene_of
+from art.things import TOP
 
 LOG = logging.getLogger(__name__)
 OUT = Path(__file__).resolve().parent.parent / "assets" / "film"
 LONGEST = .75  # longest edge of a triangle, so that light has somewhere to change
-GROUND = 11.3  # side of a plate's surface
+GROUND = 11.5  # side of a plate's surface
+SMALL = .17  # pieces with a smaller radius are left out when the whole stack is seen from afar
 BRIGHTEST = 1.6  # light of this strength is stored as 255
 Y_UP = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
@@ -42,9 +45,14 @@ Y_UP = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 class Shape:
     """Triangles of one part, in the part's own space."""
     at: np.ndarray  # n x 3
-    normal: np.ndarray  # n x 3
+    data: np.ndarray  # n x 5, normal and place in the picture
     look: np.ndarray  # n, index into the list of materials
     faces: np.ndarray  # m x 3
+    small: np.ndarray  # m, belongs to a small piece
+
+    @property
+    def normal(self) -> np.ndarray:
+        return self.data[:, :3]
 
 
 def owner_of(obj: bpy.types.Object) -> bpy.types.Object | None:
@@ -70,7 +78,7 @@ def is_loose(obj: bpy.types.Object | None) -> bool:
     return False
 
 
-def split_long(at: np.ndarray, normal: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def split_long(at: np.ndarray, data: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Halve every edge that is too long. Both sides of an edge get the same new point."""
     while True:
         edges = np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1)
@@ -80,7 +88,7 @@ def split_long(at: np.ndarray, normal: np.ndarray, faces: np.ndarray) -> tuple[n
         cut = np.zeros(len(faces) * 3, bool)
         cut[np.arange(len(faces)) * 3 + longest] = length.max(axis=1) > LONGEST
         if not cut.any():
-            return at, normal, faces
+            return at, data, faces
         chosen, back = np.unique(edges, axis=0, return_inverse=True)
         back = back.reshape(-1)
         is_cut = np.zeros(len(chosen), bool)
@@ -89,8 +97,9 @@ def split_long(at: np.ndarray, normal: np.ndarray, faces: np.ndarray) -> tuple[n
         middle[is_cut] = len(at) + np.arange(is_cut.sum())
         a, b = chosen[is_cut].T
         at = np.vstack((at, (at[a] + at[b]) / 2))
-        n = normal[a] + normal[b]
-        normal = np.vstack((normal, n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)))
+        between = (data[a] + data[b]) / 2
+        between[:, :3] /= np.maximum(np.linalg.norm(between[:, :3], axis=1, keepdims=True), 1e-9)
+        data = np.vstack((data, between))
         faces = cut_faces(faces, middle[back].reshape(-1, 3))
 
 
@@ -137,9 +146,11 @@ def read_shapes(looks: list[str]) -> tuple[list[bpy.types.Object | None], list[S
         points = np.array([lo.vertex_index for lo in mesh.loops])[loops]
         normals = np.array([n.vector for n in mesh.corner_normals])[loops] @ turn.T
         normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-9)
+        uv = np.array([d.uv for d in mesh.uv_layers["print"].data])[loops] if "print" in mesh.uv_layers else np.zeros((len(loops), 2))
         if move.determinant() < 0:
             LOG.warning("mirrored part %s", path_of(owner))
-        found[path_of(owner)].append((at[points], normals, looks.index(name)))
+        size = max(obj.dimensions) / 2 * (owner.matrix_world.to_scale()[0] if owner else 1)
+        found[path_of(owner)].append((at[points], np.hstack((normals, uv)), looks.index(name), size < SMALL))
         shape.to_mesh_clear()
     return [owners[k] for k in owners], [weld(found.get(k, [])) for k in owners]
 
@@ -147,20 +158,37 @@ def read_shapes(looks: list[str]) -> tuple[list[bpy.types.Object | None], list[S
 def weld(pieces: list[tuple]) -> Shape:
     """Join pieces, share equal corners and cut long triangles."""
     if not pieces:
-        return Shape(np.zeros((0, 3)), np.zeros((0, 3)), np.zeros(0, int), np.zeros((0, 3), int))
-    ats, normals, looks, faces, count = [], [], [], [], 0
-    for at, normal, look in pieces:
-        key = np.round(np.hstack((at * 2000, normal * 60))).astype(np.int64)
+        return Shape(np.zeros((0, 3)), np.zeros((0, 5)), np.zeros(0, int), np.zeros((0, 3), int), np.zeros(0, bool))
+    ats, datas, looks, faces, small, count = [], [], [], [], [], 0
+    for at, data, look, is_small in pieces:
+        key = np.round(np.hstack((at * 2000, data * (60, 60, 60, 4000, 4000)))).astype(np.int64)
         _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
         corners = back.reshape(-1, 3)
         corners = corners[(corners != np.roll(corners, 1, axis=1)).all(axis=1)]  # slivers crash Blender
-        a, n, f = split_long(at[first], normal[first], corners)
-        ats.append(a), normals.append(n), looks.append(np.full(len(a), look)), faces.append(f + count)
+        a, d, f = split_long(at[first], data[first], corners)
+        ats.append(a), datas.append(d), looks.append(np.full(len(a), look)), faces.append(f + count), small.append(np.full(len(f), is_small))
         count += len(a)
-    return Shape(np.vstack(ats), np.vstack(normals), np.hstack(looks), np.vstack(faces))
+    return Shape(np.vstack(ats), np.vstack(datas), np.hstack(looks), np.vstack(faces), np.hstack(small))
 
 
 # -------------------------------------------------------------------- light
+
+def studio(samples: int) -> bpy.types.Scene:
+    """An empty scene with the sun that film/src/look.js has, and a faint one from the other side."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.world = bpy.data.worlds.new("sky")
+    scene.world.use_nodes = True
+    for energy, angle, turn in ((2.8, 14, (44, 0, -38)), (.55, 40, (62, 0, 75))):
+        sun = bpy.data.lights.new("sun", "SUN")
+        sun.energy, sun.angle = energy, radians(angle)
+        obj = bpy.data.objects.new("sun", sun)
+        obj.rotation_euler = tuple(radians(a) for a in turn)
+        scene.collection.objects.link(obj)
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = samples
+    return scene
+
 
 def sky() -> None:
     """Brighter above than at the horizon, dim and warm from below."""
@@ -300,31 +328,33 @@ def number_by_use(faces: np.ndarray, count: int) -> tuple[np.ndarray, np.ndarray
 
 
 def pack(parts: list[dict], shapes: list[Shape], lights: list[np.ndarray], looks: list[str]) -> bytes:
-    """Vertices: place (int16 x 3), part (uint16), normal (int8 x 3), look (uint8), light (uint8 x 3).
-    Triangles: how far each corner lies behind the next new vertex, 3 bytes."""
+    """Vertices: place (int16 x 3), part (uint16), normal (int8 x 3), look (uint8), light (uint8 x 3), place in the picture (uint16 x 2).
+    Triangles: how far each corner lies behind the next new vertex, 3 bytes. Solid ones first, then glass, and small pieces last in each."""
     node = np.hstack([np.full(len(s.at), i) for i, s in enumerate(shapes)])
-    at, normal = np.vstack([s.at for s in shapes]), np.vstack([s.normal for s in shapes])
+    at, data = np.vstack([s.at for s in shapes]), np.vstack([s.data for s in shapes])
     look, light = np.hstack([s.look for s in shapes]), np.vstack(lights)
     starts = np.cumsum([0] + [len(s.at) for s in shapes[:-1]])
-    glass = np.array([float(name.split("-")[4]) > 0 for name in looks])
     faces = np.vstack([s.faces + a for s, a in zip(shapes, starts)])
-    clear = glass[look[faces[:, 0]]]
-    faces = np.vstack((faces[~clear], faces[clear]))
+    clear = np.array([float(name.split("-")[4]) > 0 for name in looks])[look[faces[:, 0]]]
+    small = np.hstack([s.small for s in shapes])
+    faces = np.vstack([faces[clear == c][np.argsort(small[clear == c], kind="stable")] for c in (False, True)])
     order, flat = number_by_use(faces, len(at))
     following = np.concatenate(([0], np.maximum.accumulate(flat)[:-1] + 1))  # the next new vertex
     unit = float(np.abs(at).max()) / 32767
     head = {"unit": unit, "plate": len(shapes[0].faces) * 3, "vertices": len(order), "corners": len(flat), "solid": int((~clear).sum() * 3),
+            "far": [int((~small & (clear == c)).sum() * 3) for c in (False, True)],
             "bright": BRIGHTEST, "looks": [look_values(name) for name in looks], "parts": parts}
     text = json.dumps(head, separators=(",", ":")).encode()
     body = planes(np.round(at[order] / unit), 2) + planes(node[order, None], 2)
-    body += planes(np.round(normal[order] * 127), 1) + planes(look[order, None], 1) + planes(store(light[order]), 1)
+    body += planes(np.round(data[order, :3] * 127), 1) + planes(look[order, None], 1) + planes(store(light[order]), 1)
+    body += planes(np.round(np.clip(data[order, 3:], 0, 1) * 65535), 2)
     back = following - flat
     body += b"".join(((back >> (8 * b)) & 255).astype(np.uint8).tobytes() for b in range(3))
     return gzip.compress(struct.pack("<I", len(text)) + text + body, 9, mtime=0)
 
 
 def look_values(name: str) -> list[float]:
-    """Colour, roughness, metal, glow, glass."""
+    """Colour, roughness, metal, glow, glass, surface, grain, picture, fineness. See kit.paint()."""
     colour, *rest = name.split("-")
     return [round(c, 4) for c in rgba(colour)[:3]] + [float(v) for v in rest]
 
@@ -346,11 +376,11 @@ def describe(owners: list, names: list[str], shapes: list[Shape]) -> list[dict]:
 
 
 def export(name: str, samples: int, out: Path) -> None:
-    kit.material.cache_clear()
+    kit._material.cache_clear()
     kit._font.cache_clear()
-    kit.web()
-    scene = studio(64, samples)
-    LAYERS[name]()
+    kit.use_prints(name)
+    scene = studio(samples)
+    scene_of(name)()
     bpy.context.view_layer.update()
     looks: list[str] = []
     owners, shapes = read_shapes(looks)
@@ -392,10 +422,10 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    unknown = set(args.layers) - set(LAYERS)
+    unknown = set(args.layers) - set(NAMES)
     if unknown:
         parser.error(f"unknown layer: {', '.join(sorted(unknown))}")
-    for name in args.layers or LAYERS:
+    for name in args.layers or NAMES:
         export(name, args.samples, args.out)
     return 0
 

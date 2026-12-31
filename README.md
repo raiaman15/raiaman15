@@ -15,14 +15,14 @@ Staff Machine Learning Engineer at Acquia, in Noida, India.
 
 ### Live
 
-- Every version passes the same gate. _Acquia, release pipelines the team works on_
-- Private data stays private. _Permission checks and audits in my products_
-- When one server fails, another takes over. _Acquia, machine learning infrastructure built to recover fast_
+- Every version passes the same gate. _Acquia, release pipelines the team works on_ · [Checks on this site](https://github.com/raiaman15/raiaman15/actions)
+- Private data stays private. _Permission checks and audits in my products_ · [Read the paper](https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages)
+- When one server fails, another takes over. _Acquia, machine learning infrastructure built to recover fast_ · [LinkedIn](https://linkedin.com/in/raiaman15)
 
 ### Interface
 
-- On the web. _[EaseMyLease, a home rental app, live](https://easymylease.in)_
-- A whole home in 3D. _My 3D smart home, with 80 device concepts_
+- Web apps, from the first screen to the last. _EaseMyLease, homes for rent straight from their owners_ · [easymylease.in](https://easymylease.in)
+- A whole home in 3D. _My 3D smart home, with 80 device concepts_ · [Code of this 3D scene](https://github.com/raiaman15/raiaman15/tree/main/art)
 - One codebase, five phone apps. _EaseMyDisease, for owner, reception, doctor, nurse and patient_
 - Shared parts keep every screen alike. _EaseMyDisease, 117 parts in one design system_
 
@@ -30,27 +30,27 @@ Staff Machine Learning Engineer at Acquia, in Noida, India.
 
 - Pipelines turn mixed sources into clean data. _MyFoodCraving, 42 jobs behind 1,326 recipes_
 - Every table has its own lock. _MyFoodCraving, access rules on all 63 tables_
-- AI assistants plug in and use the app. _[EaseMyLease, 46 MCP tools for ChatGPT, Claude and Gemini](https://easymylease.in)_
-- It signs people in, takes a payment and sends a message. _NGO help platform and EaseMyLease_
+- AI assistants plug in and use the app. _EaseMyLease, 46 MCP tools for ChatGPT, Claude and Gemini_ · [easymylease.in](https://easymylease.in)
+- It signs people in, takes a payment and sends a message. _NGO help platform and EaseMyLease_ · [easymylease.in](https://easymylease.in)
 
 ### Intelligence
 
-- A language model turns plain words into data. _Acquia, language model features in an existing product_
+- A language model turns plain words into data. _Acquia, language model features in an existing product_ · [Acquia](https://www.acquia.com) · [LinkedIn](https://linkedin.com/in/raiaman15)
 - Search finds what fits by meaning. _NGO help platform, each need matched to verified NGOs_
 - Some models run on your own computer. _PicArtist picks the best photos and cuts people out_
 
 ### Workshop
 
-- Every product starts with a clear brief. _I set the requirements and choose the design_
-- Every agent works from the same facts. _ContextHub, one shared context for coding agents_
-- Claude plans. A crew of agents builds side by side. _My Claude Code plugins: 3 plugins, 10 skills_
-- Faults go back. Nothing ships without my yes. _Automated tests, then my own approval_
+- Every product starts with a clear brief. _I set the requirements and choose the design_ · [Decisions behind this site](https://github.com/raiaman15/raiaman15/blob/main/docs/decisions.md)
+- Every agent works from the same facts. _ContextHub, one shared context for coding agents_ · [contexthub.one](https://contexthub.one)
+- Claude plans. A crew of agents builds side by side. _My Claude Code plugins: 3 plugins, 10 skills_ · [How this site was built](https://github.com/raiaman15/raiaman15/pulls?q=is%3Apr)
+- Faults go back. Nothing ships without my yes. _Automated tests, then my own approval_ · [Checks on this site](https://github.com/raiaman15/raiaman15/actions)
 
 ### Foundations
 
-- Software engineering since 2017. _Infosys, Prescinto, MontBit, Oostelijke Onderneming, Acquia_
-- Data science and machine learning. _M.Sc. with Distinction, now Staff Machine Learning Engineer_
-- New tools, tested before I trust them. _I compared 23 data tools on 51 features before building my own_
+- Software engineering since 2015. _Freelance, Infosys, Prescinto, MontBit, Oostelijke Onderneming, Acquia_ · [GitHub](https://github.com/raiaman15) · [LinkedIn](https://linkedin.com/in/raiaman15)
+- Data science and machine learning. _M.Sc. with Distinction, now Staff Machine Learning Engineer_ · [ResearchGate](https://researchgate.net/profile/Aman_Rai10) · [Recommendation system](https://github.com/raiaman15/6-Recommendation-System-Ecommerce) · [Churn study, group work](https://github.com/raiaman15/4-Telecom-Churn-Case-Study--Group--Python)
+- New tools, tested before I trust them. _I compared 23 data tools on 51 features before building my own_ · [Decisions behind this site](https://github.com/raiaman15/raiaman15/blob/main/docs/decisions.md)
 
 ### Finished products
 
@@ -61,7 +61,7 @@ Staff Machine Learning Engineer at Acquia, in Noida, India.
 - **EaseMyDisease:** Five apps that run a clinic, from reception to patient
 - **NGO help platform:** Matches each need to a verified NGO and helps people give
 - **Temporal data framework:** Data pipelines on Temporal, with checks, backfills and a data UI
-- **ContextHub:** One living context for every coding agent
+- **[ContextHub](https://contexthub.one):** One living context for every coding agent
 - **Claude Code plugins:** Claude plans and reviews, a crew of agents writes the code
 
 <br clear="right">
@@ -76,7 +76,7 @@ Staff Machine Learning Engineer at Acquia, in Noida, India.
 | **Infosys** | Senior Systems Engineer | Feb 2017 to Jun 2020 |
 | **Prescinto** | Consultant | Jan 2020 to Jun 2020 |
 | **Sysbiome** | Consultant | Jun 2019 to Dec 2019 |
-| **Freelance** | Freelance Team Lead | Jan 2018 to Dec 2020 |
+| **Freelance** | Freelancer and team lead | 2015 to Dec 2020 |
 
 ### Tools I work with
 

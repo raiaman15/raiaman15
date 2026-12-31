@@ -8,11 +8,11 @@ export function robot(L, name, s, seed, look = 0, busy = 0) {
   L.set(`${name}/right`, { rx: busy * .22 * sin(s * 12.3 + seed + 2) })
 }
 
-/** Breathes, looks somewhere, and lifts the right arm (0 down, 1 straight up). */
+/** Breathes, looks somewhere, and lifts a forearm a little (0 at rest, 1 straight up). */
 export function person(L, name, s, { look = 0, down = 0, lift = 0, left = 0 } = {}) {
-  L.set(`${name}/head`, { ry: look + .05 * sin(s * .8), rx: down + .03 * sin(s * 1.1), y: .012 * sin(s * 1.6) })
-  L.set(`${name}/right`, { rx: -2.5 * lift + .04 * sin(s * 1.6), rz: .25 * lift })
-  L.set(`${name}/left`, { rx: -2.5 * left + .04 * sin(s * 1.6 + 1) })
+  L.set(`${name}/head`, { ry: look + .06 * sin(s * .6), rx: down + .02 * sin(s * .9), y: .003 * sin(s * 1.6) })
+  L.set(`${name}/right`, { rx: -2.5 * lift + .02 * sin(s * 1.6), rz: .2 * lift })
+  L.set(`${name}/left`, { rx: -2.5 * left + .02 * sin(s * 1.6 + 1), rz: -.2 * left })
 }
 
 /** Scale for something that is not there before `k` starts. */

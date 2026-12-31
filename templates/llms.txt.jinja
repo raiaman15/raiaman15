@@ -8,7 +8,8 @@
 
 ### {{ layer.name }}: {{ layer.line }}
 {% for part in layer.parts %}
-- {{ part.text }} ({{ part.proof }})
+- {{ part.text }} ({{ part.proof }}){% if part.detail is defined %} {{ part.detail }}{% endif %}
+
 {% endfor %}
 {% endfor %}
 

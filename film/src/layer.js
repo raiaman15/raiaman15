@@ -1,7 +1,7 @@
 // One plate of the stack, with things on it that can be moved by name.
 import { Euler, Matrix4, Mesh, Quaternion, Sphere, Vector3, Vector4 } from 'three'
 import { clamp } from './ease.js'
-import { load, picture } from './load.js'
+import { load, picture, prints } from './load.js'
 import { materials, table } from './look.js'
 
 const REST = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, sx: 1, sy: 1, sz: 1, glow: 1, fade: 0 }
@@ -10,12 +10,12 @@ const pop = t => { const x = clamp(t) - 1; return 1 + 2.3 * x * x * x + 1.3 * x 
 
 export class Layer {
   /** `groups` lists the names of the things that come up together. */
-  static async open(base, name, version, groups) {
-    const [{ head, shape }, ground] = await Promise.all([load(`${base}${name}.bin?v=${version}`), picture(`${base}${name}.webp?v=${version}`)])
-    return new Layer(name, head, shape, ground, groups)
+  static async open(base, name, version, groups, sharp) {
+    const [{ head, shape }, ground, pictures] = await Promise.all([load(`${base}${name}.bin?v=${version}`), picture(`${base}${name}.webp?v=${version}`), prints(`${base}${name}-prints.webp?v=${version}`, sharp)])
+    return new Layer(name, head, shape, ground, pictures, groups)
   }
 
-  constructor(name, head, shape, ground, groups) {
+  constructor(name, head, shape, ground, pictures, groups) {
     this.name = name
     this.parts = head.parts.map((p, i) => ({
       ...p, i, at: new Vector3(...p.at), turn: new Quaternion(...p.turn), world: new Matrix4(), now: { ...REST },
@@ -27,12 +27,13 @@ export class Layer {
     const add = p => { if (this.order.includes(p)) return; if (p.up >= 0) add(this.parts[p.up]); this.order.push(p) }
     this.parts.forEach(add)
     this.rows = table(4, this.parts.length)
-    const looks = table(2, head.looks.length)
-    head.looks.forEach(([r, g, b, rough, metal, glow, glass], i) => looks.image.data.set([r, g, b, rough, metal, glow, glass, 0], i * 8))
+    const looks = table(3, head.looks.length)
+    head.looks.forEach((look, i) => looks.image.data.set(look, i * 12))
     this.plate = head.plate
+    this.counts = [[head.solid, head.corners - head.solid], head.far] // corners to draw from near, and from afar without the small pieces
     this.opens = [1, 1, 1, 1]
     this.own = {
-      uParts: { value: this.rows }, uLooks: { value: looks }, uGround: { value: ground }, uRange: { value: head.unit * 32767 },
+      uParts: { value: this.rows }, uLooks: { value: looks }, uGround: { value: ground }, uPrints: { value: pictures }, uRange: { value: head.unit * 32767 },
       uOpens: { value: new Vector4(1, 1, 1, 1) }, uSpots: { value: this.spots(groups) }, uCover: { value: 1 }, uBright: { value: head.bright },
     }
     const m = materials(this.own)
@@ -90,8 +91,10 @@ export class Layer {
     }
   }
 
-  update() {
+  /** `far` leaves out small pieces. */
+  update(far = false) {
     const data = this.rows.image.data
+    this.mesh.geometry.groups.forEach((g, i) => { g.count = this.counts[+far][i] })
     this.own.uOpens.value.fromArray(this.opens)
     this.mesh.geometry.setDrawRange(0, this.shut ? this.plate : Infinity)
     this.place()

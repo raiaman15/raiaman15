@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from scripts.build import _layers
+from scripts.build import _layers, _products
 
 PLATES = ("products", "maker")  # in the film, but not a layer of their own
 
@@ -38,8 +38,9 @@ def test_every_layer_has_proof_skills_and_a_picture(layers, resume, repo_root):
 
 def test_every_plate_is_in_the_film(layers, repo_root):
     for plate in (*(layer["id"] for layer in layers), *PLATES):
-        for ending in ("bin", "webp"):
-            assert (repo_root / "assets" / "film" / f"{plate}.{ending}").exists()
+        for ending in (".bin", ".webp", "-prints.webp"):
+            assert (repo_root / "assets" / "film" / f"{plate}{ending}").exists()
+    assert (repo_root / "assets" / "film" / "surfaces.webp").exists()
     assert (repo_root / "assets" / "js" / "film.js").exists()
 
 
@@ -53,8 +54,23 @@ def test_roles_skills_and_products_name_real_layers(layers, resume, products):
 
 def test_a_product_that_is_switched_off_is_not_named(layers, products):
     everything_off = [product | {"show": False} for product in products]
-    proofs = [part["proof"] for layer in _layers(layers, everything_off) for part in layer["parts"]]
-    assert not [proof for proof in proofs if any(product["name"] in proof for product in products)]
+    shown = [json.dumps(part) for layer in _layers(layers, everything_off) for part in layer["parts"]]
+    assert not [part for part in shown if any(product["name"] in part for product in products)]
+
+
+def test_every_part_has_details_and_a_link(layers, products):
+    known = {product["name"] for product in products}
+    for part in (part for layer in layers for part in layer["parts"]):
+        assert part["detail"] and part["links"], f"{part['text']}: say more and link to it"
+        for link in part["links"]:
+            assert link["label"]
+            assert link["url"].startswith("https://") if "url" in link else link["demo"] in known
+
+
+def test_a_product_without_a_public_page_offers_a_demo(products):
+    for product in _products(products):
+        [link] = product["links"]
+        assert ("url" in link) == ("url" in product) and ("demo" in link) != ("url" in link)
 
 
 def test_the_film_shows_the_products_that_are_switched_on(products, repo_root):

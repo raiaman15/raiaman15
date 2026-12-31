@@ -6,54 +6,54 @@ const cam = (at, size, turn, tilt) => ({ at, size, turn, tilt })
 
 export const LAYERS = [
   {
-    name: 'foundations', back: ['#3a4175', '#14152f'], dark: true, sky: '#aab6ee', soft: .5, sun: '#d3dcff', power: 1.9, glow: 1.9,
+    name: 'foundations', back: ['#434a5e', '#191c29'], dark: true, sky: '#c4cadb', soft: .5, sun: '#ffe3c2', power: 2.2, glow: 1.7,
     beats: [
-      { parts: ['career'], ...cam([0, 3, -3.7], 13.6, 24, 16), spark: [4.2, 6.6, -3.6] },
-      { parts: ['board', 'net'], ...cam([-.2, 1.7, -.1], 10.2, 30, 19), spark: [-4.7, 1.7, .1], roll: [4.2, 2.3, -.1] },
-      { parts: ['learning'], ...cam([.1, 1.3, 3.8], 10, 26, 23), spark: [-1.6, 3.6, 3.9], roll: [3.8, 4, 3.9] },
+      { parts: ['career'], ...cam([.7, 3, -3.6], 14.6, 22, 13), spark: [4.2, 7, -3.6] },
+      { parts: ['board', 'net'], ...cam([0, 1.55, -.1], 10.6, 30, 18), spark: [-4.7, 1.7, .1], roll: [3.1, 2.2, -.1] },
+      { parts: ['learning'], ...cam([.9, 1.4, 3.6], 11.6, 24, 21), spark: [-1.6, 3.6, 3.9], roll: [3.8, 4, 3.9] },
     ],
   },
   {
-    name: 'workshop', back: ['#7d4560', '#2b1732'], dark: true, sky: '#f0c3d2', soft: .56, sun: '#ffd2ae', power: 2.1, glow: 1.6,
+    name: 'workshop', back: ['#6f5350', '#2a1d20'], dark: true, sky: '#ecd3c9', soft: .54, sun: '#ffd9b0', power: 2.2, glow: 1.5,
     beats: [
-      { parts: ['brief', 'me'], ...cam([-3, 1.5, 2.3], 7.8, 24, 27), spark: [-3.4, 3, 3.1] },
-      { parts: ['context'], ...cam([-2.9, 1.7, -2.6], 8, 38, 24), spark: [-3.05, 4.4, -4] },
-      { parts: ['crew'], ...cam([2.9, 1.8, -2.4], 8.6, 32, 22), spark: [3, 4.9, -3.4] },
-      { parts: ['gate'], ...cam([2.6, 1.3, 2.3], 8.2, 27, 21), spark: [.3, 2, 2.7], roll: [5.5, 1.9, 1.95] },
+      { parts: ['brief', 'me'], ...cam([-2.9, 1.55, 2.4], 8.4, 24, 25), spark: [-3.4, 3, 3.1] },
+      { parts: ['context'], ...cam([-2.9, 1.75, -2.4], 8.8, 58, 21), spark: [-3.05, 4.6, -4] },
+      { parts: ['crew'], ...cam([2.8, 1.8, -2.5], 9.6, 27, 22), spark: [3, 4.9, -3.4] },
+      { parts: ['gate'], ...cam([1.9, 1.45, 2.7], 10.6, 14, 19), spark: [.3, 2, 2.7], roll: [4.9, 1.9, 1.95] },
     ],
   },
   {
-    name: 'intelligence', back: ['#a9c3ee', '#5f86c9'], sky: '#dfeaff', soft: .74, sun: '#ffdcb4', power: 2.3, glow: 1.25,
+    name: 'intelligence', back: ['#b7c6df', '#7893c0'], sky: '#e2e9f6', soft: .76, sun: '#ffe0bd', power: 2.4, glow: 1.2,
     beats: [
-      { parts: ['words'], ...cam([.5, 1.75, -3.8], 11.9, 20, 16), spark: [-5, 2, -4], roll: [3.7, 4.3, -4] },
-      { parts: ['search'], ...cam([-2.4, 2.1, .7], 8.4, 34, 20), spark: [-2.9, 2.55, .75] },
-      { parts: ['laptop'], ...cam([2.8, 2, 2.1], 8, 25, 17), spark: [4.8, 4.2, 1.2] },
+      { parts: ['words'], ...cam([.55, 1.75, -3.8], 13.6, 17, 15), spark: [-5, 2, -4], roll: [3.7, 4.3, -4] },
+      { parts: ['search'], ...cam([-2.3, 1.95, .8], 8.8, 34, 19), spark: [-2.9, 2.55, .75] },
+      { parts: ['laptop'], ...cam([3.05, 2, 2], 8.8, 21, 16), spark: [5, 4.4, 1.2] },
     ],
   },
   {
-    name: 'data', back: ['#e3f3e6', '#a5d2b6'], sky: '#f3fff6', soft: .84, sun: '#fff0d2', power: 2.5, glow: 1.05,
+    name: 'data', back: ['#e7f0e6', '#b4d0be'], sky: '#f5fcf5', soft: .84, sun: '#fff0d6', power: 2.5, glow: 1.05,
     beats: [
-      { parts: ['pipeline'], ...cam([.1, 1.5, -3.8], 11, 25, 21), spark: [-4, 3.7, -4], roll: [4.1, 3.2, -4] },
-      { parts: ['cabinet'], ...cam([-2.9, 1.9, .5], 7.8, 30, 15), spark: [-3, 4.8, -.2] },
-      { parts: ['assistants'], ...cam([2.6, 1.3, .3], 8.2, 26, 28), spark: [2.75, 3.4, 0] },
-      { parts: ['actions'], ...cam([.1, 1.5, 4], 11, 22, 17), spark: [-4.4, .75, 5], roll: [4.6, .75, 5] },
+      { parts: ['pipeline'], ...cam([.35, 1.7, -3.9], 14, 20, 19), spark: [-4, 3.7, -4], roll: [4.1, 4.4, -4] },
+      { parts: ['cabinet'], ...cam([-3, 2.05, -.3], 9, 28, 14), spark: [-3.3, 5, -.2] },
+      { parts: ['assistants'], ...cam([2.8, 1.25, .1], 8.8, 24, 27), spark: [2.75, 3.6, -1] },
+      { parts: ['actions'], ...cam([.35, 1.45, 4.2], 13, 16, 16), spark: [-4.4, .75, 5.4], roll: [5.2, .75, 5.4] },
     ],
   },
   {
-    name: 'interface', back: ['#fff3d3', '#f3dca0'], sky: '#fffaf0', soft: .9, sun: '#fff3dc', power: 2.7, glow: 1,
+    name: 'interface', back: ['#f8f1e3', '#e7d8bb'], sky: '#fffaf2', soft: .9, sun: '#fff1da', power: 2.6, glow: 1,
     beats: [
-      { parts: ['web'], ...cam([-1.1, 2.9, -3.6], 10, 25, 13), spark: [-.1, 2.95, -3.2] },
-      { parts: ['home'], ...cam([-2.6, 1.3, 1.2], 8.2, 34, 34), spark: [-2.7, 2.5, 1.2] },
-      { parts: ['phones'], ...cam([2.3, 1.5, 3.1], 8, 24, 16), spark: [2.3, 1.5, 4.9] },
-      { parts: ['tray'], ...cam([2.5, .9, .9], 9, 20, 46), spark: [3.6, 1.4, -1.4], roll: [2.3, 3.4, 3] },
+      { parts: ['web'], ...cam([-1.3, 2.75, -3.7], 10.4, 22, 11), spark: [-1.1, 5.3, -3.9] },
+      { parts: ['home'], ...cam([-2.75, 1.1, 1.4], 8.8, 32, 34), spark: [-2.7, 2.9, 1.2] },
+      { parts: ['phones'], ...cam([2.7, 1.45, 3.2], 8.4, 20, 16), spark: [2.75, 2.6, 2.6] },
+      { parts: ['tray'], ...cam([2.75, .9, 1.35], 10.4, 16, 42), spark: [5, 1.4, -1.6], roll: [2.75, 2.8, 2.6] },
     ],
   },
   {
-    name: 'live', back: ['#e2f4f6', '#9fd0d8'], sky: '#f4fdff', soft: .88, sun: '#fff4e0', power: 2.6, glow: 1.05,
+    name: 'live', back: ['#e6f1f2', '#afced4'], sky: '#f5fdff', soft: .88, sun: '#fff4e2', power: 2.6, glow: 1.05,
     beats: [
-      { parts: ['release'], ...cam([-.2, 1.4, 4.3], 10.4, 26, 20), spark: [-4, 2.3, 4.4], roll: [4.4, 2.3, 4.4] },
-      { parts: ['security'], ...cam([-2.5, 1.5, 1.9], 9.4, 6, 30), spark: [-3.05, 2.9, 1.35] },
-      { parts: ['recovery', 'backups'], ...cam([-.2, 3.1, -2.6], 13.4, 20, 18), spark: [-.6, 1.6, -1.4] },
+      { parts: ['release'], ...cam([1.2, 1.5, 4.2], 12.6, 16, 18), spark: [-4, 2.3, 4.4], roll: [4.7, 2.5, 4.4] },
+      { parts: ['security'], ...cam([-2.75, 1.45, .8], 9, -10, 25), spark: [-2.85, 3.2, .75] },
+      { parts: ['recovery', 'backups'], ...cam([.1, 2.2, -2.7], 14, 16, 20), spark: [-.6, 1.6, -1.4] },
     ],
   },
 ]
@@ -67,8 +67,8 @@ export const PRODUCTS = said.map(el => ({ slug: el.dataset.product, uses: el.dat
 /** The maker's own plate, half as large, next to the stack. The second place is for upright windows. */
 export const MAKER = { name: 'maker', scale: .5, places: [[-2.4, 9.6], [4.4, 7.6]] }
 
-export const APART = 5.6, SHUT = .8 // from plate to plate, when the stack is open and when it is shut
-export const NAMING = .95, AFTER = .4, SHOWN = .8 // beats for a layer's name, for a look back at it, and for one product
+export const APART = 5, SHUT = .8 // from plate to plate, when the stack is open and when it is shut
+export const NAMING = .62, AFTER = .1, SHOWN = .8 // beats for a layer's name, for closing it, and for one product
 export const NIGHT = 1.75, OPENING = 3 // the finished stack is gone; the first plate lands
 const CLOSING = 4.4
 
@@ -80,3 +80,11 @@ export const acts = [...LAYERS, TOP_PLATE].map((layer, i) => {
   return { ...layer, i, enter, start, end }
 })
 export const top = acts.at(-1), finale = u, total = u + CLOSING
+
+export const REST = .86 // of a beat: here the thing is done, and the film stops on it
+/** The moments at which the film stops: the title, the idea, every part of every layer, every product, the open stack, the end. */
+export const STOPS = [
+  { u: 0 }, { u: NIGHT + .6 },
+  ...acts.flatMap(a => a.beats ? a.beats.map((_, k) => ({ u: a.start + k + REST, act: a.i })) : PRODUCTS.map((_, k) => ({ u: a.start + (k + .55) * SHOWN, act: a.i }))),
+  { u: finale + 1.25 }, { u: total - .1 },
+]

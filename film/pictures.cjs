@@ -3,7 +3,7 @@
 //   python -m http.server 8123 &  node film/pictures.cjs
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), { writeFileSync } = require('fs')
 const PAGE = 'http://localhost:8123/index.html', GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
-const PREVIEW = '.site-header,.rail,.play,.hint,.floor,.stage::before{display:none!important}.title{bottom:44px}h1{font-size:74px}.title p{font-size:24px}'
+const PREVIEW = '.site-header,.rail,.controls,.hint,.floor,.stage::before{display:none!important}.title{bottom:44px}h1{font-size:74px}.title p{font-size:24px}'
 
 async function open(browser, width, height, deviceScaleFactor) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor })

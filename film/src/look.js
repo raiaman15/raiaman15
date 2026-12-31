@@ -1,10 +1,10 @@
 // Materials, light and the room that things reflect. One draw call for each layer: the parts are moved in the shader.
 import {
   BackSide, BoxGeometry, Color, DataTexture, DirectionalLight, FloatType, Mesh, MeshBasicMaterial, MeshDepthMaterial,
-  MeshStandardMaterial, NearestFilter, PMREMGenerator, RGBAFormat, Scene, Vector3, Vector4,
+  MeshStandardMaterial, NearestFilter, PMREMGenerator, RGBAFormat, Scene, ShaderChunk, Vector3, Vector4,
 } from 'three'
 
-export const TOP = .62, SIDE = 11.3 // height and side of a plate's surface, as in art/
+export const TOP = .62, SIDE = 11.5 // height and side of a plate's surface, as in art/
 
 /** Values that every layer shares. */
 export const shared = {
@@ -12,7 +12,14 @@ export const shared = {
   uGlow: { value: 1 }, // how strongly lamps shine
   uBack: { value: new Color('#f3efe6') }, // things that step back take this colour
   uSpark: { value: new Vector4(0, 0, 0, 0) }, // place and strength of the travelling light
+  uSurfaces: { value: null }, // wood, linen, marble, slate, terrazzo, brushed metal, fine grain, leather
 }
+
+/* The colours of film: three's AgX with more contrast and richer colours, as in a colour grade. */
+const agx = ShaderChunk.tonemapping_pars_fragment.match(/vec3 AgXToneMapping[\s\S]*?\n\}/)[0]
+ShaderChunk.tonemapping_pars_fragment = ShaderChunk.tonemapping_pars_fragment.replace(/vec3 CustomToneMapping[^\n]*/, agx
+  .replace('AgXToneMapping', 'CustomToneMapping')
+  .replace('color = agxDefaultContrastApprox( color );', 'color = agxDefaultContrastApprox( color ); color = pow( color, vec3( 1.32 ) ); color = mix( vec3( dot( color, vec3( .2126, .7152, .0722 ) ) ), color, 1.25 );'))
 
 export function table(width, height) {
   const map = new DataTexture(new Float32Array(width * height * 4), width, height, RGBAFormat, FloatType)
@@ -33,24 +40,33 @@ vec3 ownPlace() { return aPart.xyz * uRange; }
 const PAINT_HEAD = /* glsl */`
 attribute vec4 light;
 uniform highp sampler2D uLooks;
-varying vec3 vTint, vLight, vGround, vPlace;
+varying vec3 vTint, vLight, vGround, vPlace, vOwn, vOwnFace;
 varying vec4 vLook;
+varying vec2 vPrint;
+flat varying ivec3 vSurface; // which surface, which way its grain runs, and 1 for a picture
+flat varying float vFine; // how much smaller than usual its pattern is
 `
 
 const PAINT = /* glsl */`
-vec4 lookA = texelFetch(uLooks, ivec2(0, int(facing.w * 127. + .5)), 0), lookB = texelFetch(uLooks, ivec2(1, int(facing.w * 127. + .5)), 0);
+int lookRow = int(facing.w * 127. + .5);
+vec4 lookA = texelFetch(uLooks, ivec2(0, lookRow), 0), lookB = texelFetch(uLooks, ivec2(1, lookRow), 0), lookC = texelFetch(uLooks, ivec2(2, lookRow), 0);
 vec4 state = partRow(3);
 vTint = lookA.rgb; vLook = vec4(lookA.a, lookB.x, lookB.y * state.x, state.y);
 vLight = light.rgb * light.rgb * uBright;
 vec3 own = aPart.xyz * uRange;
+vOwn = own; vOwnFace = facing.xyz; vPrint = uv; vSurface = ivec3(int(lookB.w + .5), int(lookC.x + .5), int(lookC.y + .5)); vFine = lookC.z;
 vGround = vec3(own.x / ${SIDE.toFixed(1)} + .5, own.z / ${SIDE.toFixed(1)} + .5, aPart.w < .00001 && abs(own.y - ${TOP}) < .012 && facing.y > .9 ? 1. : 0.);
 vPlace = (modelMatrix * vec4(transformed, 1.)).xyz;
 `
 
 const SHADE_HEAD = /* glsl */`
-varying vec3 vTint, vLight, vGround, vPlace;
+varying vec3 vTint, vLight, vGround, vPlace, vOwn, vOwnFace;
 varying vec4 vLook;
-uniform sampler2D uGround;
+varying vec2 vPrint;
+flat varying ivec3 vSurface;
+flat varying float vFine;
+uniform sampler2D uGround, uPrints;
+uniform highp sampler2DArray uSurfaces;
 uniform vec3 uSky, uBack;
 uniform vec4 uSpark;
 uniform vec4 uSpots[4], uOpens;
@@ -67,6 +83,26 @@ float openAt(vec2 p) {
 }
 `
 
+const SURFACE = /* glsl */`
+vec3 tint = vTint; float relief = 0.;
+if (vSurface.z == 1) tint = texture2D(uPrints, vPrint).rgb;
+else if (vSurface.x > 0) {
+  const float often[9] = float[9](0., .3, .85, .15, .34, .3, .7, .55, .8), deep[9] = float[9](0., .5, .9, 0., 1.1, 0., 0., .5, 1.8);
+  vec3 a = abs(vOwnFace); int side = a.x > a.y && a.x > a.z ? 0 : a.y > a.z ? 1 : 2; // the side that faces us most gives the picture's place
+  vec3 p = vOwn * often[vSurface.x] * vFine, px = dFdx(p), py = dFdy(p);
+  // v runs along the grain
+  #define FLAT(q) (side == 0 ? (vSurface.y == 1 ? (q).zy : (q).yz) : side == 1 ? (vSurface.y == 2 ? (q).xz : (q).zx) : (vSurface.y == 1 ? (q).xy : (q).yx))
+  vec3 g = textureGrad(uSurfaces, vec3(FLAT(p), float(vSurface.x - 1)), FLAT(px), FLAT(py)).rgb;
+  tint *= g * 2.; relief = (g.g - .5) * deep[vSurface.x];
+}
+diffuseColor.rgb = tint;
+`
+
+const GLASS = /* glsl */`
+float rim = pow(1. - abs(dot(normal, normalize(vViewPosition))), 2.5), shine = dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, vec3(.33));
+diffuseColor.a = clamp(mix(.12, .62, rim) + shine * .8 + vLook.z * .3, 0., .95);
+`
+
 const LIGHT = /* glsl */`
 vec3 soft = vLight;
 if (vGround.z > .5) { vec3 g = texture2D(uGround, vGround.xy).rgb; soft = mix(vec3(.98), max(g * g * uBright, vec3(.3)), openAt((vGround.xy - .5) * ${SIDE.toFixed(1)})); }
@@ -80,7 +116,7 @@ radiance *= min(1., dot(soft, vec3(.34)));
 `
 
 /** Adds the moving parts, and the light computed beforehand, to one of three's own materials. */
-function patch(material, own, painted) {
+function patch(material, own, painted, glass) {
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, shared, own)
     let v = shader.vertexShader.replace('#include <common>', `#include <common>\n#define aPart partPlace\nattribute vec4 partPlace;\n${MOVE}\n${painted ? `uniform float uBright;\n${PAINT_HEAD}` : ''}`)
@@ -90,21 +126,25 @@ function patch(material, own, painted) {
     if (!painted) return
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${SHADE_HEAD}`)
-      .replace('#include <color_fragment>', 'diffuseColor.rgb = vTint;')
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vLook.x;')
+      .replace('#include <color_fragment>', SURFACE)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vLook.x - relief * .25, .04, 1.);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vLook.y;')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = vTint * vLook.z * uGlow;')
+      .replace('#include <normal_fragment_maps>', `if (relief != 0.) {
+        vec3 ax = dFdx(-vViewPosition), ay = dFdy(-vViewPosition), r1 = cross(ay, normal), r2 = cross(normal, ax);
+        float det = dot(ax, r1); normal = normalize(abs(det) * normal - sign(det) * (dFdx(relief) * r1 + dFdy(relief) * r2) * .035);
+      }`)
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = tint * vLook.z * uGlow;')
       .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>\n${LIGHT}`)
-      .replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, uBack * (.25 + .75 * dot(outgoingLight, vec3(.33))), vLook.w * .82);\n#include <opaque_fragment>')
+      .replace('#include <opaque_fragment>', `outgoingLight = mix(outgoingLight, uBack * (.25 + .75 * dot(outgoingLight, vec3(.33))), vLook.w * .82);\n${glass ? GLASS : ''}\n#include <opaque_fragment>`)
   }
-  material.customProgramCacheKey = () => painted ? 'stack' : 'stack-shadow'
+  material.customProgramCacheKey = () => painted ? `stack${+!!glass}` : 'stack-shadow'
   return material
 }
 
 export function materials(own) {
   return {
     solid: patch(new MeshStandardMaterial({ envMapIntensity: 1 }), own, true),
-    glass: patch(new MeshStandardMaterial({ transparent: true, opacity: .28, depthWrite: false }), own, true),
+    glass: patch(new MeshStandardMaterial({ transparent: true, depthWrite: false }), own, true, true),
     shadow: patch(new MeshDepthMaterial(), own, false),
   }
 }
@@ -126,7 +166,7 @@ export function studio(renderer) {
   return map
 }
 
-const SUN = new Vector3(-.428, .719, .548) // where the sun stands, as in art/stack.py
+const SUN = new Vector3(-.428, .719, .548) // where the sun stands, as in art/export.py
 
 export function sun(size) {
   const lamp = new DirectionalLight('#fff', 2.8)

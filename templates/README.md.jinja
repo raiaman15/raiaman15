@@ -19,7 +19,8 @@
 ### {{ layer.name }}
 
 {% for part in layer.parts %}
-- {{ part.text }} _{% if part.url is defined %}[{{ part.proof }}]({{ part.url }}){% else %}{{ part.proof }}{% endif %}_
+- {{ part.text }} _{{ part.proof }}_{% for item in part.links | default([]) if item.url is defined %} · [{{ item.label }}]({{ item.url }}){% endfor %}
+
 {% endfor %}
 
 {% endfor %}
