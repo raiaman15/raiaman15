@@ -188,6 +188,9 @@ h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 680; font-stretch: 108%; li
 @media (max-aspect-ratio: 9/10) {
   .poster img { left: 0; top: 45%; width: 100%; height: auto; transform: translateY(-50%); }
 }
+@media (max-height: 720px) {
+  .filming .hint { display: none; }
+}
 @media (max-height: 480px) {
   .title p, .hint, .tag:not(.mine)::after { display: none !important; }
   .tag:not(.mine) { max-width: 196px; padding: 7px 11px 8px; font-size: 13px; line-height: 1.3; }
