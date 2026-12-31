@@ -4,7 +4,9 @@ import { ACTS } from './acts.js'
 import { clamp, hop, mix, ramp, sin, spring } from './ease.js'
 import { Layer } from './layer.js'
 import { shared, studio, sun, TOP } from './look.js'
+import { evenly, wayThrough } from './path.js'
 import { acts, APART, DAWN, finale, OPENING, OWNER, PEEL, SHUT, total } from './plot.js'
+import { quality } from './quality.js'
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const film = $('#film'), stage = $('.stage', film), canvas = $('canvas', film), root = document.documentElement
@@ -60,31 +62,25 @@ function sparkAt(u, heights, out) {
 
 /* --------------------------------------------------------------- the camera */
 
-const wide = { at: [0, 0, 0], size: 25, turn: 45, tilt: 27 }
-/** Views in order: each one stands from `from` to `to`, and the camera travels in between. */
+const wide = { all: true, at: [0, 0, 0], size: 25, turn: 45, tilt: 27 }
+/** The views and the moment at which the camera is at each of them. */
 const views = [
-  { from: -1, to: .25, i: 0, ...acts[0].whole, size: 31, at: [0, -2, 0], tilt: 27 },
-  { from: 1.25, to: 1.75, all: true, ...wide },
-  ...acts.flatMap(a => [
-    ...a.beats.map((b, k) => ({ from: a.start + k + (k ? .3 : .15), to: a.start + k + .93, i: a.i, ...b })),
-    { from: a.show + .45, to: a.end + (a.i < 4 ? .1 : 0), i: a.i, ...a.whole },
-  ]),
-  { from: finale + .7, to: finale + 1.1, all: true, ...wide, turn: 60 },
-  { from: finale + 1.9, to: finale + 2.3, i: 5, ...OWNER.whole },
-  { from: finale + 3, to: total + 1, i: 5, ...OWNER.whole, at: [0, -2.6, 0], size: 28, turn: 45, tilt: 25 },
+  { u: 0, i: 0, ...acts[0].whole, size: 31, at: [0, -2, 0], tilt: 27 },
+  { u: 1.35, ...wide },
+  ...acts.flatMap(a => [...a.beats.map((b, k) => ({ u: a.start + k + .58, i: a.i, ...b })), { u: a.show + 1.15, i: a.i, ...a.whole }]),
+  { u: finale + 1, ...wide, turn: 54 },
+  { u: finale + 2.4, i: 5, ...OWNER.whole },
+  { u: finale + 3.7, i: 5, ...OWNER.whole, at: [0, -2.6, 0], size: 28, turn: 45, tilt: 25 },
 ]
 
-function viewAt(u, heights, narrow) {
-  const height = v => v.all ? (heights[0] + heights[4]) / 2 + 1.6 : heights[v.i]
-  const sized = v => v.all ? (narrow ? 25 : 72) : narrow ? Math.min(v.size, 18.5) : v.size
-  let k = views.findIndex(v => v.to > u)
-  if (k < 0) k = views.length - 1
-  const b = views[k], a = views[Math.max(0, k - 1)], t = u >= b.from ? 1 : ramp(a.to, b.from, u)
-  const drift = v => v.turn + 5 * clamp((u - v.from) / (v.to - v.from), 0, 1) - 2.5
-  return {
-    x: mix(a.at[0], b.at[0], t), y: mix(a.at[1] + height(a), b.at[1] + height(b), t), z: mix(a.at[2], b.at[2], t),
-    size: Math.exp(mix(Math.log(sized(a)), Math.log(sized(b)), t)), turn: mix(drift(a), drift(b), t), tilt: mix(a.tilt, b.tilt, t),
-  }
+/** The camera's way through all views, for an upright (`narrow`) or a wide window. */
+function wayFor(narrow) {
+  const heights = Array(6).fill(0), opens = Array(6).fill(0)
+  return wayThrough(views.map(v => {
+    stackAt(v.u, heights, opens)
+    const high = v.all ? (heights[0] + heights[4]) / 2 + 1.6 : heights[v.i]
+    return { ...v, x: v.at[0], y: v.at[1] + high, z: v.at[2], size: v.all ? (narrow ? 25 : 60) : narrow ? Math.min(v.size, 18.5) : v.size }
+  }))
 }
 
 /* ------------------------------------------------------------ the whole film */
@@ -136,8 +132,8 @@ async function begin() {
   renderer.toneMapping = NeutralToneMapping
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
+  renderer.shadowMap.autoUpdate = false
   renderer.setClearColor(0, 0)
-  let sharp = Math.min(devicePixelRatio || 1, small ? 1.75 : 2)
   const scene = new Scene(), camera = new PerspectiveCamera(FOV, 1, 1, 400), lamp = sun(small ? 1024 : 2048), spark = sparkOf()
   scene.environment = studio(renderer)
   scene.add(lamp, lamp.target, spark.group, spark.tail)
@@ -147,14 +143,16 @@ async function begin() {
   const add = async i => { const l = await Layer.open(base, names[i], version); l.act = ACTS[names[i]]; scene.add(l.mesh); layers[i] = l }
   await Promise.all(acts.map((_, i) => add(i)))
 
-  let u = 0, goal = 0, playing = false, follow = 0, W = 1, H = 1, last = performance.now(), clock = 0, inView = true, px = 0, py = 0, sx = 0, sy = 0, idle = 0, slow = 0, drawn = 0, lazy = false, count = 0
-  const heights = Array(6).fill(0), opens = Array(6).fill(0), top = () => film.offsetTop, yOf = v => top() + v * STEP
+  let u = 0, goal = 0, playing = false, follow = 0, W = 1, H = 1, last = performance.now(), clock = 0, speed = 0, at = 0, inView = true, px = 0, py = 0, sx = 0, sy = 0, count = 0
+  const heights = Array(6).fill(0), opens = Array(6).fill(0), ways = [wayFor(false), wayFor(true)], even = ways.map(w => evenly(w, total)), top = () => film.offsetTop
+  const upright = () => W < H * .9, yOf = v => top() + even[+upright()].scrollAt(v) * STEP // where the page has to be for moment v
   const say = $$('.say', film).map(el => ({ el, i: +el.dataset.layer, k: +el.dataset.beat })), tags = $$('.tag', film).map(el => ({ el, i: +el.dataset.layer, k: +el.dataset.tag }))
   const title = $('.title', film), end = $('.end', film), name = $('.floor', film), nav = $('.rail', film), rail = $$('button', nav), play = $('.play', film)
 
+  const pace = quality(stage.clientWidth, stage.clientHeight, small)
   function size() {
     W = stage.clientWidth; H = stage.clientHeight
-    renderer.setPixelRatio(sharp); renderer.setSize(W, H, false)
+    renderer.setPixelRatio(pace.now.sharp); renderer.setSize(W, H, false)
     camera.aspect = W / H
   }
   new ResizeObserver(size).observe(stage); size()
@@ -163,7 +161,7 @@ async function begin() {
   function setPlay(v) {
     if (v === playing) return
     playing = v
-    if (v) { if (goal > total - .1) { scrollTo({ top: yOf(0), behavior: 'instant' }); goal = u = 0 } follow = goal }
+    if (v) { if (goal > total - .1) { scrollTo({ top: top(), behavior: 'instant' }); goal = at = 0 } follow = goal }
     play.classList.toggle('on', v)
     play.setAttribute('aria-label', v ? 'Pause' : 'Play')
     $('.play-word', play).textContent = v ? 'Pause' : 'Play'
@@ -173,31 +171,18 @@ async function begin() {
     const now = clamp((scrollY - top()) / STEP, 0, total), foot = top() + film.offsetHeight, past = scrollY > foot - 80
     if (playing && Math.abs(now - follow) > .15) setPlay(false)
     if (!playing) goal = now
-    idle = 0; inView = scrollY < foot - H * .15
+    inView = scrollY < foot - H * .15
     document.body.classList.toggle('past', past)
     if (past) document.body.classList.remove('night')
   }
-  addEventListener('scroll', read, { passive: true }); read(); u = goal
+  addEventListener('scroll', read, { passive: true }); read(); at = goal
   for (const kind of ['wheel', 'touchstart']) addEventListener(kind, e => { if (!e.target.closest?.('.play')) setPlay(false) }, { passive: true })
   addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key) && !e.target.closest('button')) setPlay(false) })
   if (!coarse) addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5 }, { passive: true })
   const go = v => { setPlay(false); scrollTo({ top: yOf(v), behavior: 'instant' }) }
   rail.forEach((b, i) => b.addEventListener('click', () => go(acts[i].start + .6)))
   film.addEventListener('focusin', e => { const t = tags.find(x => x.el.contains(e.target)); if (t && e.target.matches(':focus-visible')) go(tagTime(acts[t.i], t.k) + .35) })
-
   const tagTime = (a, k) => a.show + .4 + k * .42
-  /** When the scrolling rests between two beats, the film drifts on to a moment worth looking at. */
-  function settled(v) {
-    if (playing || idle < .35 || v > finale + 2.6) return v
-    const near = v < .3 ? 0 : v < OPENING ? (v < .8 ? 0 : 1.5) : null
-    if (near !== null) return near
-    const a = acts.findLast(x => v >= x.start - PEEL)
-    if (v >= finale) return v < finale + .5 ? finale + 1 : v
-    if (v > a.end) return v < a.end + PEEL * .4 ? a.end : a.end + PEEL + .5
-    if (v >= a.show) return Math.max(v, a.show + .5)
-    const k = clamp(Math.floor(v - a.start), 0, a.beats.length - 1), part = v - a.start - k
-    return a.start + k + Math.max(part, .5)
-  }
 
   /* ---- one picture */
   function act(i) {
@@ -275,12 +260,12 @@ async function begin() {
   const m = new Matrix4()
   function draw() {
     stackAt(u, heights, opens)
-    const mood = moodAt(u), narrow = W < H * .9
+    const mood = moodAt(u), narrow = upright()
     shared.uSky.value.copy(mood.sky).multiplyScalar(mood.soft); shared.uGlow.value = mood.glow; shared.uBack.value.copy(mood.back[0])
     lamp.color.copy(mood.sun); lamp.intensity = mood.power
     stage.style.setProperty('--near', mood.back[0].getStyle()); stage.style.setProperty('--far', mood.back[1].getStyle())
     film.classList.toggle('dark', mood.dark); document.body.classList.toggle('night', mood.dark && inView)
-    const v = viewAt(u, heights, narrow), spread = v.size > 21
+    const v = ways[+narrow](u), spread = v.size > 21
     layers.forEach((l, i) => {
       if (!l) return
       const now = u < finale ? acts.findLastIndex(a => u >= a.start - PEEL) : -1
@@ -314,37 +299,34 @@ async function begin() {
     }
     spark.tail.instanceMatrix.needsUpdate = true
     words()
-    if (lazy) { lamp.shadow.autoUpdate = false; lamp.shadow.needsUpdate = count++ % 3 === 0 } // slow device: shadows follow a little later
+    renderer.shadowMap.needsUpdate = count++ % pace.now.shadow === 0
     renderer.render(scene, camera)
-  }
-
-  /* ---- fewer pixels if the device cannot keep up */
-  function pace(dt) {
-    if (dt > .2 || drawn++ < 40) return
-    slow = mix(slow, dt, .04)
-    if (slow < .026) return
-    if (sharp > 1) { sharp = Math.max(1, sharp * .8); size() } else lazy = true
-    slow = .016; drawn = 0
   }
 
   function tick(now) {
     requestAnimationFrame(tick)
     const dt = Math.min(.25, (now - last) / 1000); last = now
     if (!inView || document.hidden || root.classList.contains('flat')) return
-    clock += dt; idle += dt; pace(dt)
+    clock += dt
+    if (pace.saw(dt)) size()
     if (playing) {
       const calm = acts.some(a => u > a.show + .3 && u < a.end - .2) ? .72 : 1
       follow = Math.min(total, follow + dt * PACE * calm); goal = follow
-      scrollTo({ top: yOf(follow), behavior: 'instant' })
+      scrollTo({ top: top() + follow * STEP, behavior: 'instant' })
       if (follow >= total) setPlay(false)
     }
-    const want = settled(goal), d = want - u, fast = Math.abs(goal - u) > 4
-    u += fast ? d : clamp(d * (1 - Math.exp(-dt * (idle > .35 ? 2.6 : 7))), -3.4 * dt, 3.4 * dt)
+    // The picture follows the scroll like a weight on a soft spring without bounce, and rests where the scroll rests.
+    const w = playing ? 26 : 10, e = Math.exp(-w * dt), d = at - goal
+    if (Math.abs(d) > 4) { at = goal; speed = 0 } else {
+      const q = (speed + w * d) * dt
+      at = goal + (d + q) * e; speed = (speed - w * q) * e
+    }
+    u = even[+upright()].beatAt(at)
     sx += (px - sx) * Math.min(1, dt * 3); sy += (py - sy) * Math.min(1, dt * 3)
     draw()
   }
 
-  window.stackFilm = { at(v, seconds = 2) { u = goal = v; clock = seconds; idle = 0; inView = true; draw() }, total, acts, finale, renderer, layers, freeze() { inView = false } }
+  window.stackFilm = { at(v, seconds = 2) { u = v; at = goal = even[+upright()].scrollAt(v); clock = seconds; inView = true; draw() }, total, acts, finale, renderer, layers, beatAt: v => even[+upright()].beatAt(v), freeze() { inView = false } }
   draw()
   root.classList.add('ready')
   requestAnimationFrame(tick)

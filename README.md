@@ -19,7 +19,7 @@ Staff Machine Learning Engineer at Acquia, in Noida, India.
 
 ### Agents: What thinks, and what checks it
 
-- Built a multi-agent data analyst: 31 agents, read-only data access, and one that checks each claim. _Data analyst for Jupyter_
+- Built a context layer that gives every coding agent the same facts about a project. _ContextHub, preview_
 - Published Claude Code plugins in which Claude plans and reviews while isolated Codex workers write the code. _3 plugins, 10 skills_
 - Added language model features to an existing product. _Acquia, since May 2022_
 

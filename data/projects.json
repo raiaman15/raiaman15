@@ -1,13 +1,6 @@
 {
   "products": [
     {
-      "slug": "jupyter-analyst",
-      "name": "Data analyst for Jupyter",
-      "tagline": "A multi-agent analyst that works inside a notebook",
-      "description": "Built a multi-agent analyst with 31 agents, read-only data access, a separate agent that checks every claim, and 15 evaluation cases.",
-      "stack": ["Agents", "Evaluation", "Python"]
-    },
-    {
       "slug": "easemylease",
       "name": "EaseMyLease",
       "tagline": "A home rental app that people can also run from ChatGPT or Claude",

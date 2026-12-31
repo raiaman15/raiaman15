@@ -60,8 +60,8 @@
       ],
       "work": [
         {
-          "name": "Data analyst for Jupyter",
-          "line": "31 agents, one of them checks each claim"
+          "name": "ContextHub",
+          "line": "One shared context for every coding agent"
         },
         {
           "name": "Claude Code plugins",
@@ -75,8 +75,8 @@
       "mine": "I direct the agents",
       "proof": [
         {
-          "claim": "Built a multi-agent data analyst: 31 agents, read-only data access, and one that checks each claim",
-          "source": "Data analyst for Jupyter"
+          "claim": "Built a context layer that gives every coding agent the same facts about a project",
+          "source": "ContextHub, preview"
         },
         {
           "claim": "Published Claude Code plugins in which Claude plans and reviews while isolated Codex workers write the code",

@@ -10,7 +10,7 @@
 - Designed and shipped a home rental app for owners and tenants (EaseMyLease, live)
 
 ### Agents: What thinks, and what checks it
-- Built a multi-agent data analyst: 31 agents, read-only data access, and one that checks each claim (Data analyst for Jupyter)
+- Built a context layer that gives every coding agent the same facts about a project (ContextHub, preview)
 - Published Claude Code plugins in which Claude plans and reviews while isolated Codex workers write the code (3 plugins, 10 skills)
 - Added language model features to an existing product (Acquia, since May 2022)
 
