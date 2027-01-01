@@ -3,10 +3,10 @@ from __future__ import annotations
 
 from math import cos, radians, sin
 
-from art.kit import (CORAL, FOREST, GLOW, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, disc,
+from art.kit import (AMBER, CORAL, FOREST, GLOW, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, disc,
                      eased, group, lathe, part, prism, ring, rounded, show, slab, soft, tube)
 from art.plates.plates import base
-from art.things import TOP, belt, cable, crate, face, lamp, mug, plant, robot, stool, tick
+from art.things import TOP, belt, cable, crate, lamp, mug, plant, robot, stool, tick, visor
 
 SEATS = ((-2.05, -.35), (-.15, -1.75), (1.75, -.75))  # where the three helpers stand around the shared context
 BAYS = ((-1.75, -.5), (.1, -.5), (1.95, -.5))  # the places of the three builders
@@ -44,10 +44,9 @@ def brief() -> None:
 
 
 def column() -> None:
-    """A big glass jar that holds the facts, with a face on its foot."""
+    """A big glass jar that holds the facts."""
     lathe(eased([(1e-5, 0), (1.02, 0), (1.0, .62), (.74, .7), (1e-5, .7)], .16, 6), (0, 0, 0), "milk", sides=52)
-    with group((0, -.99, .33)):
-        face((0, -.01, .03), 1.25, .24, .5)
+    ring((0, 0, .36), 1.015, .026, AMBER, front=False, glow=.9)
     ring((0, 0, .7), .8, .05, "brass", front=False)
     lathe(eased([(.7, .7), (.84, .95), (.84, 2.3), (.66, 2.62)], .22, 6), (0, 0, 0), "glass", sides=48)
     lathe(eased([(1e-5, 2.58), (.78, 2.58), (.74, 2.84), (1e-5, 2.9)], .1, 5), (0, 0, 0), TERRA, sides=48)
@@ -122,8 +121,6 @@ def product(kind: int) -> None:
             elif kind == 1:
                 if j < 3:
                     cylinder((0, 0, .01 + j * .24), .33, .225, (NAVY, SKY, OCHRE)[j], bevel=.08)
-                    if j == 1:
-                        face((0, -.345, .38), .55, .18, .5)
                 else:
                     ball((0, 0, .79), .08, CORAL)
             elif j == 0:
@@ -137,12 +134,12 @@ def product(kind: int) -> None:
 
 
 def scanner() -> None:
-    """The gate itself: everything goes through its mouth, and it looks closely."""
+    """The gate itself: everything goes through its mouth."""
     for y in (-.62, .82):
         box((0, y, 0), (.66, .3, 1.3), "milk", bevel=.12)
     soft((0, .1, 1.08), (.9, 1.86, .86), "milk", 4, 36)
-    with group((0, -.805, 1.5)):
-        face((0, -.005, .02), .78, .19, .2)
+    with group((0, -.835, 1.5)):
+        visor(.6, .22, MINT)
     ball((0, .1, 2.0), .12, MINT, glow=1.2)
 
 

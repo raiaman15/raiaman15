@@ -7,19 +7,17 @@ from math import cos, pi, sin
 from art.kit import (AMBER, CHECK, CORAL, MINT, NAVY, OCHRE, PLUM, SHIELD, SKY, TEAL, TERRA, ball, box, cylinder,
                      disc, eased, faces, group, lathe, part, prism, ring, rounded, scaled, show, slab, soft, tube)
 from art.plates.plates import base
-from art.things import TOP, belt, cable, face, monitor, mug, plant, plaque, stool, tick
+from art.things import TOP, belt, cable, monitor, mug, plant, plaque, stool, tick, visor
 
 PETALS = 8
 
 
 def parcel(i: int) -> None:
-    """A version on its way out: a round box with a face and a label."""
+    """A version on its way out: a round box with a label."""
     colour = ("#ffb9ab", "#fbd98c", "#b5c9f7", "#a6e2b1")[i]
     box((0, 0, 0), (.92, .78, .8), colour, bevel=.16)
     box((0, 0, .765), (.2, .66, .05), "milk", bevel=.018)
-    with group((0, -.39, .58)):
-        face((0, 0, .02), .78, .19)
-    show(f"version{i}", (0, -.3915, .24), .42, .274, r=.05, rough=.5)
+    show(f"version{i}", (0, -.3915, .38), .6, .391, r=.07, rough=.5)
     with part("tick", (.42, -.37, .74)):
         tick(.86)
 
@@ -34,8 +32,8 @@ def release() -> None:
         for y in (-.84, .84):
             box((0, y, 0), (.8, .36, 2.2), "milk", bevel=.16)
         soft((0, 0, 1.78), (1.0, 2.12, .9), "milk", 4, 40)
-        with group((0, -1.035, 2.24)):
-            face((0, -.008, .02), .86, .2, .2)
+        with group((0, -1.065, 2.24)):
+            visor(.66, .24, MINT)
         for i in range(3):
             z = 1.44 - i * .42
             show(f"gate{i}", (0, -1.0215, z - .17), .4, .13, glow=.6, rough=.3)
@@ -51,18 +49,14 @@ def release() -> None:
 
 
 def database() -> None:
-    """Private data: three soft discs, and the top one looks out."""
+    """Private data: three soft discs."""
     for i, colour in enumerate((TEAL, SKY, OCHRE)):
         with part(f"tier{i}", (0, 0, .3 + i * .44)):
             cylinder((0, 0, 0), .78, .42, colour, bevel=.13)
-            if i == 2:
-                with group((0, -.77, .21)):
-                    face((0, -.01, .03), .95, .22, .62)
-            else:
-                for j in range(3):
-                    a = -pi / 2 + (j - 1) * .28
-                    with group((.775 * cos(a), .775 * sin(a), .21), turn=a * 180 / pi + 90):
-                        disc((0, .01, 0), .045, .03, "milk", glow=.5)
+            for j in range(3):
+                a = -pi / 2 + (j - 1) * .28
+                with group((.775 * cos(a), .775 * sin(a), .21), turn=a * 180 / pi + 90):
+                    disc((0, .01, 0), .045, .03, "milk", glow=.5)
 
 
 def petal() -> None:
@@ -84,15 +78,12 @@ def petal() -> None:
 
 
 def stray() -> None:
-    """Something that doesn't belong here: a spiky ball in a bad mood."""
+    """Something that doesn't belong here: a spiky ball."""
     ball((0, 0, 0), .17, CORAL, sides=24)
     for i in range(12):
         up, a = 1 - 2 * (i + .5) / 12, i * 2.4
         out = (1 - up * up) ** .5
         ball((.18 * out * cos(a), .18 * out * sin(a), .18 * up), .045, "#e8705f", sides=12)
-    for turn in (0, 180):
-        with group(turn=turn):
-            face((0, -.165, .02), .5, .15, 1, smile=False)
 
 
 def camera() -> None:
@@ -102,7 +93,7 @@ def camera() -> None:
         with group((0, -.4, 0), tilt=90):
             lathe(eased([(1e-5, 0), (.15, 0), (.15, .08), (1e-5, .05)], .03, 3), (0, 0, 0), "dusk", sides=28)
             lathe([(1e-5, .1), (.05, .09), (.1, .05)][::-1], (0, 0, 0), "eye", rough=.08, sides=24)
-            ball((-.035, .04, .095), .022, "#ffffff", glow=.9, sides=10)
+            ring((0, 0, .09), .07, .006, SKY, front=False)
         ball((.13, -.36, .13), .035, CORAL, glow=1.4)
 
 
@@ -143,7 +134,7 @@ def security() -> None:
 
 
 def rack(r: int) -> None:
-    """A round cabinet with nine servers and a face above them."""
+    """A round cabinet with nine servers and its state above them."""
     rng = random.Random(r + 3)
     colour = (SKY, "#a5dfe2", "#b5c9f7")[r]
     for x in (-.62, .62):
@@ -151,8 +142,8 @@ def rack(r: int) -> None:
             cylinder((x, y, 0), .14, .16, "walnut", bevel=.05)
     box((0, .1, .08), (1.96, 1.5, 3.62), "milk", bevel=.27)
     slab((0, -.63, 1.58), 1.66, 2.56, .035, colour, r=.2, bevel=.012)
-    with group((0, -.65, 3.26)):
-        face((0, 0, .03), 1.35, .25)
+    with group((0, -.65, 3.24)):
+        visor(1.3, .24, MINT, MINT, SKY)
     for i in range(9):
         with part(f"blade{i}", (0, -.05, .36 + i * .268)):
             slab((0, -.58, .134), 1.52, .225, .11, "gloss", r=.09, bevel=.032)

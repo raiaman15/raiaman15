@@ -7,18 +7,18 @@ from math import cos, pi, sin
 from art.kit import (AMBER, CORAL, FOREST, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, disc,
                      eased, group, lathe, part, prism, ring, rounded, show, slab, soft, tube)
 from art.plates.plates import base
-from art.things import TOP, books, cable, face, laptop, mug, plant, tick
+from art.things import TOP, books, cable, laptop, mug, plant, tick, visor
 
 WORDS = ("Our", "school", "needs", "40", "desks", "by", "June")
 NEAR = ((.62, -.35, .3), (.95, .12, .05), (.42, .25, .62), (1.1, -.42, .62), (.7, .3, -.3))  # the points closest to the request
 ASKED = (.5, -.3, .02)
-# The right half of the cat on the photo `cutout`, in points of its picture, from the floor up to the middle between the ears.
-CAT = [(92, 138), (91, 112), (84, 86), (72, 62), (63, 42)] + [(90 * cos(a), -32 - 70 * sin(a)) for a in (-.72, -.45, -.2, .05, .2)] + \
-      [(83, -112), (76, -120), (66, -117), (26, -98), (0, -102)]
+# The right half of the balloon on the photo `cutout`, in points of its picture, from the basket up to the top.
+BALLOON = [(19, 122), (22, 118), (22, 90), (30, 62), (62, 26)] + \
+          [(84 * cos(a), -38 - 84 * sin(a)) for a in (pi * (i - 1.6) / 20.8 for i in range(12))] + [(0, -122)]
 
 
 def outline() -> list[tuple[float, float]]:
-    right = [(x / 240, -(y + 2) / 270) for x, y in CAT]
+    right = [(x / 240, -(y + 2) / 270) for x, y in BALLOON]
     return [(x, max(-.5, y)) for x, y in right + [(-x, y) for x, y in reversed(right[:-1])]]
 
 
@@ -34,10 +34,10 @@ def tokens() -> None:
 
 
 def model() -> None:
-    """Six panes of glass with rows of small lights, on a base that smiles. Words go in on the left, meaning comes out on the right."""
+    """Six panes of glass with rows of small lights, on a base with a light for each. Words go in on the left, meaning comes out on the right."""
     box((-.1, 0, 0), (3.7, 2.1, .58), "milk", bevel=.2)
     with group((-.1, -1.05, .3)):
-        face((0, 0, .03), 1.2, .24)
+        visor(1.5, .24, *(MINT, SKY) * 3)
     rng = random.Random(2)
     for i in range(6):
         with part(f"layer{i}", (-1.4 + i * .52, 0, .54)):
@@ -104,10 +104,9 @@ def cloud() -> None:
 
 
 def search() -> None:
-    """A snow globe of meanings on a round foot."""
+    """A glass globe of meanings on a round foot."""
     lathe(eased([(1e-5, 0), (1.72, 0), (1.62, .66), (1.3, .72), (1e-5, .72)], .2, 7), (0, 0, 0), "milk", sides=60)
-    with group((0, -1.66, .33), tilt=-7):
-        face((0, -.02, .02), 1.3, .25, .32)
+    ring((0, 0, .36), 1.68, .028, MINT, front=False, glow=.9)
     ring((0, 0, .72), 1.46, .07, "brass", front=False)
     big = 1.52
     lathe([(big * cos(a) * (1 if a > 0 else .99), 1.98 + big * 1.0 * sin(a)) for a in [-.93 + i * (pi / 2 + .929) / 26 for i in range(27)]], (0, 0, 0), "glass", sides=60)
@@ -132,7 +131,7 @@ def match() -> None:
 
 
 def camera() -> None:
-    """A round little camera. Its lens is a big curious eye."""
+    """A compact camera with a big lens."""
     soft((0, 0, 0), (1.3, .62, .9), TERRA, 4.2, 36)
     soft((0, 0, .2), (1.33, .64, .46), "milk", 4.6, 36)
     soft((.02, .02, .78), (.5, .42, .26), TERRA, 3.4, 22)
@@ -140,10 +139,10 @@ def camera() -> None:
     with group((.0, -.24, .45), tilt=90):
         lathe(eased([(1e-5, 0), (.37, 0), (.36, .26), (.27, .28), (1e-5, .2)], .06, 4), (0, 0, 0), "dusk", sides=40)
         lathe([(1e-5, .315), (.1, .3), (.2, .26), (.262, .2)][::-1], (0, 0, 0), "eye", rough=.08, sides=36)
-        ball((-.09, .1, .29), .05, "#ffffff", glow=.9, sides=16)
-        ball((.09, -.08, .295), .022, "#ffffff", glow=.9, sides=12)
-    for s in (-1, 1):
-        soft((.5 * s, -.325, .27), (.16, .03, .08), "#ffa48c", 2, 14, rough=.6)
+        ring((0, 0, .29), .15, .008, "dusk", front=False)
+        ring((0, 0, .268), .215, .008, SKY, front=False)
+    slab((.02, -.18, .93), .27, .12, .03, "night glass", r=.045, bevel=.01)
+    ball((.49, -.3, .74), .035, AMBER, glow=1.2, sides=14)
 
 
 def album() -> None:
@@ -158,7 +157,7 @@ def album() -> None:
 
 
 def own_computer() -> None:
-    """Photos are picked on the laptop itself, and a cat is cut out of one."""
+    """Photos are picked on the laptop itself, and a balloon is cut out of one."""
     with group((0, 0, 0), scale=1.75):
         laptop("picker", 2.0, glow=.7, tilt=-12)
     with group((0, .98, .131), tilt=-12):
@@ -171,17 +170,18 @@ def own_computer() -> None:
     with part("picture", (.1, -.75, 1.42), turn=6):
         slab((0, .04, 0), 1.92, 1.46, .08, "gloss", r=.15, bevel=.025)
         show("empty", (0, -.0415, 0), 1.74, 1.28, r=.1, glow=.4)
-        with part("cat", (0, -.055, -.013)):
+        with part("cutout", (0, -.055, -.013)):
             shape = outline()
             show("cutout", (0, -.0615, 0), 1.09, 1.23, cut=shape, glow=.4)
-            prism([(x * 1.16, y * 1.29) for x, y in shape], (0, 0, 0), .06, "gloss", bevel=.012)
+            prism([(x * 1.15, y * 1.27) for x, y in shape], (0, 0, 0), .06, "gloss", bevel=.012)
 
 
 def gpu() -> None:
     """The machine that does the thinking: a round cube with two fans."""
     box((0, 0, 0), (1.5, 1.3, 1.72), "milk", bevel=.24)
-    with group((0, -.65, 1.12)):
-        face((0, 0, .03), 1.3, .24)
+    with group((0, -.65, 1.2)):
+        slab((0, .03, 0), 1.14, .62, .05, "night glass", r=.1, bevel=.02)
+        show("gpu", (0, -.0215, 0), 1.04, .52, r=.07, glow=.9, rough=.2)
     for x in (-.34, .34):
         disc((x, -.63, .44), .25, .05, "#cfe0fb")
         for a in range(5):

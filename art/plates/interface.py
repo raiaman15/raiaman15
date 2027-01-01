@@ -6,7 +6,7 @@ from math import cos, pi, sin
 from art.kit import (AMBER, BLUSH, CORAL, FERN, FOREST, GLOW, MINT, NAVY, OCHRE, PLUM, SAGE, SKY, TEAL, TERRA, ball, box, cylinder,
                      eased, group, lathe, part, prism, ring, rounded, show, slab, soft, tube)
 from art.plates.plates import base
-from art.things import TOP, books, face, keys, lamp, mug, plant
+from art.things import TOP, books, keys, lamp, mug, plant
 
 ROLES = (NAVY, TERRA, FOREST, PLUM, TEAL)
 PX = 5.3 / 1280  # one pixel of the page on the display
@@ -21,14 +21,11 @@ def piece(name: str, x: float, y: float, w: float, h: float, deep: float = .06, 
 
 
 def door_key(colour: str) -> None:
-    """A plump door key as on the page, about 1.7 long, lying in the front plane."""
-    outline = [(.48 * cos(a) - .55, .4 * sin(a)) for a in (pi * .12 + i * (2 * pi - pi * .24) / 26 for i in range(27))]
-    outline = [(-.1, .15)] + outline[1:-1] + [(-.1, -.13), (.6, -.13), (.62, -.3), (.79, -.3), (.81, -.17), (.88, -.17), (.9, -.33), (1.08, -.33), (1.11, .03), (.99, .15)]
-    prism(outline, (0, 0, 0), .17, colour, bevel=.05)
-    for s in (-1, 1):
-        ball((-.6 + s * .13, -.175, .04), .05, "eye", sides=16)
-        ball((-.615 + s * .13, -.215, .06), .016, "#ffffff", glow=.9, sides=10)
-    tube([(-.66, -.18, -.08), (-.6, -.185, -.11), (-.54, -.18, -.08)], .016, "eye")
+    """A door key as on the page, about 1.7 long, lying in the front plane."""
+    ring((-.55, -.08, 0), .33, .1, colour)
+    tube([(-.24, -.08, 0), (1.06, -.08, 0)], .085, colour, smooth=False)
+    for x, long in ((.66, .24), (.82, .17), (.98, .27)):
+        box((x, -.08, -long - .03), (.11, .12, long), colour, bevel=.03)
 
 
 def web() -> None:
@@ -261,11 +258,9 @@ def tray() -> None:
     ball((1.55, -1.02, .36), .07, "gloss")
 
 
-def pencil_friend() -> None:
-    """A round pencil pot that smiles, with two pencils and a ruler."""
+def pencils() -> None:
+    """A round pot with three pencils."""
     lathe(eased([(1e-5, 0), (.34, 0), (.38, .62), (.28, .62), (.26, .1), (1e-5, .1)], .07, 5), (0, 0, 0), SKY, sides=40)
-    with group((0, -.36, .34)):
-        face((0, -.0, .02), .7, .17, .4)
     for x, y, colour in ((-.1, .06, CORAL), (.12, .1, OCHRE), (.02, -.08, FOREST)):
         tube([(x, y, .2), (x * 2.4, y * 1.6, 1.0)], .055, colour, smooth=False)
         ball((x * 2.44, y * 1.62, 1.02), .05, "ash")
@@ -295,4 +290,4 @@ def scene() -> None:
         plant((5.2, 2.75, 0), 1.0, 42, "sharp", TERRA)
         mug((.3, -1.0, 0), NAVY)
         with group((-4.75, -4.65, 0), turn=14):
-            pencil_friend()
+            pencils()

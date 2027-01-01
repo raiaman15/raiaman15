@@ -18,7 +18,7 @@ export class Layer {
   constructor(name, head, shape, ground, pictures, groups) {
     this.name = name
     this.parts = head.parts.map((p, i) => ({
-      ...p, i, eyes: p.name.endsWith('eyes'), at: new Vector3(...p.at), turn: new Quaternion(...p.turn), world: new Matrix4(), now: { ...REST },
+      ...p, i, at: new Vector3(...p.at), turn: new Quaternion(...p.turn), world: new Matrix4(), now: { ...REST },
       group: p.up === 0 ? Math.max(0, groups.findIndex(g => g.includes(p.name))) : -1,
       late: groups.length === 1 ? Math.hypot(p.at[0] + 5, p.at[2] + 5) / 15 * .45 : 0, // far corner first, if all come up together
     }))
@@ -65,12 +65,9 @@ export class Layer {
     })
   }
 
-  /** Every part back to its place. Whoever has eyes blinks now and then. */
-  rest(s = 0) {
-    for (const p of this.parts) {
-      Object.assign(p.now, REST)
-      if (p.eyes) p.now.sy = 1 - .9 * hop(0, .17, (s + p.i * 1.37) % (3.4 + p.i % 5 * .5))
-    }
+  /** Every part back to its place. */
+  rest() {
+    for (const p of this.parts) Object.assign(p.now, REST)
   }
 
   /** Move a part from its place. `s` scales it as a whole. */

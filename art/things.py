@@ -1,6 +1,6 @@
 """Things that stand on more than one plate. Sizes are in plate units, feet at the origin.
 
-Everything is soft: round edges, smooth surfaces, a few warm colours. Helpers and machines have a `face`."""
+Everything is soft: round edges, smooth surfaces, a few warm colours. Machines show their state in a dark `visor`."""
 from __future__ import annotations
 
 import random
@@ -24,23 +24,12 @@ def plate(name: str, number: str, body: str, top: str) -> None:
             text(name, (-4.95 if number else -5.45, -6, .28), .3, "brass", side="LEFT", depth=.018)
 
 
-def face(at: Vec3, k: float = 1, apart: float = .2, curve: float = 0, smile: bool = True, blush: str = "#ffa48c", nod: float = 0) -> None:
-    """Two shining eyes, a small smile and a little colour on the cheeks, all on a front side. `k` is the size,
-    1 for a head about 1.1 wide. `curve`: how round the side is, so that the face follows it. Part: eyes."""
-    def back(x: float) -> float:
-        return curve * x * x
-    with group(at, scale=k, tilt=nod):
-        with part("eyes", (0, 0, 0)):
-            for s in (-1, 1):
-                with group((s * apart, back(apart), 0), turn=s * curve * apart * 90):
-                    soft((0, 0, -.1), (.145, .09, .2), "eye", 2.2, 20)
-                    ball((-.026, -.042, .046), .025, "#ffffff", glow=.9, sides=12)
-                    ball((.026, -.043, -.036), .012, "#ffffff", glow=.9, sides=10)
-        for s in (-1, 1):
-            with group((s * (apart + .135), back(apart + .135) - .004, -.13), turn=s * curve * (apart + .135) * 100):
-                soft((0, 0, -.036), (.13, .03, .072), blush, 2, 14, rough=.6)
-        if smile:
-            tube([(x, back(x) - .012, -.105 + 3.6 * x * x) for x in (-.07, -.045, -.02, 0, .02, .045, .07)], .0135, "eye", smooth=False)
+def visor(w: float, h: float, *lights: str, glow: float = 1.5) -> None:
+    """A dark window in a front side, in front of the origin, with one soft light for each colour."""
+    slab((0, .03, 0), w, h, .05, "night glass", r=h * .42, bevel=.02)
+    long = (w - h * .7) / max(1, len(lights))
+    for i, colour in enumerate(lights):
+        slab(((i - (len(lights) - 1) / 2) * long, -.018, 0), long * .68, h * .2, .014, colour, r=h * .1, bevel=.005, glow=glow)
 
 
 def leaf(long: float, wide: float, bend: float, colour: str) -> None:
@@ -183,34 +172,31 @@ def plaque(name: str, at: Vec3, wide: float, high: float) -> None:
 
 
 def robot(at: Vec3, accent: str = TERRA, turn: float = 0, k: float = 1, shell: str = "milk") -> None:
-    """A small round helper, 2.1 tall: big head with a face, ear caps, a scarf and mittens. Parts: head, head/eyes, left, right."""
+    """An agent, 2 tall: a slim body, a head with a dark visor and two lights. Parts: head, left, right."""
     with group(at, turn=turn, scale=k):
-        for x in (-.2, .2):
-            soft((x, -.07, 0), (.36, .5, .24), accent, 2.6, 24)
-        soft((0, 0, .12), (.96, .8, 1.06), shell, 2.6, 36)
-        with group((0, -.385, .64), tilt=-6):
-            disc((0, .03, 0), .135, .05, "brass")
-            disc((0, -.01, 0), .09, .025, GLOW, glow=1.3)
-        with group((0, 0, 1.08)):
-            tube([(.33 * cos(a), .28 * sin(a), 0) for a in (2 * pi * i / 28 for i in range(29))], .075, accent, smooth=False)
-        with part("head", (0, 0, 1.12)):
-            soft((0, 0, 0), (1.26, 1.04, .96), shell, 2.7, 44)
-            face((0, -.487, .45), 1.12, .2, .42, nod=-3)
+        for x in (-.18, .18):
+            soft((x, -.05, 0), (.29, .46, .2), accent, 3, 24)
+            tube([(x, .02, .14), (x, .02, .62)], .105, shell, smooth=False)
+        soft((0, .02, .5), (.82, .58, .84), shell, 3.1, 36)
+        with group((0, -.258, .98)):
+            visor(.26, .1, accent)
+        cylinder((0, .02, 1.28), .13, .14, "dusk", bevel=.03)
+        with part("head", (0, .02, 1.36)):
+            soft((0, 0, 0), (.86, .74, .62), shell, 3.4, 44)
+            soft((0, -.1, .15), (.7, .6, .33), "night glass", 3.6, 40)
             for s in (-1, 1):
-                with group((.6 * s, .03, .46), turn=90 * s):
-                    disc((0, .05, 0), .2, .13, accent)
-                    disc((0, -.07, 0), .12, .04, "milk")
-            tube([(0, .05, .92), (0, .05, 1.1)], .028, "brass", smooth=False)
-            ball((0, .05, 1.16), .085, accent)
+                slab((s * .14, -.385, .32), .075, .125, .022, "#e4f5ff", r=.036, bevel=.008, glow=1.7)
+                with group((.42 * s, .02, .31), turn=90 * s):
+                    disc((0, .04, 0), .13, .08, accent)
         for side, s in (("left", -1), ("right", 1)):
-            with part(side, (.44 * s, 0, .96)):
-                tube([(0, 0, 0), (.16 * s, -.02, -.16), (.17 * s, -.16, -.34), (.07 * s, -.36, -.36)], .085, shell)
-                ball((.05 * s, -.41, -.35), .135, accent)
-                ball((-.06 * s, -.45, -.28), .05, accent)
+            with part(side, (.43 * s, .02, 1.14)):
+                ball((0, 0, 0), .125, accent)
+                tube([(0, 0, 0), (.09 * s, -.01, -.24), (.07 * s, -.16, -.42), (.02 * s, -.38, -.48)], .078, shell)
+                soft((.01 * s, -.43, -.58), (.19, .21, .2), accent, 2.8, 20)
 
 
 def house(k: float = 1, roof: str = TERRA) -> None:
-    """A small plump house with a smiling front. Parts: door, eyes."""
+    """A small house. Part: door."""
     with group(scale=k):
         box((0, 0, 0), (2.16, 1.86, .14), "ash", bevel=.06)
         box((0, 0, .08), (2, 1.7, 1.2), "milk", bevel=.13)
@@ -223,7 +209,8 @@ def house(k: float = 1, roof: str = TERRA) -> None:
         box((.52, .3, 1.55), (.34, .34, .72), "ash", bevel=.06)
         box((.52, .3, 2.2), (.44, .44, .12), roof, bevel=.05)
         with group((0, -.82, 1.52)):
-            face((0, 0, 0), .66, .2)
+            disc((0, .03, .02), .2, .06, "walnut")
+            disc((0, -.022, .02), .15, .016, "#ffe6b3", glow=.8)
         window((.42, -.85, .74), .58, .56)
         with group((1.0, 0, 0), turn=90):
             window((-.38, 0, .74), .46, .56)

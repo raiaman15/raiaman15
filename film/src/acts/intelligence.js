@@ -30,7 +30,7 @@ export function intelligence(L, [words, search, own], s) {
   L.set('match/badge', { s: there(best), x: -1.8 * (1 - ramp(.62, .84, search)), y: .9 * hop(.62, .88, search), ry: PI * (1 - ramp(.62, .86, search)) })
   L.set('match/badge/tick', { s: there(spring(.86, .98, search)) })
 
-  // Photos arrive on the laptop, the best get a star, and a cat is lifted out of one.
+  // Photos arrive on the laptop, the best get a star, and a balloon is lifted out of one.
   const keep = [1, 3, 5], calm = ramp(.5, .62, own)
   for (let i = 0; i < 6; i++) {
     const a = .03 + i * .045, best = keep.includes(i), on = spring(a, a + .18, own)
@@ -39,5 +39,5 @@ export function intelligence(L, [words, search, own], s) {
   }
   const lift = ramp(.72, .92, own)
   L.set('laptop/picture', { s: there(spring(.54, .7, own)), z: .25 * calm })
-  L.set('laptop/picture/cat', { z: .62 * lift, y: .1 * lift + .025 * sin(s * 1.5) * lift, x: .42 * lift, s: 1 + .1 * lift, ry: .12 * lift })
+  L.set('laptop/picture/cutout', { z: .62 * lift, y: .1 * lift + .025 * sin(s * 1.5) * lift, x: .42 * lift, s: 1 + .1 * lift, ry: .12 * lift })
 }

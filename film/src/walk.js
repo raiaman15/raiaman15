@@ -3,14 +3,14 @@
 import { clamp } from './ease.js'
 
 const LONG = matchMedia('(pointer: coarse)').matches ? 250 : 300 // pixels of scroll for one unit of the way
-const SEEN = 700, KEEPS = 1300 // ms that a stop shows before a new gesture leads on, and before the same one does
+const SEEN = [700, 950], KEEPS = [1300, 2500] // ms that a stop shows before a new gesture leads on, and before the same one does: without and with a text to read
 const QUIET = 170, CALM = 600 // ms without scrolling until the film glides on by itself, and until a gesture counts as over
 const SPRING = 9, FAST = 1.9 // how closely the film follows, and how many units it makes in a second at most
-const NEAR = .05, SLIP = .07 // units: as good as at a stop, and a touch that was no scroll
+const NEAR = .05, SLIP = [.07, .13] // units: as good as at a stop, and a scroll so small that the stop pulls it back, without and with a text
 const AFTER = 180 // pixels below the last stop in which the picture still stands
 
-/** `places()` gives the stops in units of the way, from 0 on. `limit()` is the last stop that can be shown by now. */
-export function walk({ film, stage, places, limit, moved }) {
+/** `places()` gives the stops in units of the way, from 0 on. `limit()` is the last stop that can be shown by now. `reads(k)`: has the stop a text to read? */
+export function walk({ film, stage, places, limit, reads, moved }) {
   let stops = [], end = 0, at = 0, goal = 0, speed = 0, lastY = 0
   let kind = '', lastHand = 0, gesture = 0, mean = 0, peak = 0, strong = true, finger = false // the hand
   let pin = -1, pinAt = 0, seat = 0, seatAt = 0, passed = 0 // the stop that holds the scroll, the one that shows, the last one that let go
@@ -27,8 +27,8 @@ export function walk({ film, stage, places, limit, moved }) {
   /** Was the stop on screen long enough to go on? */
   function seen(k, now) {
     if (k === passed) return true
-    if (k !== seat || Math.abs(at - goal) > NEAR * 2 || now - seatAt < SEEN) return false
-    return pin !== k || gesture > pinAt || ((kind === 'touch' ? finger : strong) && now - pinAt > KEEPS)
+    if (k !== seat || Math.abs(at - goal) > NEAR * 2 || now - seatAt < SEEN[+reads(k)]) return false
+    return pin !== k || gesture > pinAt || ((kind === 'touch' ? finger : strong) && now - pinAt > KEEPS[+reads(k)])
   }
 
   /** How far the scroll leads from `goal` towards `to`. */
@@ -46,7 +46,7 @@ export function walk({ film, stage, places, limit, moved }) {
   }
 
   function touched(what, now, fresh) {
-    if (fresh) { gesture = now; if (now - seatAt > SEEN && Math.abs(at - goal) < NEAR) passed = seat; else if (passed !== seat) passed = -1 }
+    if (fresh) { gesture = now; if (seat >= 0 && now - seatAt > SEEN[+reads(seat)] && Math.abs(at - goal) < NEAR) passed = seat; else if (passed !== seat) passed = -1 }
     kind = what; lastHand = now; glide = null; wish = -1
   }
 
@@ -92,7 +92,7 @@ export function walk({ film, stage, places, limit, moved }) {
     if (glide || cut || finger || now - still < QUIET || !inFilm() || scrollY > yOf(end) + 2) return
     const last = nearest(goal)
     if (Math.abs(stops[last] - goal) < .004) return
-    const back = Math.abs(stops[last] - goal) < SLIP ? last : way > 0 ? stops.findIndex(p => p > goal) : stops.findLastIndex(p => p < goal)
+    const back = Math.abs(stops[last] - goal) < SLIP[+reads(last)] ? last : way > 0 ? stops.findIndex(p => p > goal) : stops.findLastIndex(p => p < goal)
     if (back >= 0) glide = { from: goal, to: stops[Math.min(back, limit())], at: now, long: 380 + Math.abs(stops[back] - goal) * 640 }
   }
 

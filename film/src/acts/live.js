@@ -36,7 +36,6 @@ function takeover(L, t, s) {
   }
   L.set('recovery/rack1', { rz: .02 * sin(t * 160) * hop(.28, .44, t) })
   L.set('recovery/rack2', { y: .16 * hop(.52, .7, t) })
-  if (broken) L.set('recovery/rack1/eyes', { sy: 1 - .88 * broken }) // it sleeps until it is well again
   for (let i = 0; i < 3; i++) L.set(`recovery/state${i}`, { s: i === 1 && broken > .5 ? .001 : 1, glow: i === (turned > .5 ? 2 : 1) ? 1.6 : .4 })
   L.set('recovery/alarm', { s: there(broken), glow: 1 + sin(s * 7) * .5 })
   L.set('recovery/switch', { ry: -1.02 * turned })

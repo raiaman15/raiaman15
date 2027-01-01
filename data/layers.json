@@ -10,7 +10,7 @@
       "line": "What I know, and keep learning",
       "colour": "#6f7fd0",
       "dark": "#3f4a8f",
-      "picture": "Six pastel steps with the names of employers and a flag on the last one, a chart with a fitted line, a small neural network, and new tools riding through a smiling tester",
+      "picture": "Six pastel steps with the names of employers and a flag on the last one, a chart with a fitted line, a small neural network, and new tools riding through a testing machine",
       "parts": [
         {
           "text": "Software engineering since 2015.",
@@ -119,7 +119,7 @@
       "line": "It thinks",
       "colour": "#5a90e0",
       "dark": "#2f5596",
-      "picture": "Words that run into the layers of a language model and come out as a filled form, a glass globe of points in which a request finds its nearest matches, and a laptop that cuts a cat out of a photo",
+      "picture": "Words that run into the layers of a language model and come out as a filled form, a glass globe of points in which a request finds its nearest matches, and a laptop that cuts a balloon out of a photo",
       "parts": [
         {
           "text": "A language model turns plain words into data.",
@@ -166,7 +166,7 @@
       "line": "It knows things and can act",
       "colour": "#4bae81",
       "dark": "#27664a",
-      "picture": "Mixed food poured into a smiling mill that sorts it into jars, a cabinet with 63 locked drawers, three assistants plugged into one app with 46 keys, and a padlock, a payment code and a message",
+      "picture": "Mixed food poured into a mill that sorts it into jars, a cabinet with 63 locked drawers, three assistants plugged into one app with 46 keys, and a padlock, a payment code and a message",
       "parts": [
         {
           "text": "Pipelines turn mixed sources into clean data.",
@@ -282,7 +282,7 @@
       "line": "It runs, and recovers",
       "colour": "#42aeba",
       "dark": "#1f6571",
-      "picture": "Boxes with version numbers passing a checking gate, a glass dome closing over a database, three server racks with faces, and a shelf of backups",
+      "picture": "Boxes with version numbers passing a checking gate, a glass dome closing over a database, three server racks, and a shelf of backups",
       "parts": [
         {
           "text": "Every version passes the same gate.",

@@ -10,7 +10,7 @@ from art.kit import (CHECK, CORAL, FERN, FOREST, GLOW, HEART, INK, MINT, NAVY, O
 from art.plates.intelligence import camera
 from art.plates.interface import door_key, sofa
 from art.plates.plates import base
-from art.things import TOP, books, face, house, plant, plaque, robot, tick, vegetable
+from art.things import TOP, books, house, plant, plaque, robot, tick, vegetable
 
 SIDE = 3.3  # of a plinth
 HIGH = .34
@@ -87,15 +87,13 @@ def smart_home() -> None:
 
 
 def myfoodcraving() -> None:
-    """A smiling pot on a stove. The lid lifts, fresh food comes up, and the app shows the dish."""
+    """A pot on a stove. The lid lifts, fresh food comes up, and the app shows the dish."""
     mat("#fdeccb")
     with group((-.4, .3, .07)):
         soft((0, 0, 0), (1.8, 1.56, .3), "milk", 5, 34)
         for i in range(3):
             ball((-.45 + i * .45, -.76, .15), .075, OCHRE)
         lathe(eased([(1e-5, .3), (.68, .3), (.74, 1.0), (.66, 1.05), (.62, .42), (1e-5, .42)], .11, 6), (0, 0, 0), TERRA, sides=56)
-        with group((0, -.715, .66)):
-            face((0, -.01, .04), 1.15, .22, .55)
         cylinder((0, 0, .84), .63, .04, OCHRE, bevel=0, sides=40, rough=.25)
         for s in (-1, 1):
             tube([(s * .68, -.16, .84), (s * .9, -.12, .88), (s * .9, .12, .88), (s * .68, .16, .84)], .06, OCHRE)
@@ -145,8 +143,8 @@ def easemydisease() -> None:
         for x in (-.75, .75):
             slab((x, -.71, .58), .6, .62, .04, TEAL, r=.14, bevel=.014)
             slab((x, -.752, .58), .49, .51, .008, "#cdeefa", r=.1, bevel=0, glow=.5, rough=.1)
-        with group((0, -.46, 1.42)):
-            face((0, -.0, .0), 1.0, .22)
+        for w, h in ((.34, .12), (.12, .34)):
+            slab((.0, -.45, 1.5), w, h, .05, TEAL, r=.035, bevel=.014)
         with group((1.12, 0, 0), turn=90):
             for x in (-.34, .34):
                 slab((x, .01, .58), .5, .54, .04, TEAL, r=.13, bevel=.014)
@@ -157,8 +155,8 @@ def easemydisease() -> None:
         slab((0, -.86, 1.17), .92, .27, .09, TEAL, r=.1, bevel=.03)
         show("clinic", (0, -.9515, 1.17), .74, .19, r=.05, glow=.3)
     with part("heart", (0, .38, 2.38)):
-        prism(scaled(HEART, .98), (0, .17, 0), .34, ROSE, bevel=.14, rough=.18)
-        face((0, -.175, .08), .95, .17)
+        prism(scaled(HEART, .8), (0, .14, 0), .28, ROSE, bevel=.11, rough=.18)
+        tube([(-.3, -.15, .03), (-.13, -.16, .03), (-.06, -.16, .17), (.05, -.16, -.13), (.12, -.16, .03), (.3, -.15, .03)], .022, "milk", smooth=False, glow=.5)
     for x, y, k in ((-1.25, -.9, .38), (-.95, -1.1, .24), (1.2, -.95, .4)):
         bush(x, y, k)
     for i in range(3):
@@ -183,19 +181,18 @@ def desk(i: int) -> None:
 
 
 def ngo_help() -> None:
-    """A giving jar with a smile. A coin drops in, and desks for a school stand behind it."""
+    """A giving jar. A coin drops in, and desks for a school stand behind it."""
     mat("#d5f1de")
     for i, x in enumerate((-.86, .1, 1.0)):
         with group((x, .88, .06), turn=(6, -3, 5)[i]):
             desk(i)
     with part("box", (-.1, -.42, .07)):
         lathe(eased([(1e-5, 0), (.72, 0), (.74, .42), (1e-5, .46)], .13, 6), (0, 0, 0), FOREST, sides=52)
-        with group((0, -.73, .22)):
-            face((0, -.01, .02), 1.0, .2, .6)
+        prism(scaled(HEART, .3), (0, -.72, .23), .05, "milk", bevel=.016)
         lathe(eased([(.68, .4), (.7, .6), (.7, 1.0), (.5, 1.22)], .16, 6), (0, 0, 0), "glass", sides=48)
         for i in range(26):
             a, r = i * 2.4, .5 * (i / 26) ** .5
-            with group((r * cos(a), r * sin(a), .46 + .045 * (i % 4) + .1 * (1 - r)), tilt=((i * 37) % 50) - 25, turn=i * 40):
+            with group((r * cos(a), r * sin(a), .41 + .045 * (i % 4) + .1 * (1 - r)), tilt=((i * 37) % 50) - 25, turn=i * 40):
                 cylinder((0, 0, 0), .12, .045, ("brass", "brass", "milk")[i % 3], bevel=.018, sides=22)
         lathe(eased([(.4, 1.18), (.64, 1.18), (.62, 1.44), (.4, 1.44)], .07, 5), (0, 0, 0), FOREST, sides=48)
         for s in (-1, 1):
@@ -213,8 +210,7 @@ def temporal_framework() -> None:
     mat("#d3e6fb")
     with group((-.35, .2, .07)):
         lathe(eased([(1e-5, 0), (1.0, 0), (.95, .36), (1e-5, .36)], .13, 6), (0, 0, 0), "milk", sides=56)
-        with group((0, -.965, .18)):
-            face((0, -.01, .02), .84, .2, .5)
+        ring((0, 0, .19), .985, .022, SKY, front=False, glow=.9)
         lathe(eased([(1e-5, 2.3), (.9, 2.3), (.9, 2.58), (1e-5, 2.58)], .11, 6), (0, 0, 0), "milk", sides=56)
         for a in (pi / 4, 3 * pi / 4, 5 * pi / 4, 7 * pi / 4):
             tube([(.78 * cos(a), .78 * sin(a), .3), (.78 * cos(a), .78 * sin(a), 2.4)], .06, OCHRE, smooth=False)
@@ -243,11 +239,10 @@ def temporal_framework() -> None:
 
 
 def contexthub() -> None:
-    """One core of facts on a friendly base, with the pages of a project around it."""
+    """One core of facts on a round base, with the pages of a project around it."""
     mat("#fbd3c2")
     lathe(eased([(1e-5, 0), (1.0, 0), (.9, .56), (.6, .64), (1e-5, .64)], .17, 7), (0, 0, .05), "milk", sides=56)
-    with group((0, -.955, .32), tilt=-9):
-        face((0, -.01, .02), 1.1, .22, .5)
+    ring((0, 0, .3), .985, .024, CORAL, front=False, glow=.9)
     ring((0, 0, .69), .5, .05, "brass", front=False)
     ball((0, 0, 1.45), .78, "glass", sides=44)
     with part("core", (0, 0, 1.45)):

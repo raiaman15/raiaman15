@@ -7,7 +7,7 @@ from math import cos, pi, sin
 from art.kit import (AMBER, CHECK, CORAL, FERN, FOREST, LEAF, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, disc,
                      eased, gear, group, lathe, part, prism, ring, rounded, scaled, show, slab, soft, tube)
 from art.plates.plates import base
-from art.things import TOP, books, cable, crate, face, house, jar, mug, plant, plaque, tick, vegetable
+from art.things import TOP, books, cable, crate, house, jar, mug, plant, plaque, tick, vegetable, visor
 
 FOOD = ("#f09a62", "#fbd06a", "#f2705a", "#6cc483", "#fbb183", "#fff0d2", "#ef7f6a", "#9bdba6")
 RAW = 28  # pieces that fall in
@@ -26,13 +26,13 @@ def hopper() -> None:
 
 
 def machine() -> None:
-    """The mill has a round tummy where wheels turn, a face, and 42 small lamps that show the jobs."""
+    """The mill has a round window where wheels turn, and 42 small lamps that show the jobs."""
     for x in (-.8, .8):
         for y in (-.45, .45):
             cylinder((x, y, 0), .16, .2, "walnut", bevel=.05)
     box((0, 0, .12), (2.56, 1.66, 2.0), "milk", bevel=.34)
     with group((-.5, -.83, 1.72)):
-        face((0, 0, .03), 1.2, .23)
+        visor(.84, .2, MINT, MINT, AMBER)
     ring((-.5, -.82, .86), .52, .07, "brass")
     disc((-.5, -.8, .86), .5, .035, "#d3efdc")
     for i, (x, z, r, colour) in enumerate(((-.64, .96, .27, CORAL), (-.28, .7, .2, SKY))):
@@ -182,10 +182,8 @@ def padlock() -> None:
     with part("shackle", (-.36, 0, .98), loose=True):
         tube([(0, 0, -.3), (0, 0, .28), (.1, 0, .56), (.36, 0, .7), (.62, 0, .56), (.72, 0, .28), (.72, 0, -.02)], .105, "milk")
     soft((0, 0, 0), (1.36, .68, 1.1), "brass", 3.6, 40)
-    with group((0, -.335, .74)):
-        face((0, -.0, .03), .95, .24, .28)
-    disc((0, -.325, .38), .12, .04, "#8a5c28")
-    slab((0, -.335, .26), .09, .2, .03, "#8a5c28", r=.04, bevel=.006)
+    disc((0, -.325, .6), .13, .04, "#8a5c28")
+    slab((0, -.335, .45), .1, .25, .03, "#8a5c28", r=.04, bevel=.006)
 
 
 def actions() -> None:
@@ -213,9 +211,11 @@ def actions() -> None:
                 with part("scan", (0, -.05, .05)):
                     tube([(-.56, 0, 0), (.56, 0, 0)], .025, MINT, smooth=False, glow=1.8)
         with group((.8, .02, .12), turn=-8):
-            soft((0, 0, 0), (.74, .62, .92), TERRA, 3.2, 30)
-            with group((0, -.3, .56)):
-                face((0, -.008, .0), .72, .2, .5)
+            box((0, 0, 0), (.66, .44, .96), TERRA, bevel=.12)
+            with group((0, -.22, .68)):
+                visor(.5, .32, MINT)
+            for i in range(9):
+                slab(((i % 3 - 1) * .16, -.215, .17 + i // 3 * .11), .11, .07, .025, "milk", r=.03, bevel=.008)
             with part("paid", (0, -.3, 1.2)):
                 tick(1.15)
         for i, (x, y, n) in enumerate(((.38, -.46, 3), (-1.0, -.3, 2))):

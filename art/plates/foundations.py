@@ -7,7 +7,7 @@ from math import cos, pi, sin
 from art.kit import (AMBER, CORAL, FOREST, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, eased,
                      group, lathe, part, prism, rounded, show, slab, soft, tube)
 from art.plates.plates import base
-from art.things import TOP, belt, books, cable, crate, face, lamp, laptop, monitor, mug, plant, plaque, stool
+from art.things import TOP, belt, books, cable, crate, lamp, laptop, monitor, mug, plant, plaque, stool, visor
 
 WIDE, DEEP, RISE = 1.76, 2.5, .4  # of one step
 NET = (3, 5, 5, 2)  # nodes in each layer of the small network
@@ -52,7 +52,6 @@ def solar() -> None:
         for i in range(8):
             a = i * pi / 4
             ball((.36 * cos(a), .02, .36 * sin(a)), .05, OCHRE, glow=.5)
-        face((0, -.235, .04), .5, .17, .5)
 
 
 def lesson() -> None:
@@ -72,7 +71,6 @@ def lesson() -> None:
 def analytics() -> None:
     for i, colour in enumerate((NAVY, SKY, OCHRE)):
         cylinder((-.42, .05, i * .25), .3, .23, colour, bevel=.08)
-    face((-.42, -.235, .4), .5, .17, .6)
     with group((.34, .05, 0)):
         monitor("bars", .9, .68, glow=.85)
 
@@ -172,12 +170,12 @@ def tool(name: str) -> None:
 
 
 def tester() -> None:
-    """The machine that every new tool rides through. It has a face, and two lamps for yes and no."""
+    """The machine that every new tool rides through. It has a visor, and two lamps for yes and no."""
     for y in (-.68, .68):
         box((0, y, 0), (1.06, .36, 1.9), "milk", bevel=.15)
     soft((0, 0, 1.42), (1.24, 1.92, 1.02), "milk", 4.2, 40)
-    with group((0, -.9, 1.98)):
-        face((0, -.055, .02), 1.0, .22, .16)
+    with group((0, -.965, 1.98)):
+        visor(.74, .24, SKY)
     slab((0, -.845, .86), .66, .5, .03, "#c3ccfb", r=.12, bevel=.01)
     for i in range(4):
         slab((-.18 + i * .12, -.873, .86), .06, (.16, .3, .22, .34)[i], .02, (MINT, SKY, AMBER, CORAL)[i], r=.03, bevel=.006, glow=.5)

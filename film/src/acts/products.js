@@ -20,7 +20,7 @@ const SHOWS = {
   contexthub: (set, t, s) => { set('core', { ry: s * .4 + 3 * t, glow: 1 + .5 * hop(.1, .9, t) }); set('pages', { ry: -s * .22 - 3 * t }) },
   'claude-code-plugins': (set, t, s, L) => {
     robot(L, 'claude-code-plugins/thing/robot', s, 1, 0, .3)
-    set('robot/right', { rx: -1.6 * hop(.1, 1, t) })
+    set('robot/right', { rx: -.7 * hop(.1, 1, t) })
     for (let i = 0; i < 3; i++) set(`plug${i}`, { y: .24 * hop(.15 + i * .12, .55 + i * .12, t), ry: PI / 2 * ramp(.15 + i * .12, .55 + i * .12, t) })
   },
 }

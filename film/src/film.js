@@ -159,7 +159,7 @@ async function begin() {
     const gone = layers.findIndex((l, i) => i < MANY && !l)
     return gone < 0 ? LAST : STOPS.findIndex(x => x.act === gone) - 1
   }
-  const road = walk({ film, stage, limit, moved: () => setPlay(false), places: () => STOPS.map(x => even[+upright()].scrollAt(x.u)) })
+  const road = walk({ film, stage, limit, moved: () => setPlay(false), reads: k => STOPS[k].act !== undefined, places: () => STOPS.map(x => even[+upright()].scrollAt(x.u)) })
 
   const pace = quality(W, H, small)
   let tall = upright()
@@ -223,7 +223,7 @@ async function begin() {
       const early = u < OPENING + 1, up = early ? 1 - ramp(OPENING - .1, OPENING + .25, u) : ramp(finale + 1.5, finale + 2.1, u)
       l.mesh.visible = up > 0
       if (!up) return
-      l.rest(clock)
+      l.rest()
       l.act(l, [early ? ramp(NIGHT - .2, NIGHT + .4, u) : 0, early ? 0 : ramp(finale + 2.2, finale + 3.2, u)], clock)
       l.opens = [up, 0, 0, 0]
       l.mesh.scale.setScalar(MAKER.scale * up)
@@ -233,7 +233,7 @@ async function begin() {
     l.mesh.visible = opens[i][0] >= 0
     if (!l.mesh.visible) return
     l.opens = opens[i].map(o => Math.max(0, o))
-    l.rest(clock)
+    l.rest()
     let slide = 0, dim = 0
     if (!l.shut) {
       if (a === top) {
@@ -306,7 +306,7 @@ async function begin() {
 
   function light(v, mood, dt) {
     const lit = ramp(NIGHT + .1, NIGHT + .35, u) * (1 - ramp(top.start, top.start + .2, u) * (1 - ramp(finale + 1.7, finale + 2, u)))
-    idea.update({ lit, size: clamp(v.size / 8.4, .9, 2.8), glow: mood.dark ? .8 : .3, day: mood.dark ? .4 : 1, clock, dt, camera, way: (back, out) => sparkAt(u - back, heights, home, out) })
+    idea.update({ lit, size: clamp(v.size / 8.4, .9, 2.8), glow: mood.dark ? .8 : .3, day: mood.dark ? .4 : 1, clock, dt, way: (back, out) => sparkAt(u - back, heights, home, out) })
     shared.uSpark.value.set(...idea.group.position, lit * (mood.dark ? .8 : .22))
   }
 

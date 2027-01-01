@@ -1,13 +1,23 @@
 # Decisions
 
+## 1 Jan 2027, evening: less cute, more professional
+
+Aman likes the finish, the polish and the look, and finds the objects too cute. He also wants the scroll to hold a little longer where there is text to read.
+
+- **No faces:** machines show their state in a dark window with lights, buildings and products look like what they are.
+- **Robots with a slim body and a dark visor** in place of big heads with a smile. They stand for the coding agents.
+- **The idea is a light bulb,** which needs no explanation.
+- **Longer holds at stops with a card,** and a very small scroll is pulled back to the card. Colours, round edges and light stay as they were.
+- **All nine products are shown.**
+
 ## 1 Jan 2027: soft objects, a scroll that sticks, and no human figure
 
 Aman found the scroll neither smooth nor sticky, the film waiting for a click, the figure unlike him, and the objects rough and uneven in colour. He wants every object smooth, polished and a little cute.
 
 - **The page really scrolls again:** the film follows the scroll with a soft spring and holds at each of the 34 stops. This replaces "one flick, one stop", where the picture stood still until a flick was counted. One flick still leads to one stop, and a slow scroll now moves the film with the hand.
 - **The first scroll starts the film,** also while the models are still loading.
-- **No human figure.** The idea, a small glowing drop with a face, leads through the film, and two robots stand at the desk.
-- **One soft look for everything:** round edges, a satin surface, light that fades softly, and one set of colours. Main objects have a face. Drawn wood, stone and cloth are gone, because their grain looked rough next to round shapes.
+- **No human figure.** The idea, a small glowing light, leads through the film, and two robots stand at the desk.
+- **One soft look for everything:** round edges, a satin surface, light that fades softly, and one set of colours. Main objects had a face until the evening. Drawn wood, stone and cloth are gone, because their grain looked rough next to round shapes.
 
 ## 31 Dec 2026: every object is pinned with a card, details and links
 
