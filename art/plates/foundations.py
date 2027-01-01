@@ -1,215 +1,217 @@
-"""1 Foundations: a career in stone steps, a small laboratory for models, and a bench where new tools are tested."""
+"""1 Foundations: a career in soft steps, a small laboratory for models, and a friendly machine that tests new tools."""
 from __future__ import annotations
 
 import random
-from math import radians
+from math import cos, pi, sin
 
-from art.kit import (AMBER, CORAL, FOREST, GLOW, INK, MINT, NAVY, OCHRE, SKY, TERRA, ball, box, cylinder, disc, eased, group, lathe,
-                     part, prism, ring, rounded, show, soft, tube)
-from art.person import person
-from art.things import TOP, books, cable, crate, lamp, laptop, monitor, mug, plant, plaque, plate, stool
+from art.kit import (AMBER, CORAL, FOREST, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, eased,
+                     group, lathe, part, prism, rounded, show, slab, soft, tube)
+from art.plates.plates import base
+from art.things import TOP, belt, books, cable, crate, face, lamp, laptop, monitor, mug, plant, plaque, stool
 
-WIDE, DEEP, RISE = 1.78, 2.5, .4  # of one step
+WIDE, DEEP, RISE = 1.76, 2.5, .4  # of one step
 NET = (3, 5, 5, 2)  # nodes in each layer of the small network
+STEPS = ("#c3ccfb", "#b9d9fb", "#bfe8e0", "#fbe3b4", "#fccbb9", "#e0cdf8")  # one pastel for each place
 
 
 def backpack() -> None:
-    soft((0, 0, 0), (.62, .4, .82), TERRA, 4.5, 20, rough=.85, tex="linen")
-    soft((0, -.2, .06), (.46, .16, .38), "#b3512f", 4.5, 16, rough=.85, tex="linen")
-    box((0, -.285, .34), (.34, .012, .02), "brass", bevel=0)
-    tube([(-.08, 0, .8), (0, 0, .92), (.08, 0, .8)], .02, "leather")
+    soft((0, 0, 0), (.68, .46, .84), TERRA, 3.2, 30)
+    soft((0, -.2, .07), (.5, .22, .38), OCHRE, 3, 24)
+    ball((0, -.315, .26), .045, "milk")
+    tube([(-.1, .02, .8), (0, .02, .95), (.1, .02, .8)], .035, TERRA)
     for x in (-.2, .2):
-        tube([(x, .18, .74), (x * 1.3, .3, .45), (x, .2, .1)], .03, "leather")
+        tube([(x, .2, .74), (x * 1.3, .32, .45), (x, .22, .1)], .045, OCHRE)
 
 
 def tower() -> None:
-    """An office block with lit windows."""
-    box((0, 0, 0), (1.1, .95, .06), "slate", bevel=.02)
-    for x, w, d, h in ((-.16, .62, .62, 1.35), (.32, .4, .5, .92)):
-        box((x, 0, .06), (w, d, h), "#1d2940", bevel=.015, rough=.2)
-        show("tower", (x, -d / 2 - .004, .06 + h / 2), w - .05, h - .06, glow=.8, rough=.12)
+    """Two round office blocks with lit windows."""
+    for x, w, d, h, colour in ((-.2, .66, .62, 1.4, NAVY), (.36, .5, .5, .95, SKY)):
+        box((x, 0, 0), (w, d, h), colour, bevel=.13)
+        for r in range(int(h / .25)):
+            for c in range(3 if w > .6 else 2):
+                n = 3 if w > .6 else 2
+                slab((x + (c - (n - 1) / 2) * .18, -d / 2 + .006, .2 + r * .24), .1, .13, .02, "#fff0c4", r=.035, bevel=0, glow=.9 if (r * 3 + c) % 4 else .25)
         with group((x + w / 2, 0, 0), turn=90):
-            show("tower", (0, -.004, .06 + h / 2), d - .05, h - .06, glow=.8, rough=.12)
-        box((x, 0, .06 + h), (w + .04, d + .04, .05), "steel", bevel=.01)
-    box((-.2, .05, 1.46), (.2, .2, .1), "dark steel", bevel=.01)
-    cylinder((-.05, -.1, 1.46), .012, .38, "steel", bevel=0)
+            for r in range(int(h / .25)):
+                for c in range(2):
+                    slab(((c - .5) * .2, .006, .2 + r * .24), .1, .13, .02, "#fff0c4", r=.035, bevel=0, glow=.9 if (r + c) % 3 else .25)
+    tube([(-.2, 0, 1.38), (-.2, 0, 1.62)], .028, "milk", smooth=False)
+    ball((-.2, 0, 1.64), .06, CORAL, glow=.5)
 
 
 def solar() -> None:
-    for x in (-.36, .36):
-        for s in (-.2, .2):
-            tube([(x + s, .22, 0), (x + s, .22, .62)], .02, "steel", smooth=False)
-            tube([(x + s, -.24, 0), (x + s, -.24, .24)], .02, "steel", smooth=False)
-        with group((x, 0, .44), tilt=38):
-            box((0, 0, 0), (.68, .74, .035), "steel", bevel=.008)
-            show("solar", (0, 0, .037), .64, .7, flat=True, rough=.08)
-    soft((.0, -.42, 0), (.3, .16, .3), "shell", 6, 16)
-    disc((0, -.5, .2), .035, .01, MINT, glow=2)
+    """A tilted panel, and the sun it works for."""
+    tube([(.05, .1, 0), (.05, .1, .5)], .07, "milk", smooth=False)
+    with group((.05, 0, .46), tilt=40):
+        prism(rounded(1.3, .86, .13), (0, 0, 0), .1, "milk", flat=True, bevel=.04)
+        for c in range(4):
+            for r in range(3):
+                prism(rounded(.26, .22, .05), ((c - 1.5) * .295, (r - 1) * .255, .094), .022, NAVY, flat=True, bevel=.008, rough=.15)
+    with group((-.5, .42, 1.25)):
+        ball((0, 0, 0), .24, AMBER, glow=.55)
+        for i in range(8):
+            a = i * pi / 4
+            ball((.36 * cos(a), .02, .36 * sin(a)), .05, OCHRE, glow=.5)
+        face((0, -.235, .04), .5, .17, .5)
 
 
-def tablet() -> None:
-    with group((0, .05, .05), tilt=-16):
-        prism(rounded(1.15, .84, .07), (0, .02, .42), .05, "graphite", bevel=.015)
-        show("lesson", (0, -.0315, .42), 1.05, .74, r=.02, glow=.9, rough=.12)
-    box((0, .12, 0), (.6, .4, .05), "walnut", bevel=.015)
-    with group((.42, -.3, 0), turn=16):
-        cylinder((0, 0, 0), .15, .14, INK, bevel=.02)
-        with group((0, 0, .15), turn=45):
-            box((0, 0, 0), (.46, .46, .03), INK, bevel=.008)
-        tube([(0, 0, .185), (.2, -.06, .18), (.24, -.08, .02)], .009, "brass")
-        ball((.24, -.08, .02), .025, "brass")
+def lesson() -> None:
+    """A screen with a lesson, and a graduation cap."""
+    with group((-.12, .1, .02), tilt=-10):
+        slab((0, .04, .48), 1.2, .86, .1, "milk", r=.13, bevel=.04)
+        show("lesson", (0, -.062, .48), 1.05, .71, r=.08, glow=.8, rough=.2)
+    with group((.48, -.42, 0), turn=18):
+        lathe(eased([(1e-5, 0), (.2, 0), (.19, .17), (1e-5, .2)], .05, 4), (0, 0, 0), PLUM)
+        with group((0, 0, .17), turn=45):
+            box((0, 0, 0), (.54, .54, .07), PLUM, bevel=.03)
+        ball((0, 0, .25), .035, OCHRE)
+        tube([(0, 0, .25), (.25, -.05, .23), (.3, -.07, .07)], .02, OCHRE)
+        ball((.3, -.07, .05), .045, OCHRE)
 
 
 def analytics() -> None:
     for i, colour in enumerate((NAVY, SKY, OCHRE)):
-        cylinder((-.36, .02, i * .23), .27, .2, colour, bevel=.03, rough=.3)
-        ring((-.36, .02, i * .23 + .1), .272, .008, "steel", front=False)
-    with group((.3, .02, 0)):
-        monitor("bars", .86, .62, glow=.9)
+        cylinder((-.42, .05, i * .25), .3, .23, colour, bevel=.08)
+    face((-.42, -.235, .4), .5, .17, .6)
+    with group((.34, .05, 0)):
+        monitor("bars", .9, .68, glow=.85)
 
 
-def desk() -> None:
-    """The desk of today's job."""
-    box((0, .05, .72), (1.5, .62, .05), "walnut", bevel=.015)
-    for x in (-.68, .68):
-        box((x, .05, 0), (.05, .54, .72), "dark steel", bevel=.01)
-    with group((-.05, .16, .77), scale=.78):
-        monitor("desk", 1.3, .84)
-    box((-.05, -.13, .77), (.5, .17, .018), "shell", bevel=.006)
-    mug((.55, -.1, .77), TERRA)
+def today() -> None:
+    """The desk of today's job, with a flag on the highest step."""
+    prism(rounded(1.36, .72, .2), (-.12, .08, .66), .1, "oak", flat=True, bevel=.04)
+    for x in (-.66, .42):
+        for y in (-.14, .3):
+            tube([(x, y, .68), (x * 1.04, y * 1.1, .05)], .05, "walnut", smooth=False)
+    with group((-.14, .2, .75), scale=.74):
+        monitor("desk", 1.35, .9)
+    prism(rounded(.6, .2, .06), (-.14, -.12, .75), .035, "gloss", flat=True, bevel=.015)
+    mug((.36, -.06, .75), TERRA)
+    with part("flag", (.68, -.5, 0)):
+        cylinder((0, 0, 0), .15, .1, "milk", bevel=.045)
+        tube([(0, 0, .05), (0, 0, 1.5)], .035, "milk", smooth=False)
+        ball((0, 0, 1.54), .065, "brass")
+        wave = [(.03 + .6 * i / 8, .07 * sin(i * .8)) for i in range(9)]
+        for (x0, y0), (x1, y1) in zip(wave, wave[1:]):
+            tube([(x0, y0, 1.08), (x0, y0, 1.42)], .042, CORAL, smooth=False)
+            tube([(x1, y1, 1.08), (x1, y1, 1.42)], .042, CORAL, smooth=False)
+            with group(((x0 + x1) / 2, (y0 + y1) / 2, 1.06), turn=57.3 * (y1 - y0) / (x1 - x0)):
+                box((0, 0, 0), (.1, .08, .38), CORAL, bevel=0)
 
 
 def career() -> None:
-    """One stone for each place. Each step stands higher than the last, and he stands on the top one."""
-    things = (backpack, tower, solar, tablet, analytics, desk)
-    for i, make in enumerate(things):
+    """One step for each place, and each stands higher than the last."""
+    for i, make in enumerate((backpack, tower, solar, lesson, analytics, today)):
         high = .5 + RISE * i
         with part(f"stone{i}", (-4.62 + i * 1.82, 0, 0)):
-            box((0, 0, 0), (WIDE, DEEP, high - .07), ("#6b6e79", "#777a83")[i % 2], bevel=.03, tex="slate", rough=.6)
-            box((0, 0, high - .07), (WIDE + .03, DEEP + .05, .08), "limestone", bevel=.02)
-            box((0, -DEEP / 2 - .022, high - .105), (WIDE, .012, .022), GLOW, bevel=0, glow=1.6)
-            plaque(f"step{i}", (0, -DEEP / 2 - .001, max(.24, high * .5)), .98, .39)
-            with group((0 if i != 0 else -.28, -.25 if i < 5 else .55, high + .01)):
+            box((0, 0, 0), (WIDE, DEEP, high), STEPS[i], bevel=.15)
+            plaque(f"step{i}", (0, -DEEP / 2 + .012, max(.27, high * .5)), 1.02, .42)
+            with group((0 if i else -.36, -.1 if i < 5 else .1, high - .01)):
                 make()
             if i == 0:
-                with group((.42, -.3, high + .01), turn=-14):
-                    laptop("code", .82)
-            if i == 5:
-                with part("me", (.1, -.42, high + .01), turn=24):
-                    person()
+                with group((.36, -.28, high), turn=-14):
+                    laptop("code", .86)
 
 
 def board() -> None:
     """Points scatter over a screen and a line learns to follow them."""
-    for x in (-1.5, 1.5):
-        box((x, .12, 0), (.09, .09, 2.2), "brass", bevel=.015)
-        box((x, .12, 0), (.16, .9, .07), "graphite", bevel=.02)
-    prism(rounded(3.7, 2.36, .08), (0, .06, 1.72), .12, "walnut", bevel=.025)
-    show("chart", (0, -.063, 1.72), 3.5, 2.18, r=.03, glow=.9, rough=.15)
+    for x in (-1.35, 1.35):
+        tube([(x, .14, 1.2), (x * 1.04, .3, .08)], .085, "walnut", smooth=False)
+        tube([(x, .14, 1.2), (x * 1.04, -.14, .08)], .085, "walnut", smooth=False)
+    slab((0, .1, 1.74), 3.78, 2.44, .18, "milk", r=.26, bevel=.07)
+    show("chart", (0, -.0825, 1.74), 3.48, 2.14, r=.17, glow=.85, rough=.2)
     rng = random.Random(4)
     for i in range(22):
         x = -1.15 + i * .122
-        with part(f"point{i}", (x, -.1, .98 + (x + 1.2) * .5 + .12 * (x + 1.2) ** 2 * .6 + rng.uniform(-.2, .2))):
-            ball((0, 0, 0), .058, (AMBER, SKY, CORAL)[i % 3], glow=.5, rough=.25)
-    with part("fit", (-1.2, -.14, .93)):
-        tube([(0, 0, 0), (.6, 0, .34), (1.2, 0, .7), (1.9, 0, 1.17), (2.55, 0, 1.68)], .026, MINT, glow=2)
+        with part(f"point{i}", (x, -.12, .98 + (x + 1.2) * .5 + .12 * (x + 1.2) ** 2 * .6 + rng.uniform(-.2, .2))):
+            ball((0, 0, 0), .072, (AMBER, SKY, CORAL)[i % 3], glow=.45, rough=.2)
+    with part("fit", (-1.2, -.16, .93)):
+        tube([(0, 0, 0), (.6, 0, .34), (1.2, 0, .7), (1.9, 0, 1.17), (2.55, 0, 1.68)], .042, MINT, glow=1)
 
 
 def network() -> None:
-    """A small neural network of glass bulbs that light up from left to right."""
-    prism(rounded(3.5, 1.15, .12), (0, 0, 0), .16, "walnut", flat=True, bevel=.03)
-    box((0, -.578, .05), (3.1, .01, .03), "brass", bevel=0)
-    places = [[(-1.32 + c * .88, .16 * (-1) ** r, .62 + (r - (n - 1) / 2) * .5 + .98) for r in range(n)] for c, n in enumerate(NET)]
+    """A small neural network of candy balls that light up from left to right."""
+    prism(rounded(3.6, 1.2, .5), (0, 0, 0), .24, "milk", flat=True, bevel=.1)
+    places = [[(-1.32 + c * .88, .16 * (-1) ** r, .66 + (r - (n - 1) / 2) * .5 + .98) for r in range(n)] for c, n in enumerate(NET)]
     for left, right in zip(places, places[1:]):
         for a in left:
             for b in right:
-                tube([a, b], .011, "#cfd6e6", smooth=False, glow=.25)
+                tube([a, b], .017, "#dfe6ff", smooth=False, glow=.3)
     for c, column in enumerate(places):
-        for y in (-.16, .16):
-            tube([(column[0][0], y, .12), (column[0][0], y, column[-1][2] + .22)], .018, "brass", smooth=False)
+        x = column[0][0]
+        tube([(x, 0, .2), (x, 0, column[0][2] - .1)], .06, "walnut", smooth=False)
         for r, at in enumerate(column):
-            ball(at, .2, "glass", sides=22)
-            cylinder((at[0], at[1], at[2] - .19), .06, .05, "brass", bevel=.01)
             with part(f"node{c}{r}", at):
-                ball((0, 0, 0), .115, (SKY, AMBER, AMBER, MINT)[c], glow=1.2, sides=16)
+                ball((0, 0, 0), .185, (SKY, AMBER, CORAL, MINT)[c], glow=.55, rough=.16)
 
 
 def study() -> None:
     """A low cabinet with books, two degrees and a lamp."""
-    box((0, 0, .1), (2.5, .95, .95), "walnut", bevel=.03)
-    for x in (-.62, .62):
-        for z in (.18, .6):
-            box((x, -.48, z), (1.16, .03, .38), "oak", bevel=.012)
-            cylinder((x, -.5, z + .19), .025, .05, "brass", bevel=.008).rotation_euler = (radians(90), 0, 0)
-    for x in (-1.1, 1.1):
-        for y in (-.35, .35):
-            cylinder((x, y, 0), .04, .12, "brass", bevel=0)
-    books((-.62, -.02, 1.06), [("spine0", "#2f4a72", .17), ("spine2", FOREST, .15), ("spine1", "#a5492f", .13), ("spine4", "#4b3f63", .14), ("spine3", "#c9912f", .12)], wide=.98)
-    for i, (name, x) in enumerate((("degree", .3), ("diploma", .92))):
-        with group((x, .16 - i * .1, 1.05), turn=-6 + i * 14, tilt=-10):
-            box((0, .03, 0), (.66, .05, .84), "walnut", bevel=.015)
-            show(name, (0, .003, .42), .56, .73, rough=.25)
-    lamp((-1.08, .2, 1.05), turn=28, k=.62)
+    box((0, 0, .14), (2.5, .98, .95), "milk", bevel=.16)
+    for x in (-.59, .59):
+        for z in (.24, .67):
+            box((x, -.47, z), (1.08, .1, .38), ("#c3ccfb", "#fbe3b4")[z > .5], bevel=.045)
+            ball((x, -.54, z + .19), .055, "brass")
+    for x in (-1, 1):
+        for y in (-.3, .3):
+            cylinder((x, y, 0), .09, .2, "walnut", bevel=.03)
+    books((-.6, 0, 1.08), [("spine0", NAVY, .16), ("spine2", FOREST, .15), ("spine1", TERRA, .13), ("spine4", PLUM, .14), ("spine3", OCHRE, .12)], wide=.98)
+    for i, (name, x) in enumerate((("degree", .3), ("diploma", .94))):
+        with group((x, .16 - i * .1, 1.07), turn=-6 + i * 14, tilt=-10):
+            slab((0, .05, .43), .68, .86, .09, "walnut", r=.1, bevel=.035)
+            show(name, (0, -.0425, .43), .54, .72, r=.06, rough=.4)
+    lamp((-1.02, .22, 1.08), turn=28, k=.66)
 
 
 def tool(name: str) -> None:
-    """A cartridge with a sign on its front and its top."""
-    colour = {"mcp": NAVY, "dagster": "#6f5a8f", "embed": FOREST, "flutter": "#2f7f8c"}.get(name, "#8a8478")
-    box((0, 0, 0), (.62, .62, .62), colour, bevel=.07, rough=.35)
-    show(name, (0, -.3115, .31), .5, .5, r=.05, rough=.35)
-    show(name, (0, 0, .6215), .5, .5, r=.05, flat=True, rough=.35)
-    with group(turn=90):
-        for z in (.18, .26, .34, .42):
-            box((0, -.312, z), (.36, .01, .03), "dark steel", bevel=0)
+    """A round toy block with a sign on its front and its top."""
+    colour = {"mcp": "#4f76cf", "dagster": "#846dd2", "embed": "#2c9873", "flutter": "#2b9aa4", "old0": "#a7a9cf"}.get(name, "#b8b3cf")
+    box((0, 0, 0), (.64, .64, .64), colour, bevel=.13)
+    show(name, (0, -.3215, .32), .4, .4, r=.06, rough=.3)
+    show(name, (0, 0, .6415), .4, .4, r=.06, flat=True, rough=.3)
+
+
+def tester() -> None:
+    """The machine that every new tool rides through. It has a face, and two lamps for yes and no."""
+    for y in (-.68, .68):
+        box((0, y, 0), (1.06, .36, 1.9), "milk", bevel=.15)
+    soft((0, 0, 1.42), (1.24, 1.92, 1.02), "milk", 4.2, 40)
+    with group((0, -.9, 1.98)):
+        face((0, -.055, .02), 1.0, .22, .16)
+    slab((0, -.845, .86), .66, .5, .03, "#c3ccfb", r=.12, bevel=.01)
+    for i in range(4):
+        slab((-.18 + i * .12, -.873, .86), .06, (.16, .3, .22, .34)[i], .02, (MINT, SKY, AMBER, CORAL)[i], r=.03, bevel=.006, glow=.5)
+    for name, x, colour in (("good", -.3, MINT), ("bad", .3, CORAL)):
+        with part(name, (x, 0, 2.38)):
+            cylinder((0, 0, 0), .15, .1, "brass", bevel=.04)
+            lathe([(.11, .08), (.12, .16), (.1, .25), (.055, .3), (1e-5, .315)], (0, 0, 0), colour, glow=.9)
+    with part("ray", (0, 0, .5)):
+        box((0, 0, 0), (.07, .9, .94), "#a9d6ff", bevel=0, glass=.9, glow=.6)
 
 
 def learning() -> None:
-    """New tools ride through a tester. The best go on the shelf, the rest in the bin."""
-    for x in (-5, -2.9, -.6):
-        for y in (-.42, .42):
-            box((x, y, 0), (.09, .09, .4), "dark steel", bevel=.015)
-    box((-2.8, 0, .36), (4.9, 1.12, .12), "dark steel", bevel=.025)
-    box((-2.8, 0, .47), (4.8, .82, .03), "rubber", bevel=.01)
-    for i in range(24):
-        box((-5.08 + i * .2, 0, .5), (.02, .8, .008), "#3d424d", bevel=0)
-    for y in (-.5, .5):
-        box((-2.8, y, .46), (4.9, .07, .1), "steel", bevel=.015)
-    for x in (-5.22, -.38):
-        cylinder((x, .42, .42), .09, .84, "steel", bevel=.01).rotation_euler = (radians(90), 0, 0)
-    for y in (-.72, .72):
-        soft((-1.9, y, 0), (.95, .34, 1.72), "gloss", 7, 24)
-    soft((-1.9, 0, 1.5), (1.1, 1.8, .52), "gloss", 6, 28)
-    box((-1.9, -.9, .62), (.6, .012, .72), "black glass", bevel=0)
-    for i in range(6):
-        box((-1.9 - .2 + .02 * i, -.908, .74 + i * .09), (.16 + .04 * ((i * 5) % 4), .006, .03), (MINT, SKY)[i % 2], bevel=0, glow=1.2)
-    for name, y, colour in (("good", -.3, MINT), ("bad", .1, CORAL)):
-        with part(name, (-1.42, y, 1.92)):
-            cylinder((0, 0, 0), .1, .05, "steel", bevel=.01)
-            lathe(eased([(1e-5, .22), (.085, .2), (.085, .05), (1e-5, .05)][::-1], .05, 3), (0, 0, 0), colour, glow=1.4)
-    with part("ray", (-1.9, 0, .5)):
-        box((0, 0, 0), (.05, .9, 1.02), "#8ec5ff", bevel=0, glass=.9, glow=.7)
+    """New tools ride through a tester. The best go on the shelf, the rest in the basket."""
+    belt(5, .92, .5, -2.8)
+    with group((-1.9, 0, 0)):
+        tester()
     for i, name in enumerate(("old0", "mcp", "dagster", "old1", "embed", "flutter")):
         with part(f"tool{i}", (-4.9, 0, .5), loose=True):
             tool(name)
     with group((.55, -.35, 0)):
-        lathe(eased([(1e-5, 0), (.36, 0), (.5, .86), (.47, .86), (.34, .05), (1e-5, .05)], .02, 2), (0, 0, 0), "dark steel")
-        ring((0, 0, .86), .485, .022, "brass", front=False)
+        lathe(eased([(1e-5, 0), (.4, 0), (.54, .8), (.6, .84), (.6, .96), (.46, .96), (.34, .1), (1e-5, .1)], .05, 4), (0, 0, 0), SKY)
     with group((3.35, .15, 0)):
-        for x in (-1.42, 0, 1.42):
-            box((x, .1, 0), (.07, .86, 2.55), "walnut", bevel=.012)
-        for z in (.12, 1.18, 2.2):
-            box((0, .1, z), (2.9, .84, .07), "oak", bevel=.012)
-        box((0, .5, .1), (2.86, .04, 2.4), "ebony", bevel=0)
-        for x in (-.71, .71):
-            for z in (1.18, 2.2):
-                box((x, -.325, z + .02), (.6, .012, .03), GLOW, bevel=0, glow=1.3)
-        plant((-.95, .1, 2.27), .62, 3, "low", "#d9d3c6")
-        crate((.75, .1, 2.27), (.8, .5, .3), 4)
-    cable([(-1.9, .9, .1), (-1.2, 1.3, .03), (0, 1.1, .03), (1.6, .9, .03)])
+        box((0, .42, .06), (2.96, .16, 2.3), "#fdeccb", bevel=.06)
+        for x in (-1.47, 0, 1.47):
+            box((x, .1, 0), (.17, .88, 2.42), "walnut", bevel=.07)
+        for z in (.02, 1.08, 2.12):
+            box((0, .1, z), (3.1, .9, .17), "oak", bevel=.07)
+        plant((-.95, .1, 2.28), .62, 3, "low", "milk")
+        crate((.75, .1, 2.28), (.8, .5, .3), 4)
+    cable([(-1.9, .9, .12), (-1.2, 1.3, .05), (0, 1.1, .05), (1.5, .8, .05)], TEAL, .05)
 
 
 def scene() -> None:
-    plate("Foundations", "1", "slate", "#6a6e7b", tex="slate", rough=.6)
+    base("foundations")
     with part("career", (0, 4.2, TOP)):
         career()
     with part("board", (-3.35, .95, TOP), turn=8):
@@ -221,12 +223,12 @@ def scene() -> None:
     with part("learning", (0, -3.7, TOP)):
         learning()
     with part("extras", (0, 0, TOP)):
-        prism(rounded(6.6, 2.5, .1), (.3, .2, 0), .025, "#b56a4b", flat=True, bevel=0, tex="linen", rough=.95)
-        prism(rounded(6.3, 2.2, .06), (.3, .2, .02), .012, "#d8c3a4", flat=True, bevel=0, tex="linen", rough=.95)
-        plant((-5.1, -1.2, 0), 1.25, 5, "sharp", "#d9d3c6")
-        plant((2.55, 1.75, 0), 1.05, 8, "leafy")
-        stool((-1.2, -.75, .03), .8)
-        crate((5, -1.35, 0), (.9, .7, .55), 12)
-        books((-1.2, -.75, .83), [("spine1", "#a5492f", .12), ("spine0", "#2f4a72", .14)], 20, .7, .5)
-
-
+        prism(rounded(6.8, 2.7, 1.1), (.3, .2, 0), .05, "#fccbb9", flat=True, bevel=.02, rough=.7)
+        prism(rounded(6.3, 2.2, .9), (.3, .2, .035), .03, "#fde0d4", flat=True, bevel=.01, rough=.7)
+        plant((-5.0, -1.2, 0), 1.2, 5, "sharp", "milk")
+        plant((5.35, .9, 0), .8, 8, "leafy")
+        stool((-1.2, -.75, .05), .8, OCHRE)
+        crate((5, -1.4, 0), (.95, .75, .5), 12)
+        for i, (x, y, colour) in enumerate(((4.82, -1.4, TERRA), (5.15, -1.3, SKY), (5.0, -1.55, OCHRE))):
+            ball((x, y, .42 + .06 * i), .19, colour)
+        books((-1.2, -.75, .84), [("spine1", TERRA, .12), ("spine0", NAVY, .13)], 20, .6, .44)

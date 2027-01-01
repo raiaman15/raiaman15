@@ -4,15 +4,22 @@ from __future__ import annotations
 import random
 from math import cos, pi, sin
 
-from art.kit import (AMBER, CHECK, FOREST, GLOW, MINT, NAVY, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, disc, eased, group, lathe,
-                     part, prism, ring, rounded, scaled, show, slab, soft, tube)
-from art.things import TOP, books, cable, laptop, mug, plant, plate, screws
+from art.kit import (AMBER, CORAL, FOREST, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, disc,
+                     eased, group, lathe, part, prism, ring, rounded, show, slab, soft, tube)
+from art.plates.plates import base
+from art.things import TOP, books, cable, face, laptop, mug, plant, tick
 
 WORDS = ("Our", "school", "needs", "40", "desks", "by", "June")
 NEAR = ((.62, -.35, .3), (.95, .12, .05), (.42, .25, .62), (1.1, -.42, .62), (.7, .3, -.3))  # the points closest to the request
 ASKED = (.5, -.3, .02)
-BUST = ((-.46, -.5), (-.45, -.3), (-.35, -.18), (-.13, -.1), (-.13, 0), (-.22, .1), (-.25, .24), (-.22, .38), (-.12, .46), (0, .485),
-        (.12, .46), (.22, .38), (.25, .24), (.22, .1), (.13, 0), (.13, -.1), (.35, -.18), (.45, -.3), (.46, -.5))
+# The right half of the cat on the photo `cutout`, in points of its picture, from the floor up to the middle between the ears.
+CAT = [(92, 138), (91, 112), (84, 86), (72, 62), (63, 42)] + [(90 * cos(a), -32 - 70 * sin(a)) for a in (-.72, -.45, -.2, .05, .2)] + \
+      [(83, -112), (76, -120), (66, -117), (26, -98), (0, -102)]
+
+
+def outline() -> list[tuple[float, float]]:
+    right = [(x / 240, -(y + 2) / 270) for x, y in CAT]
+    return [(x, max(-.5, y)) for x, y in right + [(-x, y) for x, y in reversed(right[:-1])]]
 
 
 def tokens() -> None:
@@ -20,193 +27,174 @@ def tokens() -> None:
     for i, word in enumerate(WORDS):
         wide = .18 + .085 * len(word)
         with part(f"token{i}", (x + wide / 2, 0, .62), loose=True):
-            box((0, 0, 0), (wide, .3, .3), "#f3ecdb", bevel=.035, rough=.4)
-            show(f"word{i}", (0, -.1515, .15), wide - .05, .22, rough=.5)
-            show(f"word{i}", (0, 0, .3015), wide - .05, .22, flat=True, rough=.5)
+            box((0, 0, 0), (wide, .34, .34), ("gloss", "#ffe3b0", "gloss", "#ffcdbf", "gloss", "#d8ccf8", "gloss")[i], bevel=.075)
+            show(f"word{i}", (0, -.1715, .17), wide - .08, .22, rough=.4)
+            show(f"word{i}", (0, 0, .3415), wide - .08, .22, flat=True, rough=.4)
         x += wide + .04
 
 
 def model() -> None:
-    """Six sheets of glass with rows of small lights. Words go in on the left, meaning comes out on the right."""
-    box((-.1, 0, 0), (3.4, 1.9, .3), "walnut", bevel=.05)
-    box((-.1, 0, .3), (3.2, 1.7, .06), "dark steel", bevel=.02)
-    box((-.1, -.955, .12), (3, .012, .03), GLOW, bevel=0, glow=1.5)
+    """Six panes of glass with rows of small lights, on a base that smiles. Words go in on the left, meaning comes out on the right."""
+    box((-.1, 0, 0), (3.7, 2.1, .58), "milk", bevel=.2)
+    with group((-.1, -1.05, .3)):
+        face((0, 0, .03), 1.2, .24)
     rng = random.Random(2)
     for i in range(6):
-        with part(f"layer{i}", (-1.4 + i * .52, 0, .36)):
-            for y in (-.76, .76):
-                box((0, y, 0), (.1, .06, 1.95), "brass", bevel=.012)
-            for z in (0, 1.92):
-                box((0, 0, z), (.1, 1.56, .06), "brass", bevel=.012)
-            box((0, 0, .06), (.05, 1.46, 1.86), "glass", bevel=0)
-            for r in range(6):
-                for c in range(5):
-                    lit = rng.random() < .55
-                    ball((0, -.58 + c * .29, .27 + r * .29), .05 if lit else .032, (AMBER, SKY, MINT)[(r + c + i) % 3] if lit else "#e8eef8", glow=1.7 if lit else .5, sides=8)
-    for y in (-.4, 0, .4):
-        tube([(-1.5, y, 2.36), (-.2, y, 2.52), (1.3, y, 2.36)], .022, "copper")
+        with part(f"layer{i}", (-1.4 + i * .52, 0, .54)):
+            with group(turn=90):
+                slab((0, .05, .98), 1.66, 1.94, .1, "glass", r=.3, bevel=.03)
+            for r in range(5):
+                for c in range(4):
+                    lit = rng.random() < .6
+                    ball((0, -.54 + c * .36, .3 + r * .34), .078 if lit else .05, (AMBER, SKY, MINT, CORAL)[(r + c + i) % 4] if lit else "#f3f7ff", glow=1.1 if lit else .4, sides=14)
+    for y, colour in ((-.34, CORAL), (.34, SKY)):
+        tube([(-1.45, y, 2.5), (-.1, y, 2.72), (1.25, y, 2.5)], .05, colour)
 
 
 def form() -> None:
     """The filled form that software can use."""
     with group((0, 0, 0), turn=6):
-        box((0, .1, 0), (1.3, .8, .08), "walnut", bevel=.025)
-        box((0, .16, .06), (.16, .1, .5), "steel", bevel=.02)
-        slab((0, .12, 1.45), 1.78, 2.28, .1, "graphite", r=.1, bevel=.025)
-        show("form", (0, .0175, 1.45), 1.64, 2.13, r=.05, glow=.75, rough=.2)
+        cylinder((0, .2, 0), .56, .1, "milk", bevel=.04)
+        tube([(0, .24, .06), (0, .24, .7)], .09, "milk", smooth=False)
+        slab((0, .17, 1.45), 1.86, 2.36, .17, "milk", r=.22, bevel=.065)
+        show("form", (0, -.0015, 1.45), 1.64, 2.13, r=.14, glow=.7, rough=.2)
         for i in range(3):
-            with part(f"field{i}", (0, .01, 1.79 - i * .545)):
-                slab((0, 0, 0), 1.32, .34, .05, "gloss", r=.06, bevel=.012)
-                show(f"field{i}", (0, -.052, 0), 1.28, .31, r=.05, glow=.5)
-        with part("done", (.82, -.02, .5)):
-            disc((0, 0, 0), .27, .09, FOREST, rough=.3)
-            prism(scaled(CHECK, .3), (0, -.09, 0), .03, "gloss", bevel=.008)
+            with part(f"field{i}", (0, .0, 1.79 - i * .545)):
+                slab((0, 0, 0), 1.36, .36, .06, "gloss", r=.12, bevel=.02)
+                show(f"field{i}", (0, -.0615, 0), 1.24, .28, r=.08, glow=.5)
+        with part("done", (.84, -.04, .5)):
+            tick(1.1)
 
 
 def words() -> None:
-    for x in (-5.4, -3.7, -2.3):
-        box((x, 0, 0), (.1, .3, .5), "brass", bevel=.015)
-    box((-3.85, 0, .48), (3.9, .46, .08), "walnut", bevel=.02)
-    for y in (-.2, .2):
-        box((-3.85, y, .56), (3.9, .03, .05), "brass", bevel=.008)
+    prism([(x, z + .36) for x, z in rounded(4.1, .3, .148, 10)], (-3.85, .33, 0), .66, "oak", bevel=.05)
+    for x in (-5.3, -3.9, -2.6):
+        tube([(x, 0, .3), (x, 0, .06)], .11, "walnut", smooth=False)
     tokens()
     model()
-    box((2.15, 0, .3), (1.2, .5, .1), "walnut", bevel=.02)
-    for i in range(5):
-        tube([(1.35, -.4 + i * .2, .8 + i * .2), (1.9, -.2 + i * .1, .95 + i * .12), (2.75, 0, 1.0 + i * .14)], .018, (AMBER, SKY, MINT)[i % 3], glow=1.1)
+    for i, colour in enumerate((AMBER, MINT, CORAL)):
+        tube([(1.5, -.34 + i * .34, .9 + i * .32), (2.1, -.15 + i * .17, 1.05 + i * .2), (2.8, .05, 1.15 + i * .2)], .045, colour, glow=.5)
     with group((3.65, .05, 0)):
         form()
-    with group((-4.7, .75, 0), turn=10):
-        box((0, .1, 0), (.7, .45, .06), "graphite", bevel=.02)
-        box((0, .1, .06), (.07, .07, 1.1), "steel", bevel=.012)
-        slab((0, .08, 1.6), 1.62, 1.02, .08, "graphite", r=.07, bevel=.02)
-        show("ask", (0, -.0035, 1.6), 1.52, .92, r=.03, glow=1, rough=.2)
+    with group((-4.7, .85, 0), turn=10):
+        cylinder((0, .15, 0), .42, .09, "milk", bevel=.035)
+        tube([(0, .17, .06), (0, .17, 1.3)], .065, "milk", smooth=False)
+        slab((0, .14, 1.62), 1.72, 1.12, .14, "milk", r=.17, bevel=.05)
+        show("ask", (0, -.0015, 1.62), 1.52, .92, r=.12, glow=.9, rough=.2)
 
 
 def cloud() -> None:
     """Meanings as places in space. Things that mean the same stand close together."""
     rng = random.Random(7)
-    centres = (((.72, -.05, .2), "#59c794", "tag1", 9), ((-.85, .45, .55), CORALS, "tag0", 13), ((-.6, -.5, -.55), "#a68cd0", "tag2", 13), ((.55, .65, -.75), "#58b7c6", "tag3", 11))
+    centres = (((.72, -.05, .2), "#6fd3a0", "tag1", 9), ((-.85, .45, .55), "#ff9d84", "tag0", 12), ((-.6, -.5, -.55), "#b7a0f0", "tag2", 12), ((.55, .65, -.75), "#6cc6d8", "tag3", 10))
     for (x, y, z), colour, tag, many in centres:
         for _ in range(many):
-            ball((x + rng.gauss(0, .3), y + rng.gauss(0, .24), z + rng.gauss(0, .26)), rng.uniform(.045, .075), colour, glow=.9, sides=10)
+            ball((x + rng.gauss(0, .26), y + rng.gauss(0, .2), z + rng.gauss(0, .22)), rng.uniform(.06, .1), colour, glow=.45, sides=16)
         with group((x + .1, y - .1, z + .62)):
-            slab((0, 0, 0), .5, .17, .02, "gloss", r=.03, bevel=0)
-            show(tag, (0, -.021, 0), .49, .165, r=.03, glow=.5)
+            slab((0, 0, 0), .56, .22, .05, "gloss", r=.1, bevel=.016)
+            show(tag, (0, -.0515, 0), .46, .15, r=.03, glow=.4)
     for i, at in enumerate(NEAR):
         with part(f"near{i}", at):
-            ball((0, 0, 0), .085, "#7dffbe", glow=1.4, sides=14)
+            ball((0, 0, 0), .1, "#8ff5c4", glow=1, sides=20)
         with part(f"link{i}", ASKED):
-            tube([(0, 0, 0), tuple(a - b for a, b in zip(at, ASKED))], .016, AMBER, smooth=False, glow=2)
+            tube([(0, 0, 0), tuple(a - b for a, b in zip(at, ASKED))], .022, AMBER, smooth=False, glow=1.5)
     with part("query", ASKED, loose=True):
-        ball((0, 0, 0), .13, AMBER, glow=2.4)
-        ring((0, 0, 0), .2, .014, "brass", front=False)
-
-
-CORALS = "#ee8a66"
+        ball((0, 0, 0), .15, AMBER, glow=1.8)
+        ring((0, 0, 0), .24, .025, "brass", front=False)
 
 
 def search() -> None:
-    lathe(eased([(1e-5, 0), (1.55, 0), (1.55, .16), (1.3, .24), (1.3, .5), (1.62, .56), (1.62, .7), (1e-5, .7)], .04, 2), (0, 0, 0), "walnut")
-    ring((0, 0, .63), 1.625, .03, "brass", front=False)
-    ring((0, 0, .72), 1.42, .02, AMBER, front=False, glow=1.4)
-    side = 2.36
-    for x in (-side / 2, side / 2):
-        for y in (-side / 2, side / 2):
-            box((x, y, .7), (.045, .045, side), "brass", bevel=.01)
-        for z in (.7, .7 + side):
-            box((x, 0, z), (.045, side, .045), "brass", bevel=.01)
-    for y in (-side / 2, side / 2):
-        for z in (.7, .7 + side):
-            box((0, y, z), (side, .045, .045), "brass", bevel=.01)
-    for turn in range(4):
-        with group((0, 0, .72), turn=turn * 90):
-            slab((0, side / 2, side / 2), side, side, .01, "glass", r=.01, bevel=0)
-    with part("cloud", (0, 0, .7 + side / 2)):
-        cloud()
+    """A snow globe of meanings on a round foot."""
+    lathe(eased([(1e-5, 0), (1.72, 0), (1.62, .66), (1.3, .72), (1e-5, .72)], .2, 7), (0, 0, 0), "milk", sides=60)
+    with group((0, -1.66, .33), tilt=-7):
+        face((0, -.02, .02), 1.3, .25, .32)
+    ring((0, 0, .72), 1.46, .07, "brass", front=False)
+    big = 1.52
+    lathe([(big * cos(a) * (1 if a > 0 else .99), 1.98 + big * 1.0 * sin(a)) for a in [-.93 + i * (pi / 2 + .929) / 26 for i in range(27)]], (0, 0, 0), "glass", sides=60)
+    with part("cloud", (-.05, 0, 1.96)):
+        with group(scale=.84):
+            cloud()
 
 
 def match() -> None:
     """The nearest three, and the one that fits best."""
     for i, (x, y, z, turn) in enumerate(((-.1, .35, 0, -8), (.62, .12, 0, 10))):
         with group((x, y, z), turn=turn):
-            box((0, .05, 0), (.5, .3, .05), "walnut", bevel=.015)
-            slab((0, .06, .5), 1.0, .72, .04, "gloss", r=.05, bevel=.012)
-            show(f"ngo{i + 1}", (0, .018, .5), .96, .68, r=.04)
+            soft((0, .07, 0), (.56, .36, .12), (PLUM, TEAL)[i], 4, 20)
+            slab((0, .1, .5), 1.06, .78, .08, "gloss", r=.11, bevel=.028)
+            show(f"ngo{i + 1}", (0, .0185, .5), .94, .66, r=.07)
     with part("badge", (.1, -.55, .08)):
-        box((0, .06, 0), (.66, .4, .06), "brass", bevel=.015)
-        slab((0, .06, .62), 1.36, .98, .06, "gloss", r=.06, bevel=.016)
-        show("ngo0", (0, -.002, .62), 1.3, .92, r=.045, glow=.25)
-        with part("tick", (.6, -.03, 1.02)):
-            disc((0, 0, 0), .2, .07, FOREST, rough=.3)
-            prism(scaled(CHECK, .23), (0, -.07, 0), .025, "gloss", bevel=0)
+        soft((0, .07, -.05), (.74, .46, .16), OCHRE, 4, 22)
+        slab((0, .1, .62), 1.44, 1.06, .1, "gloss", r=.15, bevel=.035)
+        show("ngo0", (0, -.0015, .62), 1.28, .9, r=.1, glow=.25)
+        with part("tick", (.62, -.02, 1.04)):
+            tick(.84)
 
 
 def camera() -> None:
-    soft((0, 0, 0), (1.15, .5, .78), "graphite", 7, 24)
-    soft((-.42, -.1, 0), (.34, .62, .76), "#33302e", 5, 18, tex="leather")
-    box((0, 0, .74), (1.0, .4, .06), "steel", bevel=.02)
-    soft((.08, 0, .74), (.4, .4, .28), "graphite", 6, 16)
-    cylinder((-.4, -.02, .78), .1, .09, "steel", bevel=.015)
-    cylinder((.44, 0, .78), .11, .07, "dark steel", bevel=.015)
-    with group((.1, -.2, .4), tilt=90):
-        lathe(eased([(1e-5, 0), (.33, 0), (.33, .24), (.3, .26), (.3, .5), (.255, .5), (.22, .4), (1e-5, .4)], .015, 2), (0, 0, 0), "graphite")
-        ring((0, 0, .27), .315, .018, TERRA, front=False)
-        for z in (.08, .13, .18, .36, .42):
-            ring((0, 0, z), .325 if z < .25 else .3, .012, "rubber", front=False)
-        lathe([(1e-5, .47), (.1, .46), (.215, .42)][::-1], (0, 0, 0), "#26406e", rough=.05)
+    """A round little camera. Its lens is a big curious eye."""
+    soft((0, 0, 0), (1.3, .62, .9), TERRA, 4.2, 36)
+    soft((0, 0, .2), (1.33, .64, .46), "milk", 4.6, 36)
+    soft((.02, .02, .78), (.5, .42, .26), TERRA, 3.4, 22)
+    cylinder((-.42, 0, .84), .11, .11, OCHRE, bevel=.04)
+    with group((.0, -.24, .45), tilt=90):
+        lathe(eased([(1e-5, 0), (.37, 0), (.36, .26), (.27, .28), (1e-5, .2)], .06, 4), (0, 0, 0), "dusk", sides=40)
+        lathe([(1e-5, .315), (.1, .3), (.2, .26), (.262, .2)][::-1], (0, 0, 0), "eye", rough=.08, sides=36)
+        ball((-.09, .1, .29), .05, "#ffffff", glow=.9, sides=16)
+        ball((.09, -.08, .295), .022, "#ffffff", glow=.9, sides=12)
+    for s in (-1, 1):
+        soft((.5 * s, -.325, .27), (.16, .03, .08), "#ffa48c", 2, 14, rough=.6)
 
 
 def album() -> None:
     """An open photo book."""
     for s in (-1, 1):
-        with group((0, 0, .03), lean=-3 * s):
-            box((s * .8, 0, 0), (1.6, 1.2, .07), "paper", bevel=.012)
+        with group((0, 0, .05), lean=-3 * s):
+            box((s * .8, 0, 0), (1.56, 1.2, .1), "paper", bevel=.035)
         for name, x, y, w in ((("lake", -.98, .2, .94), ("tea", -.56, -.36, .6)) if s < 0 else (("hills", .62, .22, .72), ("beach", 1.0, -.3, .84))):
-            with group((0, 0, .109), lean=-3 * s):
-                show(name, (x, y, 0), w * .78, flat=True, rough=.4)
-    box((0, 0, 0), (3.3, 1.28, .035), TERRA, bevel=.012, tex="linen", rough=.8)
+            with group((0, 0, .1515), lean=-3 * s):
+                show(name, (x, y, 0), w * .78, r=.05, flat=True, rough=.4)
+    box((0, 0, 0), (3.3, 1.32, .06), TERRA, bevel=.025)
 
 
 def own_computer() -> None:
-    """Photos are picked on the laptop itself, and a person is cut out of one."""
+    """Photos are picked on the laptop itself, and a cat is cut out of one."""
     with group((0, 0, 0), scale=1.75):
-        laptop("picker", 2.0, glow=.8, tilt=-12)
+        laptop("picker", 2.0, glow=.7, tilt=-12)
     with group((0, .98, .131), tilt=-12):
         for i, name in enumerate(("lake", "hills", "city", "beach", "tea", "portrait")):
-            with part(f"photo{i}", (-1.03 + (i % 3) * 1.03, -.09, 1.36 - (i // 3) * .84)):
-                slab((0, 0, 0), .95, .72, .03, "gloss", r=.03, bevel=.008)
-                show(name, (0, -.032, 0), .88, .65, r=.015, glow=.45)
-                with part("star", (.38, -.05, .27)):
-                    disc((0, 0, 0), .14, .04, AMBER, glow=.3)
-                    prism(scaled(CHECK, .16), (0, -.04, 0), .015, "ink", bevel=0)
+            with part(f"photo{i}", (-1.03 + (i % 3) * 1.03, -.12, 1.36 - (i // 3) * .84)):
+                slab((0, 0, 0), .95, .73, .05, "gloss", r=.09, bevel=.016)
+                show(name, (0, -.0515, 0), .86, .64, r=.06, glow=.45)
+                with part("star", (.36, -.07, .25)):
+                    tick(.6, "#f7b23e")
     with part("picture", (.1, -.75, 1.42), turn=6):
-        slab((0, .02, 0), 1.86, 1.4, .05, "gloss", r=.05, bevel=.012)
-        show("empty", (0, -.033, 0), 1.74, 1.28, r=.02, glow=.4)
-        with part("person", (0, -.045, -.013)):
-            show("cutout", (0, -.03, 0), 1.09, 1.23, cut=BUST, glow=.4)
-            prism([(x * 1.13, y * 1.265) for x, y in BUST], (0, 0, 0), .028, "gloss", bevel=0)
+        slab((0, .04, 0), 1.92, 1.46, .08, "gloss", r=.15, bevel=.025)
+        show("empty", (0, -.0415, 0), 1.74, 1.28, r=.1, glow=.4)
+        with part("cat", (0, -.055, -.013)):
+            shape = outline()
+            show("cutout", (0, -.0615, 0), 1.09, 1.23, cut=shape, glow=.4)
+            prism([(x * 1.16, y * 1.29) for x, y in shape], (0, 0, 0), .06, "gloss", bevel=.012)
 
 
 def gpu() -> None:
-    """The machine that does the thinking, with a glass door."""
-    box((0, 0, 0), (1.25, 1.1, 1.7), "graphite", bevel=.04)
-    slab((0, -.552, .84), 1.08, 1.5, .012, "black glass", r=.04, bevel=0)
-    for z in (.42, 1.02):
-        ring((0, -.57, z), .24, .02, SKY, glow=1.3)
-        for a in range(7):
-            with group((0, -.568, z)):
-                b = a * 2 * pi / 7
-                slab((.12 * cos(b), 0, .12 * sin(b)), .13, .06, .008, "#3c4660", r=.02, bevel=0)
-    show("gpu", (0, -.567, 1.45), .84, .3, glow=1, rough=.2)
-    with group((.625, 0, 0), turn=90):
-        for i in range(12):
-            box((0, -.006, .3 + i * .1), (.8, .012, .035), "ink", bevel=0)
-        screws([(-.46, .1), (.46, .1), (-.46, 1.6), (.46, 1.6)], 0)
+    """The machine that does the thinking: a round cube with two fans."""
+    box((0, 0, 0), (1.5, 1.3, 1.72), "milk", bevel=.24)
+    with group((0, -.65, 1.12)):
+        face((0, 0, .03), 1.3, .24)
+    for x in (-.34, .34):
+        disc((x, -.63, .44), .25, .05, "#cfe0fb")
+        for a in range(5):
+            b = a * 2 * pi / 5
+            with group((x + .11 * cos(b), -.685, .44 + .11 * sin(b))):
+                ball((0, 0, 0), .065, NAVY, sides=14)
+        disc((x, -.68, .44), .06, .05, "milk")
+    for s in (-1, 1):
+        ball((s * .42, 0, 1.76), .09, AMBER, glow=.8)
 
 
 def scene() -> None:
-    plate("Intelligence", "3", "#22355f", "#33518a", tex="grain", rough=.42)
+    base("intelligence")
     with part("words", (0, 3.95, TOP)):
         words()
     with part("search", (-3.35, -.35, TOP)):
@@ -215,24 +203,18 @@ def scene() -> None:
         match()
     with part("laptop", (3, -.95, TOP), turn=4):
         own_computer()
-    with part("extras", (0, 0, TOP)):
-        prism(rounded(5.2, 3.3, .1), (2.9, -1.1, 0), .025, "#5a3f33", flat=True, bevel=0, tex="leather")
-        with group((1.1, -4.55, 0), turn=-9):
+    with part("album", (0, 0, TOP)):
+        prism(rounded(5.2, 3.5, 1.3), (2.9, -1.1, 0), .05, "#e5dcfb", flat=True, bevel=.02, rough=.7)
+        with group((1.1, -4.45, 0), turn=-9):
             album()
-        with group((3.75, -4.35, 0), turn=26):
+        with group((3.85, -4.25, 0), turn=18):
             camera()
-        for i, (name, x, y, turn) in enumerate((("city", 4.9, -3.4, 30), ("beach", 4.75, -5.05, -14), ("tea", -.9, -4.7, 18))):
-            with group((x, y, .01 + i * .004), turn=turn):
-                slab((0, 0, 0), .86, .66, .012, "gloss", r=.01, flat=True, bevel=0)
-                show(name, (0, 0, .013), .78, .57, flat=True, rough=.3)
-        mug((.62, -1.35, .02), NAVY, 200)
-        plant((5.2, 5.1, 0), 1.2, 21, "leafy", "#d9d3c6")
-        plant((-5.2, -4.9, 0), 1.0, 22, "low")
-        plant((-5.15, 1.8, 0), 1.05, 23, "sharp")
-        with group((.1, .35, 0), turn=6, scale=.74):
+        mug((.55, -1.5, .05), OCHRE, 200)
+    with part("extras", (0, 0, TOP)):
+        cylinder((-3.35, -.35, 0), 2.25, .05, "#c9defc", bevel=.02)
+        plant((5.2, 5.1, 0), 1.2, 21, "leafy", "milk")
+        plant((-5.1, -4.8, 0), 1.0, 22, "low", TERRA)
+        with group((5.05, 1.25, 0), turn=10, scale=.74):
             gpu()
-        cable([(.1, .75, .08), (.2, 1.9, .03), (-.1, 3, .1)])
-        cable([(-.35, .35, .08), (-1.1, .5, .03), (-1.9, .1, .1)], TERRA)
-        books((-3.7, -4.35, 0), [("tag1", FOREST, .18), ("tag2", PLUM, .16), ("tag3", TEAL, .17)], -14, 1.0, .72)
-
-
+        cable([(4.6, 1.5, .1), (3.4, 2.1, .05), (1.6, 2.3, .05), (.6, 2.95, .1)], TEAL, .05)
+        books((-3.4, -4.4, 0), [("tag1", FOREST, .18), ("tag2", PLUM, .16), ("tag3", TEAL, .17)], -14, 1.0, .72)

@@ -1,80 +1,98 @@
-"""Things that stand on more than one plate. Sizes are in plate units, feet at the origin."""
+"""Things that stand on more than one plate. Sizes are in plate units, feet at the origin.
+
+Everything is soft: round edges, smooth surfaces, a few warm colours. Helpers and machines have a `face`."""
 from __future__ import annotations
 
 import random
 from math import cos, pi, radians, sin
 
-from art.kit import (FERN, GLOW, INK, LEAF, MINT, SOIL, TERRA, WHITE, Vec3, ball, box, cylinder, disc, eased, faces, group, lathe,
-                     part, prism, ring, rounded, show, slab, soft, text, tube)
+from art.kit import (AMBER, FERN, GLOW, INK, LEAF, OCHRE, SOIL, TERRA, Vec3, ball, box, cylinder, disc, eased, group,
+                     lathe, part, prism, rounded, show, slab, soft, text, tube)
 
 TOP = 0.62  # height of a plate's surface
 
 
-def plate(name: str, number: str, body: str, top: str, **look: float | str) -> None:
-    """A thick slab with a brass line around its surface, and its name on both sides that show."""
-    box((0, 0, 0), (12, 12, .56), body, bevel=.09)
-    box((0, 0, .02), (12.03, 12.03, .05), "brass", bevel=.02)
-    prism(rounded(11.72, 11.72, .22), (0, 0, .5), .085, "brass", flat=True, bevel=.02)
-    prism(rounded(11.5, 11.5, .16), (0, 0, .5), TOP - .5, top, flat=True, bevel=.025, **look)
+def plate(name: str, number: str, body: str, top: str) -> None:
+    """A thick soft slab with a golden line around its surface, and its name on both sides that show."""
+    prism(rounded(12, 12, .5), (0, 0, 0), .56, body, flat=True, bevel=.14)
+    prism(rounded(11.74, 11.74, .42), (0, 0, .5), .085, "brass", flat=True, bevel=.03)
+    prism(rounded(11.5, 11.5, .36), (0, 0, .5), TOP - .5, top, flat=True, bevel=.04)
     for turn in (0, 90):
         with group(turn=turn):
             if number:
-                text(number, (-5.6, -6, .29), .3, "brass", side="LEFT", depth=.018)
-            text(name, (-5.1 if number else -5.6, -6, .29), .3, "brass", side="LEFT", depth=.018)
+                text(number, (-5.45, -6, .28), .3, "brass", side="LEFT", depth=.018)
+            text(name, (-4.95 if number else -5.45, -6, .28), .3, "brass", side="LEFT", depth=.018)
 
 
-def leaf(long: float, wide: float, bend: float, colour: str, steps: int = 6) -> None:
-    """A blade that grows from the origin towards -Y and bends down, folded along its middle."""
-    verts, polygons = [], []
+def face(at: Vec3, k: float = 1, apart: float = .2, curve: float = 0, smile: bool = True, blush: str = "#ffa48c", nod: float = 0) -> None:
+    """Two shining eyes, a small smile and a little colour on the cheeks, all on a front side. `k` is the size,
+    1 for a head about 1.1 wide. `curve`: how round the side is, so that the face follows it. Part: eyes."""
+    def back(x: float) -> float:
+        return curve * x * x
+    with group(at, scale=k, tilt=nod):
+        with part("eyes", (0, 0, 0)):
+            for s in (-1, 1):
+                with group((s * apart, back(apart), 0), turn=s * curve * apart * 90):
+                    soft((0, 0, -.1), (.145, .09, .2), "eye", 2.2, 20)
+                    ball((-.026, -.042, .046), .025, "#ffffff", glow=.9, sides=12)
+                    ball((.026, -.043, -.036), .012, "#ffffff", glow=.9, sides=10)
+        for s in (-1, 1):
+            with group((s * (apart + .135), back(apart + .135) - .004, -.13), turn=s * curve * (apart + .135) * 100):
+                soft((0, 0, -.036), (.13, .03, .072), blush, 2, 14, rough=.6)
+        if smile:
+            tube([(x, back(x) - .012, -.105 + 3.6 * x * x) for x in (-.07, -.045, -.02, 0, .02, .045, .07)], .0135, "eye", smooth=False)
+
+
+def leaf(long: float, wide: float, bend: float, colour: str) -> None:
+    """A thick smooth leaf that grows from the origin towards -Y and bends down."""
+    from art.kit import faces
+    verts, polygons, around, steps = [], [], 10, 10
     for i in range(steps + 1):
         t = i / steps
-        w = wide * sin(pi * min(1, t * .92 + .08)) ** .8 * (1 - t * .25)
-        y, z = -long * sin(t * bend) / bend if bend else -long * t, long * (1 - cos(t * bend)) / -bend if bend else 0
-        verts += [(-w / 2, y, z + w * .16), (0, y, z), (w / 2, y, z + w * .16)]
+        w = max(.006, wide * sin(pi * min(1, t * .9 + .1)) ** .75 * (1 - t * .15))
+        y, z = -long * sin(t * bend) / bend, long * (1 - cos(t * bend)) / -bend
+        verts += [(w / 2 * cos(a), y, z + w * (.17 * sin(a) + .22 * cos(a) ** 2)) for a in (2 * pi * k / around for k in range(around))]
     for i in range(steps):
-        a = i * 3
-        polygons += [(a, a + 1, a + 4, a + 3), (a + 1, a + 2, a + 5, a + 4)]
-    top = len(verts)
-    verts += [(x, y, z - .012) for x, y, z in verts]
-    polygons += [tuple(top + c for c in reversed(p)) for p in polygons]
-    faces(verts, polygons, colour, rough=.42)
+        polygons += [(i * around + k, (i + 1) * around + k, (i + 1) * around + (k + 1) % around, i * around + (k + 1) % around) for k in range(around)]
+    polygons += [tuple(range(around)), tuple(reversed(range(steps * around, (steps + 1) * around)))]
+    faces(verts, polygons, colour, rough=.38)
 
 
-def pot(radius: float, high: float, colour: str = TERRA, **look: float | str) -> None:
-    lathe(eased([(1e-5, 0), (radius * .72, 0), (radius * .94, high * .8), (radius * 1.04, high * .8), (radius * 1.04, high), (radius * .9, high), (radius * .88, high * .86), (1e-5, high * .86)], .025, 2),
-          (0, 0, 0), colour, **({"rough": .7, "tex": "grain"} | look))
-    lathe([(1e-5, high * .84), (radius * .88, high * .87)], (0, 0, 0), SOIL, rough=1)
+def pot(radius: float, high: float, colour: str = TERRA) -> None:
+    lathe(eased([(1e-5, 0), (radius * .74, 0), (radius * 1.02, high * .72), (radius * 1.12, high * .74), (radius * 1.12, high), (radius * .92, high), (radius * .88, high * .86), (1e-5, high * .86)], .06, 4), (0, 0, 0), colour)
+    lathe([(1e-5, high * .9), (radius * .6, high * .9), (radius * .9, high * .84)], (0, 0, 0), SOIL, rough=.8)
 
 
 def plant(at: Vec3, k: float = 1, seed: int = 1, kind: str = "leafy", colour: str = TERRA) -> None:
-    """A pot plant: `leafy` with broad leaves on stems, `sharp` with upright blades, `low` with small round leaves."""
+    """A pot plant: `leafy` with round leaves on stems, `sharp` with plump upright leaves, `low` a round bush."""
     rng = random.Random(seed)
     with group(at, scale=k):
         pot(.34, .5, colour)
         if kind == "sharp":
-            for i in range(11):
-                with group((rng.uniform(-.1, .1), rng.uniform(-.1, .1), .42), turn=i * 137.5):
-                    with group(tilt=-rng.uniform(62, 86)):
-                        leaf(rng.uniform(.8, 1.35), .15, .5, rng.choice((FERN, "#4f8a5a", LEAF)))
+            for i in range(9):
+                with group((.1 * cos(i * 2.4), .1 * sin(i * 2.4), .4), turn=i * 137.5):
+                    with group(tilt=-(84 - 4.2 * i)):
+                        leaf(1.12 - .05 * i, .27, .55, (FERN, LEAF, "#6fc996")[i % 3])
         elif kind == "low":
-            for _ in range(24):
-                a, r = rng.uniform(0, 2 * pi), rng.uniform(.02, .3)
-                soft((r * cos(a), r * sin(a), .44 + .16 * (1 - r / .3) + rng.uniform(0, .06)), (.19, .19, .1), rng.choice((LEAF, "#79a56b", FERN)), 2.4, 10)
+            soft((0, 0, .36), (.74, .74, .5), FERN, 2.2, 28)
+            for i in range(14):
+                a, up = i * 2.4, .12 + .8 * (i / 14)
+                out = .34 * (1 - up * up) ** .5
+                ball((out * cos(a), out * sin(a), .56 + .32 * up), rng.uniform(.13, .165), (LEAF, "#98dca2", FERN)[i % 3])
         else:
-            for i in range(13):
-                high = .35 + .9 * (i / 13) + rng.uniform(-.05, .05)
-                reach = .2 + .24 * sin(pi * i / 13)
+            for i in range(10):
+                high, reach = .32 + .85 * (i / 10), .2 + .22 * sin(pi * i / 10)
                 with group((0, 0, .42), turn=i * 137.5):
-                    tube([(0, 0, 0), (0, -reach * .4, high * .6), (0, -reach, high)], .014, FERN)
-                    with group((0, -reach, high), tilt=-24 + rng.uniform(-10, 14)):
-                        leaf(.44, .27, 1.1, rng.choice((LEAF, FERN, "#6f9f62")))
+                    tube([(0, 0, 0), (0, -reach * .4, high * .6), (0, -reach, high)], .022, FERN)
+                    with group((0, -reach * .9, high), tilt=-26 + rng.uniform(-8, 10)):
+                        leaf(.5, .36, .9, (LEAF, FERN, "#98dca2")[i % 3])
 
 
-def mug(at: Vec3, colour: str = WHITE, turn: float = 0) -> None:
+def mug(at: Vec3, colour: str = "milk", turn: float = 0) -> None:
     with group(at, turn=turn):
-        lathe(eased([(1e-5, 0), (.12, 0), (.145, .3), (.125, .3), (.115, .06), (1e-5, .06)], .02, 2), (0, 0, 0), colour, rough=.25)
-        lathe([(1e-5, .24), (.122, .24)], (0, 0, 0), "#3b2217", rough=.15)
-        tube([(.13, 0, .25), (.22, 0, .22), (.22, 0, .1), (.125, 0, .07)], .022, colour, rough=.25)
+        lathe(eased([(1e-5, 0), (.13, 0), (.155, .3), (.125, .3), (.11, .06), (1e-5, .06)], .035, 4), (0, 0, 0), colour, rough=.22)
+        lathe([(1e-5, .245), (.125, .24)], (0, 0, 0), "#9a6a50", rough=.2)
+        tube([(.14, 0, .25), (.25, 0, .22), (.25, 0, .1), (.135, 0, .07)], .03, colour, rough=.22)
 
 
 def books(at: Vec3, titles: list[tuple[str, str, float]], turn: float = 0, wide: float = .95, deep: float = .68) -> None:
@@ -83,216 +101,213 @@ def books(at: Vec3, titles: list[tuple[str, str, float]], turn: float = 0, wide:
     with group(at, turn=turn):
         z = 0.0
         for name, colour, thick in titles:
-            with group((rng.uniform(-.04, .04), rng.uniform(-.03, .03), z), turn=rng.uniform(-9, 9)):
-                box((0, 0, 0), (wide, deep, .025), colour, bevel=.01, rough=.6, tex="linen")
-                box((.015, .02, .025), (wide - .05, deep - .06, thick - .05), "paper", bevel=0)
-                box((0, 0, thick - .025), (wide, deep, .025), colour, bevel=.01, rough=.6, tex="linen")
-                box((0, -deep / 2 + .012, 0), (wide, .024, thick), colour, bevel=.01, rough=.6, tex="linen")
-                show(name, (0, -deep / 2 - .003, thick / 2), wide * .96, thick * .84)
+            thick *= 1.12
+            with group((rng.uniform(-.03, .03), rng.uniform(-.02, .02), z), turn=rng.uniform(-8, 8)):
+                box((.0, .02, .03), (wide - .07, deep - .05, thick - .06), "paper", bevel=.02)
+                for h in (0, thick - .035):
+                    box((0, 0, h), (wide, deep, .035), colour, bevel=.016)
+                box((0, -deep / 2 + .02, 0), (wide, .05, thick), colour, bevel=.024)
+                if name:
+                    show(name, (0, -deep / 2 - .0065, thick / 2), wide * .8, thick * .6)
             z += thick
 
 
-def keys(at: Vec3, wide: float, deep: float, colour: str = "#23272f") -> None:
-    """Five rows of keys on a top face."""
-    pitch, row = wide / 14, deep / 5
+def keys(at: Vec3, wide: float, deep: float, colour: str = "gloss") -> None:
+    """Four rows of round keys on a top face."""
+    pitch, row = wide / 11, deep / 4
     with group(at):
-        for r in range(5):
+        for r in range(4):
             y, x = deep / 2 - (r + .5) * row, -wide / 2
-            sizes = [1] * 14 if r < 4 else [1, 1, 1, 1.4, 5.2, 1.4, 1, 1, 1]
-            for s in sizes:
-                box((x + s * pitch / 2, y, 0), (s * pitch - .016, row - .016, .022), colour, bevel=0, rough=.6)
+            for s in ([1] * 11 if r < 3 else [1, 1, 1.5, 4, 1.5, 1, 1]):
+                prism(rounded(s * pitch - .024, row - .022, .03, 2), (x + s * pitch / 2, y, 0), .024, colour, flat=True, bevel=.009)
                 x += s * pitch
 
 
-def laptop(screen: str, wide: float = 2, glow: float = 1, body: str = "steel", tilt: float = -14) -> None:
+def laptop(screen: str, wide: float = 2, glow: float = 1, body: str = "milk", tilt: float = -14) -> None:
     """Open towards -Y. `screen` is a picture from art/prints/."""
-    deep, high = wide * .68, wide * .64
-    prism(rounded(wide, deep, .1), (0, 0, .02), .055, body, flat=True, bevel=.018)
-    prism(rounded(wide * .87, deep * .5, .03), (0, deep * .14, .071), .006, "#3a3e47", flat=True, bevel=0)
-    keys((0, deep * .14, .074), wide * .85, deep * .47)
-    prism(rounded(wide * .36, deep * .29, .03), (0, -deep * .31, .073), .005, "#b3b7be", flat=True, bevel=0, metal=.7, rough=.25)
-    cylinder((-wide * .4, deep / 2 - .01, .07), .028, wide * .8, "dark steel", bevel=0, sides=10).rotation_euler = (0, radians(90), 0)
-    with group((0, deep / 2 - .01, .075), tilt=tilt):
-        prism(rounded(wide, high, .1), (0, .03, high / 2), .045, body, bevel=.016)
-        prism(rounded(wide - .03, high - .03, .09), (0, -.014, high / 2), .008, "black glass", bevel=0)
-        show(screen, (0, -.0235, high / 2 + .01), wide * .945, high * .9, r=.04, glow=glow, rough=.15)
+    deep, high = wide * .68, wide * .66
+    prism(rounded(wide, deep, .1 * wide), (0, 0, 0), .05 * wide, body, flat=True, bevel=.022 * wide)
+    prism(rounded(wide * .88, deep * .5, .05), (0, deep * .14, .05 * wide - .004), .008, "dusk", flat=True, bevel=0)
+    keys((0, deep * .14, .05 * wide), wide * .84, deep * .46)
+    prism(rounded(wide * .34, deep * .26, .05), (0, -deep * .31, .05 * wide - .004), .008, "#e7dfe9", flat=True, bevel=0)
+    cylinder((-wide * .36, deep / 2 - .02, .05 * wide), .026 * wide, wide * .72, "dusk", sides=16).rotation_euler = (0, radians(90), 0)
+    with group((0, deep / 2 - .02, .055 * wide), tilt=tilt):
+        slab((0, .03, high / 2), wide, high, .05 * wide, body, r=.1 * wide, bevel=.022 * wide)
+        show(screen, (0, .027 - .05 * wide, high / 2), wide * .9, high * .86, r=.07 * wide, glow=glow, rough=.2)
 
 
-def monitor(screen: str, wide: float, high: float, glow: float = 1, foot: bool = True) -> None:
-    """A desk display, its lower edge `.5` above the ground when it has a foot."""
+def monitor(screen: str, wide: float, high: float, glow: float = 1, foot: bool = True, body: str = "milk") -> None:
+    """A desk display, its lower edge `.55` above the ground when it has a foot."""
     z = high / 2 + (.55 if foot else 0)
-    prism(rounded(wide, high, .1), (0, .06, z), .1, "graphite", bevel=.03)
-    prism(rounded(wide - .03, high - .03, .09), (0, -.04, z), .012, "black glass", bevel=0)
-    show(screen, (0, -.0535, z), wide - .14, high - .14, r=.03, glow=glow, rough=.15)
-    soft((0, .1, z - high * .3), (wide * .6, .3, high * .6), "graphite", 5, 16)
+    slab((0, .08, z), wide, high, .13, body, r=.13 * high, bevel=.055)
+    show(screen, (0, -.052, z), wide - .17, high - .17, r=.1 * high, glow=glow, rough=.2)
     if foot:
-        box((0, .2, .1), (.3, .09, z - .1), "steel", bevel=.03)
-        prism(rounded(wide * .42, .8, .12), (0, .14, 0), .05, "steel", flat=True, bevel=.02)
+        tube([(0, .16, .05), (0, .18, z - .1)], .075, body, smooth=False)
+        cylinder((0, .14, 0), .34, .08, body, bevel=.035)
 
 
-def lamp(at: Vec3, turn: float = 0, k: float = 1, colour: str = "brass") -> None:
-    """A desk lamp with two arms, its light towards -Y."""
+def lamp(at: Vec3, turn: float = 0, k: float = 1, colour: str = OCHRE) -> None:
+    """A desk lamp with two arms and a round shade, its light towards -Y."""
     with group(at, turn=turn, scale=k):
-        cylinder((0, 0, 0), .3, .07, "graphite", bevel=.03)
-        tube([(0, 0, .05), (0, .35, .95)], .028, colour, smooth=False)
-        ball((0, .35, .95), .06, "graphite")
-        tube([(0, .35, .95), (0, -.35, 1.62)], .028, colour, smooth=False)
-        ball((0, -.35, 1.62), .055, "graphite")
-        with group((0, -.42, 1.6), tilt=-28):
-            lathe(eased([(.05, .16), (.1, .14), (.27, -.12), (.255, -.12), (.09, .11), (.04, .12)], .02, 2), (0, 0, 0), colour)
-            ball((0, 0, -.02), .09, "#fff0cf", glow=3)
+        cylinder((0, 0, 0), .32, .1, colour, bevel=.045)
+        tube([(0, 0, .05), (0, .3, .9)], .04, colour, smooth=False)
+        ball((0, .3, .9), .085, "milk")
+        tube([(0, .3, .9), (0, -.32, 1.55)], .04, colour, smooth=False)
+        with group((0, -.4, 1.52), tilt=-28):
+            lathe(eased([(1e-5, .24), (.12, .22), (.24, .08), (.31, -.13), (.27, -.13), (.1, .12), (1e-5, .14)], .05, 4)[::-1], (0, 0, 0), colour)
+            ball((0, 0, -.04), .13, "#fff3d6", glow=2.6)
 
 
-def stool(at: Vec3, high: float = .95) -> None:
+def stool(at: Vec3, high: float = .95, colour: str = "walnut") -> None:
     with group(at):
-        cylinder((0, 0, high - .08), .32, .09, "walnut", bevel=.03)
+        cylinder((0, 0, high - .13), .35, .15, colour, bevel=.06)
         for i in range(4):
             a = pi / 4 + i * pi / 2
-            tube([(.2 * cos(a), .2 * sin(a), high - .06), (.32 * cos(a), .32 * sin(a), 0)], .03, "graphite", smooth=False)
-        ring((0, 0, high * .36), .275, .016, "graphite", front=False)
+            tube([(.2 * cos(a), .2 * sin(a), high - .1), (.3 * cos(a), .3 * sin(a), .05)], .05, colour, smooth=False)
 
 
 def crate(at: Vec3, size: Vec3, turn: float = 0, colour: str = "ash") -> None:
-    """An open wooden box made of boards."""
+    """An open box with thick round walls."""
     w, d, h = size
     with group(at, turn=turn):
-        box((0, 0, 0), (w - .06, d - .06, .04), colour, bevel=.008)
-        for i in range(2):
-            z = .03 + i * h / 2
-            for s in (-1, 1):
-                box((0, s * (d / 2 - .02), z), (w, .04, h / 2 - .05), colour, bevel=.01)
-                box((s * (w / 2 - .02), 0, z), (.04, d - .08, h / 2 - .05), colour, bevel=.01)
-        for x in (-1, 1):
-            for y in (-1, 1):
-                box((x * (w / 2 - .06), y * (d / 2 - .06), 0), (.05, .05, h), "oak", bevel=.008)
-
-
-def screws(places: list[tuple[float, float]], y: float, radius: float = .025, colour: str = "steel") -> None:
-    """Heads on a front face, at (x, z)."""
-    for x, z in places:
-        cylinder((x, y, z), radius, .012, colour, bevel=0, sides=10).rotation_euler = (radians(90), 0, 0)
+        box((0, 0, 0), (w, d, .1), colour)
+        for s in (-1, 1):
+            box((0, s * (d / 2 - .045), 0), (w, .09, h), colour)
+            box((s * (w / 2 - .045), 0, 0), (.09, d, h), colour)
 
 
 def plaque(name: str, at: Vec3, wide: float, high: float) -> None:
-    """A brass sign with a picture of its words, held by two screws."""
-    slab(at, wide, high, .03, "brass", r=.04, bevel=.012)
-    show(name, (at[0], at[1] - .0315, at[2]), wide - .05, high - .05, r=.03, rough=.35)
+    """A golden sign with a picture of its words."""
+    slab(at, wide, high, .05, "brass", r=.3 * high, bevel=.02)
+    show(name, (at[0], at[1] - .0515, at[2]), wide - .07, high - .06, r=.28 * high, rough=.35)
 
 
-def robot(at: Vec3, accent: str = TERRA, turn: float = 0, k: float = 1, eyes: str = MINT, shell: str = "gloss") -> None:
-    """A small helper, 2.1 tall: soft white shell, dark visor, jointed arms. Parts: head, left, right."""
+def robot(at: Vec3, accent: str = TERRA, turn: float = 0, k: float = 1, shell: str = "milk") -> None:
+    """A small round helper, 2.1 tall: big head with a face, ear caps, a scarf and mittens. Parts: head, head/eyes, left, right."""
     with group(at, turn=turn, scale=k):
-        for x in (-.23, .23):
-            soft((x, -.05, 0), (.34, .52, .22), "graphite", 4, 16)
-            cylinder((x, 0, .16), .095, .24, "rubber", bevel=.02)
-            for z in (.2, .27, .34):
-                ring((x, 0, z), .1, .014, "dark steel", front=False)
-        soft((0, 0, .36), (.92, .72, .84), shell, 3.4, 26)
-        soft((0, 0, .52), (.935, .735, .1), accent, 3.4, 26, rough=.35)
-        soft((0, -.27, .72), (.44, .22, .34), "graphite", 5, 16)
-        for i in range(3):
-            disc((-.11 + i * .11, -.375, .97), .025, .012, (MINT, GLOW, "#e9eef5")[i], glow=1.6)
-        for i in range(4):
-            box((0, -.378, .79 + i * .035), (.26, .01, .014), "dark steel", bevel=0)
-        for z in (1.17, 1.215, 1.26):
-            ring((0, 0, z), .13, .024, "rubber", front=False)
-        with part("head", (0, 0, 1.26)):
-            soft((0, 0, .02), (1.16, .86, .8), shell, 3.2, 30)
-            soft((0, -.12, .12), (.98, .66, .6), "black glass", 3.6, 26)
-            for x in (-.2, .2):
-                soft((x, -.435, .36), (.13, .05, .17), eyes, 3, 12, glow=2.4)
-            tube([(-.08, -.448, .275), (0, -.452, .255), (.08, -.448, .275)], .012, eyes, glow=2)
-            for x in (-1, 1):
-                with group((.56 * x, .02, .42), turn=90 * x):
-                    disc((0, .03, 0), .17, .08, accent, rough=.35)
-                    disc((0, -.05, 0), .1, .03, "steel")
-            tube([(0, .1, .78), (0, .12, 1.0)], .016, "dark steel", smooth=False)
-            ball((0, .12, 1.03), .05, eyes, glow=2)
+        for x in (-.2, .2):
+            soft((x, -.07, 0), (.36, .5, .24), accent, 2.6, 24)
+        soft((0, 0, .12), (.96, .8, 1.06), shell, 2.6, 36)
+        with group((0, -.385, .64), tilt=-6):
+            disc((0, .03, 0), .135, .05, "brass")
+            disc((0, -.01, 0), .09, .025, GLOW, glow=1.3)
+        with group((0, 0, 1.08)):
+            tube([(.33 * cos(a), .28 * sin(a), 0) for a in (2 * pi * i / 28 for i in range(29))], .075, accent, smooth=False)
+        with part("head", (0, 0, 1.12)):
+            soft((0, 0, 0), (1.26, 1.04, .96), shell, 2.7, 44)
+            face((0, -.487, .45), 1.12, .2, .42, nod=-3)
+            for s in (-1, 1):
+                with group((.6 * s, .03, .46), turn=90 * s):
+                    disc((0, .05, 0), .2, .13, accent)
+                    disc((0, -.07, 0), .12, .04, "milk")
+            tube([(0, .05, .92), (0, .05, 1.1)], .028, "brass", smooth=False)
+            ball((0, .05, 1.16), .085, accent)
         for side, s in (("left", -1), ("right", 1)):
-            with part(side, (.47 * s, 0, 1.0)):
-                ball((0, 0, 0), .12, accent, rough=.35)
-                tube([(0, 0, 0), (.13 * s, -.02, -.26)], .055, shell, smooth=False)
-                ball((.13 * s, -.02, -.28), .075, "graphite")
-                tube([(.13 * s, -.02, -.28), (.05 * s, -.34, -.32)], .05, shell, smooth=False)
-                cylinder((.05 * s, -.34, -.32), .07, .07, "graphite", bevel=.015).rotation_euler = (radians(90), 0, 0)
-                for a in (-1, 0, 1):
-                    tube([(.05 * s + a * .045, -.4, -.32 + .045 * (a == 0)), (.05 * s + a * .055, -.47, -.32 + .05 * (a == 0)), (.05 * s + a * .03, -.53, -.32 + .02 * (a == 0))], .021, accent)
+            with part(side, (.44 * s, 0, .96)):
+                tube([(0, 0, 0), (.16 * s, -.02, -.16), (.17 * s, -.16, -.34), (.07 * s, -.36, -.36)], .085, shell)
+                ball((.05 * s, -.41, -.35), .135, accent)
+                ball((-.06 * s, -.45, -.28), .05, accent)
 
 
 def house(k: float = 1, roof: str = TERRA) -> None:
-    """A small brick house with a tiled roof. Part: door."""
+    """A small plump house with a smiling front. Parts: door, eyes."""
     with group(scale=k):
-        box((0, 0, 0), (2.1, 1.8, .1), "slate", bevel=.03)
-        box((0, 0, .08), (2, 1.7, 1.17), "#efe6d6", bevel=.02, tex="grain", rough=.8)
+        box((0, 0, 0), (2.16, 1.86, .14), "ash", bevel=.06)
+        box((0, 0, .08), (2, 1.7, 1.2), "milk", bevel=.13)
+        prism([(-.96, 0), (.96, 0), (.08, .74), (-.08, .74)], (0, .82, 1.2), 1.64, "milk", bevel=.05)
         for s in (-1, 1):
-            with group((s * .52, 0, 1.68), lean=s * 37):
-                box((0, 0, 0), (1.42, 2, .06), roof, bevel=.015, tex="grain", rough=.7)
-                for i in range(7):
-                    box((-.6 + i * .2, 0, .05), (.17, 2.02, .03), roof, bevel=.012, tex="grain", rough=.7)
-        prism([(-.98, 0), (.98, 0), (0, .76)], (0, .84, 1.22), 1.68, "#efe6d6", bevel=0, tex="grain", rough=.8)
-        box((0, 0, 2.06), (.16, 2.06, .08), roof, bevel=.03, tex="grain", rough=.7)
-        box((.5, .3, 1.5), (.3, .3, .72), "#b9674a", bevel=.015, tex="slate")
-        box((.5, .3, 2.2), (.36, .36, .07), "slate", bevel=.015)
-        window((.46, -.86, .74), .6, .56)
-        with group((1.01, 0, 0), turn=90):
-            window((-.36, 0, .74), .46, .56)
-            window((.36, 0, .74), .46, .56)
-        slab((-.45, -.852, .5), .5, .86, .03, "walnut", r=.02, bevel=.008)
-        slab((-.45, -.875, .5), .4, .76, .012, GLOW, r=.02, glow=1.2, bevel=0)
-        with part("door", (-.65, -.89, .5)):
-            slab((.2, 0, 0), .4, .76, .04, TERRA, r=.02, bevel=.01)
-            for z in (-.17, .17):
-                slab((.2, -.041, z), .28, .24, .01, "#b14f32", r=.01, bevel=0)
-            ball((.33, -.06, 0), .026, "brass")
-        box((-.45, -1.0, 0), (.7, .3, .1), "slate", bevel=.02)
+            with group((s * .5, 0, 1.68), lean=s * 37):
+                for i in range(4):
+                    box((-.5 + i * .33, 0, -.01), (.42, 2.06, .15), roof, bevel=.07)
+        tube([(0, -1.0, 2.08), (0, 1.0, 2.08)], .1, roof, smooth=False)
+        box((.52, .3, 1.55), (.34, .34, .72), "ash", bevel=.06)
+        box((.52, .3, 2.2), (.44, .44, .12), roof, bevel=.05)
+        with group((0, -.82, 1.52)):
+            face((0, 0, 0), .66, .2)
+        window((.42, -.85, .74), .58, .56)
+        with group((1.0, 0, 0), turn=90):
+            window((-.38, 0, .74), .46, .56)
+            window((.38, 0, .74), .46, .56)
+        slab((-.42, -.845, .52), .56, .92, .04, "walnut", r=.24, bevel=.016)
+        slab((-.42, -.882, .5), .42, .76, .012, GLOW, r=.19, glow=1.1, bevel=0)
+        with part("door", (-.64, -.89, .5)):
+            slab((.22, 0, 0), .44, .8, .07, OCHRE, r=.2, bevel=.03)
+            ball((.35, -.09, 0), .04, "milk")
+        soft((-.42, -1.02, .02), (.8, .36, .14), "ash", 5, 24)
 
 
 def window(at: Vec3, w: float, h: float, lit: bool = True) -> None:
     x, y, z = at
-    slab((x, y, z), w, h, .03, "walnut", r=.01, bevel=.006)
-    slab((x, y - .031, z), w - .08, h - .08, .006, "#ffdca3" if lit else "#7fa3c4", r=.005, glow=.7 if lit else 0, bevel=0, rough=.1)
-    box((x, y - .04, z - h / 2 + .03), (.025, .02, h - .06), "walnut", bevel=0)
-    box((x, y - .04, z - .012), (w - .06, .02, .025), "walnut", bevel=0)
-    box((x, y - .04, z - h / 2 - .035), (w + .08, .09, .035), "shell", bevel=.008)
+    slab((x, y + .01, z), w, h, .05, "walnut", r=.1, bevel=.02)
+    slab((x, y - .041, z), w - .11, h - .11, .006, "#ffe6b3" if lit else "#b9dcf5", r=.07, glow=.75 if lit else .2, bevel=0, rough=.15)
+    tube([(x, y - .045, z - h / 2 + .06), (x, y - .045, z + h / 2 - .06)], .016, "walnut", smooth=False)
+    tube([(x - w / 2 + .06, y - .045, z), (x + w / 2 - .06, y - .045, z)], .016, "walnut", smooth=False)
+    soft((x, y - .03, z - h / 2 - .06), (w + .12, .14, .08), "milk", 5, 16)
 
 
-def cable(points: list[Vec3], colour: str = INK, thick: float = .03) -> None:
-    tube(points, thick, colour, rough=.7)
+def cable(points: list[Vec3], colour: str = INK, thick: float = .04) -> None:
+    tube(points, thick, colour, rough=.4)
 
 
 def vegetable(kind: int, k: float = 1) -> None:
     """Fresh food around the origin: tomato, carrot, chilli, lemon, aubergine, onion, peas, mushroom."""
     with group(scale=k):
         if kind == 0:
-            ball((0, 0, 0), .2, "#d5412c", squash=.84, sides=18, rough=.18)
-            prism([(r * cos(a), r * sin(a)) for i in range(10) for r, a in ((.12 if i % 2 else .035, i * pi / 5),)], (0, 0, .16), .015, FERN, flat=True, bevel=0)
-            cylinder((0, 0, .16), .014, .07, FERN, bevel=0, sides=6)
+            ball((0, 0, 0), .21, "#f2705a", squash=.86, sides=26, rough=.2)
+            for i in range(5):
+                with group((0, 0, .165), turn=i * 72):
+                    soft((0, -.06, 0), (.05, .13, .03), FERN, 2.2, 10)
+            tube([(0, 0, .16), (0, .01, .25)], .02, FERN, smooth=False)
         elif kind == 1:
-            lathe([(1e-5, -.34), (.025, -.3), (.06, -.05), (.085, .12), (.07, .19), (1e-5, .2)], (0, 0, 0), "#e8803a", sides=14, rough=.5)
-            for i in range(4):
-                tube([(0, 0, .18), (.03 * cos(i * 1.6), .03 * sin(i * 1.6), .3), (.09 * cos(i * 1.6), .09 * sin(i * 1.6), .42)], .014, LEAF)
+            lathe([(1e-5, -.34), (.035, -.325), (.07, -.2), (.105, .05), (.1, .15), (.06, .2), (1e-5, .21)], (0, 0, 0), "#fb9c56", sides=22)
+            for i in range(3):
+                tube([(0, 0, .18), (.05 * cos(i * 2.1), .05 * sin(i * 2.1), .3), (.11 * cos(i * 2.1), .11 * sin(i * 2.1), .4)], .03, LEAF)
         elif kind == 2:
-            tube([(-.26, 0, .1), (-.16, 0, .0), (0, 0, -.04), (.14, 0, .0)], .045, "#c8281f", rough=.15)
-            tube([(.14, 0, .0), (.2, 0, .03), (.24, 0, .1)], .016, FERN)
+            tube([(-.24, 0, .1), (-.15, 0, .0), (0, 0, -.04), (.14, 0, .0)], .065, "#ef6a5c", rough=.2)
+            tube([(.15, 0, .0), (.22, 0, .04), (.25, 0, .11)], .024, FERN)
         elif kind == 3:
-            lathe([(1e-5, -.21), (.04, -.18), (.12, -.1), (.145, 0), (.12, .1), (.04, .18), (1e-5, .21)], (0, 0, 0), "#f0c63a", sides=16, tex="grain", rough=.4)
+            lathe([(1e-5, -.22), (.035, -.205), (.1, -.14), (.15, -.03), (.15, .03), (.1, .14), (.035, .205), (1e-5, .22)], (0, 0, 0), "#fbd75e", sides=24)
         elif kind == 4:
-            lathe([(1e-5, -.27), (.09, -.25), (.15, -.13), (.13, .03), (.08, .17), (1e-5, .2)], (0, 0, 0), "#4a2350", sides=16, rough=.12)
-            lathe([(.09, .14), (.05, .21), (.02, .23), (.018, .31), (1e-5, .31)], (0, 0, 0), FERN, sides=12)
+            lathe([(1e-5, -.27), (.09, -.25), (.16, -.13), (.14, .03), (.09, .17), (1e-5, .2)], (0, 0, 0), "#9a7bd6", sides=24, rough=.18)
+            lathe([(.1, .13), (.06, .21), (.028, .23), (.026, .31), (1e-5, .32)], (0, 0, 0), FERN, sides=16)
         elif kind == 5:
-            lathe([(1e-5, -.17), (.1, -.14), (.17, -.02), (.13, .09), (.04, .15), (.02, .25), (1e-5, .26)], (0, 0, 0), "#a8466a", sides=16, rough=.3)
+            lathe([(1e-5, -.17), (.1, -.145), (.175, -.03), (.14, .09), (.05, .16), (.025, .25), (1e-5, .26)], (0, 0, 0), "#e58bb0", sides=24)
         elif kind == 6:
             for i in range(4):
-                ball((-.13 + i * .09, 0, .01), .058, LEAF, sides=10, rough=.35)
-            tube([(-.24, 0, .03), (-.1, .02, -.05), (.08, .02, -.05), (.22, 0, .04)], .035, FERN, rough=.5)
+                ball((-.14 + i * .095, -.01, .015), .068, LEAF)
+            tube([(-.24, 0, .03), (-.1, .03, -.045), (.08, .03, -.045), (.23, 0, .04)], .05, FERN)
         else:
-            lathe([(1e-5, .16), (.1, .13), (.17, .03), (.15, -.01), (.06, 0), (.055, -.16), (1e-5, -.17)][::-1], (0, 0, 0), "#eadcc4", sides=16, rough=.6)
+            soft((0, 0, -.02), (.38, .38, .2), "#f6b9a2", 2.3, 24)
+            lathe(eased([(1e-5, -.17), (.085, -.17), (.065, .02), (1e-5, .02)], .03, 3), (0, 0, 0), "milk", sides=20)
 
 
 def jar(at: Vec3, label: str, colour: str, high: float = .52, wide: float = .19) -> None:
-    """A glass jar with something in it, a label and a lid."""
+    """A round glass jar with something in it, a label and a lid."""
     x, y, z = at
-    cylinder((x, y, z + .02), wide * .88, high * .72, colour, bevel=.02, sides=18, tex="grain", rough=.9)
-    lathe(eased([(1e-5, 0), (wide, 0), (wide, high * .86), (wide * .78, high)], .03, 2), at, "glass", sides=22)
-    cylinder((x, y, z + high * .97), wide * .86, .09, "brass", bevel=.015, sides=22)
-    show(label, (x, y - wide - .006, z + high * .4), wide * 1.5, wide * .78, rough=.8)
+    cylinder((x, y, z + .03), wide * .86, high * .7, colour, bevel=.05, rough=.6)
+    lathe(eased([(1e-5, 0), (wide, 0), (wide, high * .9), (wide * .8, high)], .07, 4), at, "glass", sides=30)
+    cylinder((x, y, z + high * .93), wide * .9, .13, "brass", bevel=.045)
+    if label:
+        show(label, (x, y - wide - .004, z + high * .42), wide * 1.34, wide * .8, r=.05, rough=.5)
+
+
+def tick(k: float = 1, colour: str = FERN) -> None:
+    """A round badge with a check mark, at the origin of a front side."""
+    from art.kit import CHECK, scaled
+    with group(scale=k):
+        disc((0, 0, 0), .27, .11, colour, rough=.24)
+        prism(scaled(CHECK, .3), (0, -.1, 0), .05, "gloss", bevel=.016)
+
+
+def belt(wide: float, deep: float, high: float, at: float = 0) -> None:
+    """A conveyor with a round end on both sides, its top at `high`, its middle at x = `at`."""
+    with group((at, 0, 0)):
+        prism([(x, z + high - .17) for x, z in rounded(wide, .34, .165, 10)], (0, deep / 2, 0), deep, "belt", bevel=.03)
+        for y in (-deep / 2 - .02, deep / 2 + .02):
+            prism([(x, z + high - .19) for x, z in rounded(wide + .1, .26, .125, 10)], (0, y + .05, 0), .1, "milk", bevel=.045)
+        many = max(2, round(wide / 2.2) + 1)
+        for i in range(many):
+            x = (i / (many - 1) - .5) * (wide - .8)
+            for y in (-deep / 2 + .1, deep / 2 - .1):
+                cylinder((x, y, 0), .085, high - .2, "dusk", bevel=.03)
+            ball((x, -deep / 2 - .07, high - .19), .065, AMBER)

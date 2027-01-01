@@ -1,15 +1,15 @@
 import { clamp, hop, mix, ramp, sin, spring } from '../ease.js'
-import { person, there } from './figures.js'
+import { there } from './figures.js'
 
 const KEPT = [[-.71, .19], [.71, .19], [-.71, 1.25], [.71, 1.25]], GOOD = [-1, 0, 1, -1, 2, 3] // which shelf place each tool gets
 
 export function foundations(L, [career, model, learn], s) {
-  // The stones rise out of the ground one after the other, and he comes up on the last one.
+  // The steps rise out of the ground one after the other, and a flag goes up on the last one.
   for (let i = 0; i < 6; i++) {
     const t = ramp(i * .11, i * .11 + .34, career)
     L.set(`career/stone${i}`, { y: -(1.2 + i * .42) * (1 - t) + .07 * hop(.6, 1, t), s: t > 0 ? 1 : .001 })
   }
-  person(L, 'career/stone5/me', s, { look: -.5 * (1 - ramp(.75, 1, career)) - .15, left: .12, lift: .16 * ramp(.7, 1, career) })
+  L.set('career/stone5/flag', { s: there(spring(.72, .96, career)), ry: .1 * sin(s * 1.6) })
 
   // Points scatter, a line finds its place among them, and the small network lights up.
   for (let i = 0; i < 22; i++) {
@@ -28,7 +28,7 @@ export function foundations(L, [career, model, learn], s) {
   GOOD.forEach((place, i) => {
     const k = (learn - .02 - i * .12) / .4, ride = clamp(k / .5), fly = ramp(.52, 1, k), test = hop(.3, .62, k)
     if (place < 0) no = Math.max(no, test); else yes = Math.max(yes, test)
-    const [tx, ty, tz] = place < 0 ? [.55 + .1 * i / 3, .1 + .16 * i / 3, .35] : [3.35 + KEPT[place][0], KEPT[place][1], .05]
+    const [tx, ty, tz] = place < 0 ? [.35 + .05 * i / 3, .32 + .36 * i / 3, .35] : [3.35 + KEPT[place][0], KEPT[place][1], .05]
     L.set(`learning/tool${i}`, {
       x: mix(4.1 * ride, tx + 4.9, fly), y: mix(0, ty - .5, fly) + (place < 0 ? .9 : 1.7) * hop(.52, 1, k), z: mix(0, tz, fly),
       rz: place < 0 ? -1.4 * fly : 0, s: k > 0 ? place < 0 ? mix(1, .62, fly) : 1 : .001,

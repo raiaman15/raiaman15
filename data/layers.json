@@ -8,9 +8,9 @@
       "id": "foundations",
       "name": "Foundations",
       "line": "What I know, and keep learning",
-      "colour": "#5b6486",
-      "dark": "#3b4261",
-      "picture": "Five stone steps with the names of employers and a person climbing them, a chart with a fitted line, a small neural network, and new tools riding through a tester",
+      "colour": "#6f7fd0",
+      "dark": "#3f4a8f",
+      "picture": "Six pastel steps with the names of employers and a flag on the last one, a chart with a fitted line, a small neural network, and new tools riding through a smiling tester",
       "parts": [
         {
           "text": "Software engineering since 2015.",
@@ -63,9 +63,9 @@
       "id": "workshop",
       "name": "Workshop",
       "line": "How I build with AI",
-      "colour": "#c8573c",
-      "dark": "#6b4436",
-      "picture": "A person at a drawing table with a blueprint, a glowing core that feeds three robots, a planner robot with a crew that stacks blocks, and a gate with an approve button",
+      "colour": "#ec7f66",
+      "dark": "#96452f",
+      "picture": "A small robot at a drawing table with a blueprint, a glass jar of pages that three robots read, a planner robot with three builders, and a checking gate with an approve button",
       "parts": [
         {
           "text": "Every product starts with a clear brief.",
@@ -117,9 +117,9 @@
       "id": "intelligence",
       "name": "Intelligence",
       "line": "It thinks",
-      "colour": "#4876bd",
-      "dark": "#2f4f86",
-      "picture": "Words that run into the layers of a language model and come out as a filled form, a glass box of points in which a request finds its nearest matches, and a laptop that cuts a person out of a photo",
+      "colour": "#5a90e0",
+      "dark": "#2f5596",
+      "picture": "Words that run into the layers of a language model and come out as a filled form, a glass globe of points in which a request finds its nearest matches, and a laptop that cuts a cat out of a photo",
       "parts": [
         {
           "text": "A language model turns plain words into data.",
@@ -164,9 +164,9 @@
       "id": "data",
       "name": "Data and tools",
       "line": "It knows things and can act",
-      "colour": "#3c8465",
-      "dark": "#2c5f48",
-      "picture": "Mixed blocks poured into a machine that sorts them, a cabinet with 63 locked drawers, three assistants plugged into one app with 46 keys, and a padlock, a payment code and a message",
+      "colour": "#4bae81",
+      "dark": "#27664a",
+      "picture": "Mixed food poured into a smiling mill that sorts it into jars, a cabinet with 63 locked drawers, three assistants plugged into one app with 46 keys, and a padlock, a payment code and a message",
       "parts": [
         {
           "text": "Pipelines turn mixed sources into clean data.",
@@ -222,9 +222,9 @@
       "id": "interface",
       "name": "Interface",
       "line": "People use it",
-      "colour": "#d79f36",
-      "dark": "#76582a",
-      "picture": "A web page with a house coming out of it, five phones in a row, a home seen from above with an open roof, and a tray of buttons and sliders",
+      "colour": "#eeaa44",
+      "dark": "#7d5518",
+      "picture": "A web page with two door keys coming out of it, five phones in a row, a home seen from above with an open roof, and a tray of buttons and sliders",
       "parts": [
         {
           "text": "Web apps, from the first screen to the last.",
@@ -280,9 +280,9 @@
       "id": "live",
       "name": "Live",
       "line": "It runs, and recovers",
-      "colour": "#358491",
-      "dark": "#245f6a",
-      "picture": "Boxes with version numbers passing a checking gate, a glass dome closing over a database, three server racks and a pile of backups",
+      "colour": "#42aeba",
+      "dark": "#1f6571",
+      "picture": "Boxes with version numbers passing a checking gate, a glass dome closing over a database, three server racks with faces, and a shelf of backups",
       "parts": [
         {
           "text": "Every version passes the same gate.",

@@ -40,7 +40,7 @@ def test_every_plate_is_in_the_film(layers, repo_root):
     for plate in (*(layer["id"] for layer in layers), *PLATES):
         for ending in (".bin", ".webp", "-prints.webp"):
             assert (repo_root / "assets" / "film" / f"{plate}{ending}").exists()
-    assert (repo_root / "assets" / "film" / "surfaces.webp").exists()
+    assert (repo_root / "assets" / "film" / "plates.bin").exists()
     assert (repo_root / "assets" / "js" / "film.js").exists()
 
 

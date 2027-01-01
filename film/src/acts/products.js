@@ -25,6 +25,9 @@ const SHOWS = {
   },
 }
 
+/** How large a product stands in front. The tall ones stay inside the picture. */
+const SIZES = { easemylease: 1.42, easemydisease: 1.14, 'temporal-framework': 1.2, 'claude-code-plugins': 1.3, contexthub: 1.36, 'ngo-help': 1.6 }
+
 /** `turns` holds for each product how far its turn has come (0 before, 1 after). `front` is where the shown one stands. */
 export function products(L, turns, s, front) {
   for (const { slug, t } of turns) {
@@ -33,7 +36,7 @@ export function products(L, turns, s, front) {
     const k = ramp(0, .3, t) * (1 - ramp(.76, 1, t)), at = L.byName.get(slug).at
     L.set(`${slug}/thing`, {
       x: (front[0] - at.x) * k, y: front[1] * k + 1.4 * Math.sin(PI * k), z: (front[2] - at.z) * k,
-      ry: mix(0, .42, k) + .1 * sin(s * .9) * k, s: mix(1, 1.5, spring(0, .34, t) * (1 - ramp(.76, 1, t))),
+      ry: mix(0, .42, k) + .1 * sin(s * .9) * k, s: mix(1, SIZES[slug] || 1.5, spring(0, .34, t) * (1 - ramp(.76, 1, t))),
     })
   }
 }

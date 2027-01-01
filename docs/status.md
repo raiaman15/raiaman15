@@ -1,6 +1,6 @@
 # Status
 
-Updated 31 Dec 2026.
+Updated 1 Jan 2027.
 
 The site, the one-page resume, the GitHub profile README and `llms.txt` are all built from `data/` by `python -m scripts.build`.
 
@@ -10,9 +10,9 @@ The site, the one-page resume, the GitHub profile README and `llms.txt` are all 
 | The cards in the film: for each part its line, the proof, the details and the links | `data/layers.json` |
 | Products: words, the layers they use, on the resume or not, and `url` for a public page. Without a `url` the card offers a demo by email | `data/projects.json` |
 | Show or hide a product | `show` in `data/projects.json`. A hidden product leaves every page, and layers no longer name it |
-| The 3D models | `art/plates/` (one file for each plate), `art/things.py` (plants, books, lamps), `art/person.py`, then `python -m art.export` (the command is at the top of the file) |
+| The 3D models | `art/plates/` (one file for each plate), `art/things.py` (faces, robots, plants, books, lamps), then `python -m art.export` (the command is at the top of the file) |
 | What stands on screens, labels and paper in the models | `art/prints/<plate>.html`, then `node art/prints/shoot.cjs <plate>` and the export of that plate |
-| Wood, stone, cloth and metal | `art/surfaces.py` |
+| Colours of the objects | the names at the top of `art/kit.py`; for each plate `LOOKS` in `art/plates/plates.py`; the light and the wall behind it in `film/src/plot.js` |
 | Camera, moments and moves of the film | `film/src/plot.js` (what is seen when) and `film/src/acts/` (what moves), then `npm ci && npm run build` in `film/` |
 | Layout and style | `templates/`, `assets/css/site.css`, `assets/css/resume.css` |
 
@@ -27,15 +27,16 @@ A merge to `main` runs this. The PDF is made during that run and is not kept in 
 ## The scroll film
 
 ```text
-art/plates/*.py ──> art.export ──> assets/film/*.bin          (about 600 parts with soft light; all files of the film: 4.5 MB)
+art/plates/*.py ──> art.export ──> assets/film/*.bin          (about 670 parts with soft light; all files of the film: 4.4 MB)
 art/prints/*.html ──> shoot.cjs ──> assets/film/*-prints.webp   (screens, labels, paper)
-art/surfaces.py ──> assets/film/surfaces.webp                   (wood, linen, marble, slate, terrazzo, metal, leather)
 film/src/*.js ──> npm run build ──> assets/js/film.js           (three.js inside)
-one flick ──> the next stop ──> camera, objects, card
+scroll ──> film/src/walk.js ──> place on the way ──> camera, objects, card
 ```
 
 - The story: an idea lands on empty ground, six layers rise under it one after another, and the finished products stand on top. While a product is shown, the layers it uses light up.
-- The film has 34 stops, listed in `film/src/plot.js`. One flick of the wheel, one swipe or one key goes to the next one (`film/src/steps.js`), and the object stays pinned there with its card. After the last stop the page scrolls on as usual. The buttons and Play do the same, and the small stack at the side jumps to a layer.
+- The film has 34 stops, listed in `film/src/plot.js`. The page scrolls as usual and the film follows it softly (`film/src/walk.js`). At every stop it holds until its card was on screen for a moment, also when a gesture is still running, and when the hand rests between two stops it glides on to the next one. Keys (`film/src/steps.js`), the buttons, Play and the small stack at the side go to the same stops.
+- The first scroll starts it, also before the models have loaded: the place is kept, and the film plays up to it once they are here. What the opening shows loads first, then one plate after another.
+- A small glowing drop, the idea (`film/src/idea.js`), leads from stop to stop.
 - Each card has a line, the proof, more details and links. A test checks that no part is without them.
 - Without 3D, without JavaScript, or with reduced motion set, the page shows the same story, details and links as six panels.
 - The camera follows one curve through all stops (`film/src/path.js`). It starts and ends softly and never jumps.

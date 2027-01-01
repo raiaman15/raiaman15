@@ -35,6 +35,7 @@ from art.things import TOP
 LOG = logging.getLogger(__name__)
 OUT = Path(__file__).resolve().parent.parent / "assets" / "film"
 LONGEST = .75  # longest edge of a triangle, so that light has somewhere to change
+EVEN = 3.0  # the same for the plates, whose top has its light in a picture of its own
 GROUND = 11.5  # side of a plate's surface
 SMALL = .17  # pieces with a smaller radius are left out when the whole stack is seen from afar
 BRIGHTEST = 1.6  # light of this strength is stored as 255
@@ -78,7 +79,7 @@ def is_loose(obj: bpy.types.Object | None) -> bool:
     return False
 
 
-def split_long(at: np.ndarray, data: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def split_long(at: np.ndarray, data: np.ndarray, faces: np.ndarray, most: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Halve every edge that is too long. Both sides of an edge get the same new point."""
     while True:
         edges = np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1)
@@ -86,7 +87,7 @@ def split_long(at: np.ndarray, data: np.ndarray, faces: np.ndarray) -> tuple[np.
         length = length.reshape(-1, 3)
         longest = length.argmax(axis=1)
         cut = np.zeros(len(faces) * 3, bool)
-        cut[np.arange(len(faces)) * 3 + longest] = length.max(axis=1) > LONGEST
+        cut[np.arange(len(faces)) * 3 + longest] = length.max(axis=1) > most
         if not cut.any():
             return at, data, faces
         chosen, back = np.unique(edges, axis=0, return_inverse=True)
@@ -123,7 +124,7 @@ def cut_faces(faces: np.ndarray, mid: np.ndarray) -> np.ndarray:
     return np.array(made)
 
 
-def read_shapes(looks: list[str]) -> tuple[list[bpy.types.Object | None], list[Shape]]:
+def read_shapes(looks: list[str], bare: bool) -> tuple[list[bpy.types.Object | None], list[Shape]]:
     """Gather all triangles by the part that owns them."""
     graph = bpy.context.evaluated_depsgraph_get()
     found: dict[str, list[tuple]] = defaultdict(list)
@@ -152,10 +153,10 @@ def read_shapes(looks: list[str]) -> tuple[list[bpy.types.Object | None], list[S
         size = max(obj.dimensions) / 2 * (owner.matrix_world.to_scale()[0] if owner else 1)
         found[path_of(owner)].append((at[points], np.hstack((normals, uv)), looks.index(name), size < SMALL))
         shape.to_mesh_clear()
-    return [owners[k] for k in owners], [weld(found.get(k, [])) for k in owners]
+    return [owners[k] for k in owners], [weld(found.get(k, []), LONGEST if k and not bare else EVEN) for k in owners]
 
 
-def weld(pieces: list[tuple]) -> Shape:
+def weld(pieces: list[tuple], most: float) -> Shape:
     """Join pieces, share equal corners and cut long triangles."""
     if not pieces:
         return Shape(np.zeros((0, 3)), np.zeros((0, 5)), np.zeros(0, int), np.zeros((0, 3), int), np.zeros(0, bool))
@@ -165,7 +166,7 @@ def weld(pieces: list[tuple]) -> Shape:
         _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
         corners = back.reshape(-1, 3)
         corners = corners[(corners != np.roll(corners, 1, axis=1)).all(axis=1)]  # slivers crash Blender
-        a, d, f = split_long(at[first], data[first], corners)
+        a, d, f = split_long(at[first], data[first], corners, most)
         ats.append(a), datas.append(d), looks.append(np.full(len(a), look)), faces.append(f + count), small.append(np.full(len(f), is_small))
         count += len(a)
     return Shape(np.vstack(ats), np.vstack(datas), np.hstack(looks), np.vstack(faces), np.hstack(small))
@@ -260,7 +261,20 @@ def vertex_light(obj: bpy.types.Object) -> np.ndarray:
         return colour.reshape(-1, 4)[:, :3].copy()
     light = bake(obj, "VERTEX_COLORS", read)
     faces = np.array([p.vertices[:] for p in obj.data.polygons])
-    return fill_hidden(light, faces)
+    return even(fill_hidden(light, faces), faces, np.array([v.normal[:] for v in obj.data.vertices]))
+
+
+def even(light: np.ndarray, faces: np.ndarray, normals: np.ndarray, rounds: int = 3) -> np.ndarray:
+    """Takes the grain of few samples out: neighbours that face the same way share their light."""
+    edges = np.vstack((faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]))
+    edges = np.vstack((edges, edges[:, ::-1]))
+    edges = edges[(normals[edges[:, 0]] * normals[edges[:, 1]]).sum(1) > .8]
+    for _ in range(rounds):
+        total, count = light.copy(), np.ones(len(light))
+        np.add.at(total, edges[:, 0], light[edges[:, 1]])
+        np.add.at(count, edges[:, 0], 1)
+        light = total / count[:, None]
+    return light
 
 
 def fill_hidden(light: np.ndarray, faces: np.ndarray) -> np.ndarray:
@@ -278,6 +292,7 @@ def fill_hidden(light: np.ndarray, faces: np.ndarray) -> np.ndarray:
         found = count > 0
         light[found] = total[found] / count[found, None] * .72
         dark &= ~found
+    light[dark] = .5  # both ends of a short rod are hidden
     return light
 
 
@@ -354,7 +369,7 @@ def pack(parts: list[dict], shapes: list[Shape], lights: list[np.ndarray], looks
 
 
 def look_values(name: str) -> list[float]:
-    """Colour, roughness, metal, glow, glass, surface, grain, picture, fineness. See kit.paint()."""
+    """Colour, roughness, metal, glow, glass, picture, and two free ones. See kit.paint()."""
     colour, *rest = name.split("-")
     return [round(c, 4) for c in rgba(colour)[:3]] + [float(v) for v in rest]
 
@@ -383,7 +398,7 @@ def export(name: str, samples: int, out: Path) -> None:
     scene_of(name)()
     bpy.context.view_layer.update()
     looks: list[str] = []
-    owners, shapes = read_shapes(looks)
+    owners, shapes = read_shapes(looks, name == "plates")
     names = [path_of(o) for o in owners]
     parts = describe(owners, names, shapes)
     places = [o.matrix_world.copy() if o else Matrix() for o in owners]

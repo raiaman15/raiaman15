@@ -1,6 +1,6 @@
 // One plate of the stack, with things on it that can be moved by name.
 import { Euler, Matrix4, Mesh, Quaternion, Sphere, Vector3, Vector4 } from 'three'
-import { clamp } from './ease.js'
+import { clamp, hop } from './ease.js'
 import { load, picture, prints } from './load.js'
 import { materials, table } from './look.js'
 
@@ -9,16 +9,16 @@ const turn = new Quaternion(), extra = new Quaternion(), angle = new Euler(0, 0,
 const pop = t => { const x = clamp(t) - 1; return 1 + 2.3 * x * x * x + 1.3 * x * x } // grows a little too far, then settles
 
 export class Layer {
-  /** `groups` lists the names of the things that come up together. */
-  static async open(base, name, version, groups, sharp) {
-    const [{ head, shape }, ground, pictures] = await Promise.all([load(`${base}${name}.bin?v=${version}`), picture(`${base}${name}.webp?v=${version}`), prints(`${base}${name}-prints.webp?v=${version}`, sharp)])
+  /** `groups` lists the names of the things that come up together. A `bare` one has no pictures on it. */
+  static async open(base, name, version, groups, sharp, bare = false) {
+    const [{ head, shape }, ground, pictures] = await Promise.all([load(`${base}${name}.bin?v=${version}`), picture(`${base}${name}.webp?v=${version}`), bare ? null : prints(`${base}${name}-prints.webp?v=${version}`, sharp)])
     return new Layer(name, head, shape, ground, pictures, groups)
   }
 
   constructor(name, head, shape, ground, pictures, groups) {
     this.name = name
     this.parts = head.parts.map((p, i) => ({
-      ...p, i, at: new Vector3(...p.at), turn: new Quaternion(...p.turn), world: new Matrix4(), now: { ...REST },
+      ...p, i, eyes: p.name.endsWith('eyes'), at: new Vector3(...p.at), turn: new Quaternion(...p.turn), world: new Matrix4(), now: { ...REST },
       group: p.up === 0 ? Math.max(0, groups.findIndex(g => g.includes(p.name))) : -1,
       late: groups.length === 1 ? Math.hypot(p.at[0] + 5, p.at[2] + 5) / 15 * .45 : 0, // far corner first, if all come up together
     }))
@@ -27,8 +27,8 @@ export class Layer {
     const add = p => { if (this.order.includes(p)) return; if (p.up >= 0) add(this.parts[p.up]); this.order.push(p) }
     this.parts.forEach(add)
     this.rows = table(4, this.parts.length)
-    const looks = table(3, head.looks.length)
-    head.looks.forEach((look, i) => looks.image.data.set(look, i * 12))
+    const looks = table(2, head.looks.length)
+    head.looks.forEach((look, i) => looks.image.data.set(look, i * 8))
     this.plate = head.plate
     this.counts = [[head.solid, head.corners - head.solid], head.far] // corners to draw from near, and from afar without the small pieces
     this.opens = [1, 1, 1, 1]
@@ -65,8 +65,13 @@ export class Layer {
     })
   }
 
-  /** Every part back to its place. */
-  rest() { for (const p of this.parts) Object.assign(p.now, REST) }
+  /** Every part back to its place. Whoever has eyes blinks now and then. */
+  rest(s = 0) {
+    for (const p of this.parts) {
+      Object.assign(p.now, REST)
+      if (p.eyes) p.now.sy = 1 - .9 * hop(0, .17, (s + p.i * 1.37) % (3.4 + p.i % 5 * .5))
+    }
+  }
 
   /** Move a part from its place. `s` scales it as a whole. */
   set(name, change) {

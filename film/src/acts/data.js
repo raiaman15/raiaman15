@@ -50,7 +50,7 @@ export function data(L, [sort, locked, plug, act], s) {
 function steps(L, t, s) {
   const into = ramp(.04, .22, t)
   L.set('actions/signin', { z: 1.5 * (1 - into), y: .5 * (1 - into), x: .4 * (1 - into), s: there(ramp(0, .06, t)), rz: -PI / 2 * ramp(.22, .3, t) })
-  L.set('actions/lock/shackle', { y: .26 * ramp(.29, .35, t), ry: -.8 * ramp(.32, .42, t) })
+  L.set('actions/lock/shackle', { y: .26 * ramp(.29, .35, t), ry: -.4 * ramp(.32, .42, t) })
   L.set('actions/lock', { y: .1 * hop(.28, .4, t) })
   const scan = hop(.4, .62, t)
   L.set('actions/scan', { y: .5 * sin(t * 42) * (scan > 0 ? 1 : 0), s: there(scan), glow: 2 })

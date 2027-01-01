@@ -19,7 +19,7 @@ export function live(L, [release, safe, recover], s) {
   for (let i = 0; i < 3; i++) L.set(`security/store/tier${i}`, { glow: 1 + .6 * hop(.5, 1.1, safe) + .3 * sin(s * 2 + i) })
   L.set('security/shield', { s: there(spring(.52, .7, safe)), z: .9 * (1 - ramp(.52, .72, safe)), y: .03 * sin(s * 1.6), ry: PI * (1 - ramp(.5, .74, safe)) })
   for (let i = 0; i < 4; i++) {
-    const a = .34 + i * .13, t = clamp((safe - a) / .34), far = 2.3 + 3.4 * Math.abs(1 - 2 * t) ** 1.2, side = [.5, 1.9, -.2, 1.2][i]
+    const a = .3 + i * .12, t = clamp((safe - a) / .3), far = 2.3 + 3.4 * Math.abs(1 - 2 * t) ** 1.2, side = [.5, 1.9, -.2, 1.2][i]
     L.set(`security/stray${i}`, { x: far * sin(side), z: far * Math.cos(side), y: .35 + 1.6 * t * (t > .5 ? 1.4 * (t - .5) + .7 : .7), rx: s * 2, ry: s * 3, s: t > 0 && t < 1 ? 1 : .001 })
   }
   takeover(L, recover, s)
@@ -36,6 +36,7 @@ function takeover(L, t, s) {
   }
   L.set('recovery/rack1', { rz: .02 * sin(t * 160) * hop(.28, .44, t) })
   L.set('recovery/rack2', { y: .16 * hop(.52, .7, t) })
+  if (broken) L.set('recovery/rack1/eyes', { sy: 1 - .88 * broken }) // it sleeps until it is well again
   for (let i = 0; i < 3; i++) L.set(`recovery/state${i}`, { s: i === 1 && broken > .5 ? .001 : 1, glow: i === (turned > .5 ? 2 : 1) ? 1.6 : .4 })
   L.set('recovery/alarm', { s: there(broken), glow: 1 + sin(s * 7) * .5 })
   L.set('recovery/switch', { ry: -1.02 * turned })

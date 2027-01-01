@@ -1,116 +1,108 @@
 """2 Workshop: a brief, one shared context, a crew of agents, a check and a yes."""
 from __future__ import annotations
 
-from math import cos, pi, radians, sin
+from math import cos, radians, sin
 
-from art.kit import (AMBER, CHECK, FOREST, GLOW, INK, MINT, NAVY, OCHRE, SKY, TERRA, ball, box, cylinder, disc, eased, group,
-                     lathe, part, prism, ring, rounded, scaled, show, slab, soft, tube)
-from art.person import person
-from art.things import TOP, cable, crate, lamp, mug, plant, plate, robot, stool
+from art.kit import (CORAL, FOREST, GLOW, MINT, NAVY, OCHRE, PLUM, SKY, TEAL, TERRA, ball, box, cylinder, disc,
+                     eased, group, lathe, part, prism, ring, rounded, show, slab, soft, tube)
+from art.plates.plates import base
+from art.things import TOP, belt, cable, crate, face, lamp, mug, plant, robot, stool, tick
 
 SEATS = ((-2.05, -.35), (-.15, -1.75), (1.75, -.75))  # where the three helpers stand around the shared context
 BAYS = ((-1.75, -.5), (.1, -.5), (1.95, -.5))  # the places of the three builders
 
 
 def brief() -> None:
-    """A drafting table with the plan, three questions and good light."""
-    for x in (-1.35, 1.35):
-        for y in (-.62, .72):
-            tube([(x * .82, y * .5, 1.02), (x, y, 0)], .055, "walnut", smooth=False)
-        box((x * .9, .05, .42), (.06, 1.1, .08), "walnut", bevel=.015)
-    box((0, .5, .44), (2.4, .07, .08), "walnut", bevel=.015)
-    with group((0, 0, 1.05), tilt=16):
-        box((0, 0, 0), (3.3, 2.05, .1), "oak", bevel=.03)
-        box((0, -1.0, .1), (3.2, .07, .06), "brass", bevel=.012)
-        with part("sheet", (-1.42, 0, .104)):
-            show("blueprint", (1.42, .04, 0), 2.84, 1.72, flat=True, rough=.8)
-        with part("roll", (-1.42, .04, .16)):
-            cylinder((0, .86, 0), .065, 1.72, "#f0eadb", bevel=0, sides=14, rough=.8).rotation_euler = (radians(90), 0, 0)
+    """A drafting table with the plan and three questions. A helper reads along."""
+    for x in (-1.3, 1.3):
+        for y in (-.6, .7):
+            tube([(x * .82, y * .5, 1.0), (x, y, .07)], .08, "walnut", smooth=False)
+    with group((0, 0, 1.0), tilt=16):
+        prism(rounded(3.4, 2.15, .24), (0, 0, 0), .16, "oak", flat=True, bevel=.06)
+        with part("sheet", (-1.42, 0, .168)):
+            show("blueprint", (1.42, .04, 0), 2.84, 1.72, r=.1, flat=True, rough=.5)
+        with part("roll", (-1.42, .04, .24)):
+            cylinder((0, .86, 0), .08, 1.72, "#dfe6ff", bevel=.03, sides=20).rotation_euler = (radians(90), 0, 0)
         for i, (x, y, turn) in enumerate(((.62, -.52, -7), (1.1, -.42, 6), (1.18, .12, -4))):
-            with part(f"note{i}", (x, y, .118), turn=turn):
-                show(f"note{i}", (0, 0, 0), .42, .42, flat=True, rough=.8)
-        with part("pencil", (0, 0, .11)):
+            with part(f"note{i}", (x, y, .17), turn=turn):
+                prism(rounded(.46, .46, .07), (0, 0, 0), .03, (OCHRE, SKY, "#ffb9ab")[i], flat=True, bevel=.01)
+                show(f"note{i}", (0, 0, .0315), .42, .42, r=.05, flat=True, rough=.5)
+        with part("pencil", (0, 0, .175)):
             with group(tilt=34, lean=24):
-                cylinder((0, 0, .07), .026, .5, OCHRE, bevel=0, sides=6)
-                cylinder((0, 0, 0), .003, .07, "ash", top=.026, bevel=0, sides=6)
-                cylinder((0, 0, .57), .027, .05, "steel", bevel=0, sides=8)
-        prism([(0, 0), (.62, 0), (0, .62)], (-1.5, .22, .105), .02, "smoke", flat=True, bevel=0)
-        box((-.9, -.88, .1), (1.2, .11, .02), "ash", bevel=.004)
-    with group((-1.3, .8, 1.34)):
-        lamp((0, 0, 0), turn=38, k=.95)
-    with group((1.32, .84, 1.33)):
-        cylinder((0, 0, 0), .13, .26, "leather", bevel=.015)
-        for i, colour in enumerate((TERRA, NAVY, FOREST, OCHRE)):
-            tube([(.04 * cos(i * 1.7), .04 * sin(i * 1.7), .1), (.1 * cos(i * 1.7), .1 * sin(i * 1.7), .52)], .018, colour, smooth=False)
-    with group((1.75, .95, 0)):
-        lathe(eased([(1e-5, 0), (.26, 0), (.3, .62), (.27, .62), (.24, .04), (1e-5, .04)], .02, 2), (0, 0, 0), "ash")
-        for i in range(5):
-            a = i * 1.26
-            tube([(.08 * cos(a), .08 * sin(a), .05), (.17 * cos(a), .17 * sin(a), 1.02 + .09 * (i % 3))], .05, ("#f0eadb", "#2f5d9c")[i % 2], smooth=False)
+                lathe([(1e-5, 0), (.018, .03), (.055, .15)], (0, 0, 0), "ash", sides=18)
+                lathe([(.055, .15), (.058, .17), (.058, .6)], (0, 0, 0), OCHRE, sides=18)
+                lathe(eased([(.06, .6), (.062, .66), (.056, .76), (1e-5, .78)], .02, 3), (0, 0, 0), CORAL, sides=18)
+    with group((-1.25, .84, 1.37)):
+        lamp((0, 0, 0), turn=38, k=.9)
+    with group((1.3, .86, 1.37)):
+        lathe(eased([(1e-5, 0), (.14, 0), (.16, .3), (.12, .3), (.11, .05), (1e-5, .05)], .03, 3), (0, 0, 0), "milk")
+        for i, colour in enumerate((TERRA, NAVY, FOREST)):
+            a = i * 2.1
+            tube([(.04 * cos(a), .04 * sin(a), .1), (.1 * cos(a), .1 * sin(a), .52)], .03, colour, smooth=False)
+    with part("reader", (2.5, .1, 0), turn=-46):
+        robot((0, 0, 0), OCHRE, k=.98)
+
+
+def column() -> None:
+    """A big glass jar that holds the facts, with a face on its foot."""
+    lathe(eased([(1e-5, 0), (1.02, 0), (1.0, .62), (.74, .7), (1e-5, .7)], .16, 6), (0, 0, 0), "milk", sides=52)
+    with group((0, -.99, .33)):
+        face((0, -.01, .03), 1.25, .24, .5)
+    ring((0, 0, .7), .8, .05, "brass", front=False)
+    lathe(eased([(.7, .7), (.84, .95), (.84, 2.3), (.66, 2.62)], .22, 6), (0, 0, 0), "glass", sides=48)
+    lathe(eased([(1e-5, 2.58), (.78, 2.58), (.74, 2.84), (1e-5, 2.9)], .1, 5), (0, 0, 0), TERRA, sides=48)
+    ball((0, 0, 2.98), .14, "brass")
 
 
 def context() -> None:
-    """One glass column with the facts of a project. Three helpers read the same."""
-    cylinder((0, .85, 0), 1.0, .16, "walnut", bevel=.03)
-    cylinder((0, .85, .16), .86, .1, "dark steel", bevel=.03)
-    ring((0, .85, .27), .74, .03, AMBER, front=False, glow=1.6)
-    for z in (.26, 2.6):
-        cylinder((0, .85, z), .7, .12, "brass", bevel=.03)
-    cylinder((0, .85, 2.72), .5, .1, "graphite", bevel=.03)
-    lathe([(.62, .36), (.62, 2.62)], (0, .85, 0), "glass", sides=36)
-    for i in range(3):
-        a = pi / 6 + i * 2 * pi / 3
-        tube([(.66 * cos(a), .85 + .66 * sin(a), .3), (.66 * cos(a), .85 + .66 * sin(a), 2.65)], .025, "brass", smooth=False)
-    with part("core", (0, .85, 1.5)):
-        cylinder((0, 0, -1.1), .05, 2.2, GLOW, bevel=0, glow=2.4, sides=12)
+    """One jar with the facts of a project. Three helpers read the same."""
+    with group((0, .85, 0)):
+        column()
+    with part("core", (0, .85, 1.62)):
+        ball((0, 0, 0), .15, GLOW, glow=2)
         for i in range(4):
             with part(f"page{i}", (0, 0, 0), turn=i * 90):
-                show(f"page{i}", (0, -.4, .32), .5, .64, r=.03, glow=.7)
-                with group((0, -.4, .32), turn=180):
-                    slab((0, .004, 0), .5, .64, .004, "paper", r=.03, bevel=0)
-                show(f"page{(i + 2) % 4}", (0, -.34, -.45), .5, .64, r=.03, glow=.7)
+                for name, z in ((f"page{i}", .36), (f"page{(i + 2) % 4}", -.42)):
+                    slab((0, -.42, z), .54, .68, .04, "paper", r=.08, bevel=.014)
+                    show(name, (0, -.4615, z), .48, .62, r=.05, glow=.5)
+                    with group((0, -.4185, z), turn=180):
+                        show(name, (0, 0, 0), .48, .62, r=.05, glow=.5)
     for i, (x, y) in enumerate(SEATS):
         away = (x * .72, .85 + (y - .85) * .72)
-        cable([(x * .35, .85 + (y - .85) * .35, .2), (x * .5, .85 + (y - .85) * .5, .04), (*away, .04), (x, y, .08)], "graphite", .045)
-        with part(f"pulse{i}", (0, .85, .12), loose=True):
-            ball((0, 0, 0), .09, GLOW, glow=3)
-        cylinder((x, y, 0), .62, .09, "walnut", bevel=.025)
-        ring((x, y, .095), .55, .018, AMBER, front=False, glow=1.2)
-        with part(f"seat{i}", (x, y, .09), turn=(10, 6, -6)[i]):
-            robot((0, 0, 0), (SKY, OCHRE, TERRA)[i], k=.68)
-            with part("screen", (.02, -.62, .86), tilt=-14):
-                slab((0, .02, 0), .76, .54, .03, "graphite", r=.05, bevel=.01)
-                show("same", (0, -.012, 0), .7, .48, r=.03, glow=1)
+        cable([(x * .35, .85 + (y - .85) * .35, .12), (x * .5, .85 + (y - .85) * .5, .05), (*away, .05), (x, y, .08)], (SKY, OCHRE, CORAL)[i], .055)
+        with part(f"pulse{i}", (0, .85, .14), loose=True):
+            ball((0, 0, 0), .11, GLOW, glow=2.6)
+        cylinder((x, y, 0), .68, .13, "milk", bevel=.05)
+        with part(f"seat{i}", (x, y, .12), turn=(10, 6, -6)[i]):
+            robot((0, 0, 0), (SKY, OCHRE, TERRA)[i], k=.72)
+            with part("screen", (.02, -.68, .86), tilt=-14):
+                slab((0, .02, 0), .78, .56, .07, "milk", r=.1, bevel=.025)
+                show("same", (0, -.0515, 0), .68, .46, r=.07, glow=.9)
 
 
 def crew() -> None:
-    """The planner fills a board, and three builders work side by side, each in its own bay."""
+    """The planner fills a board, and three builders work side by side, each at its own round desk."""
     with group((.1, 1.75, .35)):
-        for x in (-1.9, 1.9):
-            box((x, .16, -.35), (.1, .1, 2.6), "brass", bevel=.015)
-        slab((0, .12, 1.35), 4.3, 2.3, .12, "graphite", r=.08, bevel=.025)
-        show("board", (0, -.004, 1.35), 4.14, 2.14, r=.04, glow=.9, rough=.2)
+        for x in (-1.8, 1.8):
+            tube([(x, .2, 1.0), (x, .2, -.29)], .09, "walnut", smooth=False)
+        slab((0, .17, 1.35), 4.44, 2.44, .18, "milk", r=.26, bevel=.07)
+        show("board", (0, -.0115, 1.35), 4.14, 2.14, r=.17, glow=.85, rough=.2)
         for c in range(3):
             for r in range(3):
                 with part(f"task{c}{r}", (-1.37 + c * 1.37, -.03, 1.88 - r * .53)):
-                    slab((0, 0, 0), 1.12, .44, .03, "paper", r=.03, bevel=.008)
-                    show(f"task{(c + r) % 3}", (0, -.032, 0), 1.1, .42, r=.025, glow=.35)
-                    with part("tick", (.42, -.045, .02)):
-                        disc((0, 0, 0), .11, .03, FOREST)
-                        prism(scaled(CHECK, .14), (0, -.03, 0), .015, "gloss", bevel=0)
+                    slab((0, 0, 0), 1.14, .45, .05, "gloss", r=.1, bevel=.018)
+                    show(f"task{(c + r) % 3}", (0, -.0515, 0), 1.06, .38, r=.08, glow=.35)
+                    with part("tick", (.42, -.055, .02)):
+                        tick(.5)
     with part("planner", (-2.72, .75, 0), turn=-4):
-        robot((0, 0, 0), TERRA, k=.95)
+        robot((0, 0, 0), TERRA, k=1)
     for i, (x, y) in enumerate(BAYS):
-        box((x, y - .62, 0), (1.5, .62, .5), "walnut", bevel=.025)
-        box((x, y - .62, .5), (1.58, .7, .05), "ash", bevel=.012)
-        box((x, y - .94, .16), (1.3, .012, .2), "ebony", bevel=0)
-        box((x, y - .955, .39), (1.4, .012, .02), GLOW, bevel=0, glow=1.4)
-        for s in (-1, 1):
-            box((x + s * .86, y - .2, 0), (.035, 1.5, 1.35), "glass", bevel=0)
-            box((x + s * .86, y - .2, 1.35), (.05, 1.52, .04), "brass", bevel=.008)
-        with part(f"worker{i}", (x, y + .05, 0)):
-            robot((0, 0, 0), (SKY, OCHRE, "#8ca58a")[i], k=.64)
-        with group((x, y - .66, .55)):
+        cylinder((x, y - .1, 0), .88, .05, ("#d3e6fb", "#fdebc2", "#d5f1de")[i], bevel=.02)
+        lathe(eased([(1e-5, 0), (.36, 0), (.2, .12), (.16, .4), (1e-5, .4)], .06, 4), (x, y - .6, .03), "milk")
+        prism(rounded(1.42, .72, .34), (x, y - .6, .42), .13, "oak", flat=True, bevel=.05)
+        with part(f"worker{i}", (x, y + .05, .04)):
+            robot((0, 0, 0), (SKY, OCHRE, FOREST)[i], k=.68)
+        with group((x, y - .64, .55)):
             product(i)
 
 
@@ -120,73 +112,73 @@ def product(kind: int) -> None:
         with part(f"piece{kind}{j}", (0, 0, 0)):
             if kind == 0:
                 if j == 0:
-                    box((0, .05, 0), (.5, .3, .04), "steel", bevel=.012)
+                    cylinder((0, .08, 0), .22, .06, "milk", bevel=.025)
                 elif j == 1:
-                    box((0, .1, .04), (.08, .05, .2), "steel", bevel=.01)
+                    tube([(0, .1, .04), (0, .1, .3)], .05, "milk", smooth=False)
                 elif j == 2:
-                    slab((0, .1, .5), .92, .64, .05, "graphite", r=.05, bevel=.012)
+                    slab((0, .12, .52), .98, .7, .1, "milk", r=.11, bevel=.035)
                 else:
-                    show("appweb", (0, .046, .5), .85, .57, r=.03, glow=.8)
+                    show("appweb", (0, .0185, .52), .86, .58, r=.07, glow=.8)
             elif kind == 1:
                 if j < 3:
-                    cylinder((0, 0, .02 + j * .23), .3, .2, (NAVY, SKY, OCHRE)[j], bevel=.03, rough=.3)
-                    ring((0, 0, .12 + j * .23), .303, .01, "steel", front=False)
+                    cylinder((0, 0, .01 + j * .24), .33, .225, (NAVY, SKY, OCHRE)[j], bevel=.08)
+                    if j == 1:
+                        face((0, -.345, .38), .55, .18, .5)
                 else:
-                    cylinder((0, 0, .71), .2, .04, "brass", bevel=.012)
+                    ball((0, 0, .79), .08, CORAL)
             elif j == 0:
-                box((0, .06, 0), (.44, .34, .05), "oak", bevel=.015)
+                cylinder((0, .06, 0), .24, .07, "milk", bevel=.03)
             elif j == 1:
-                slab((0, .1, .5), .46, .86, .06, "graphite", r=.08, bevel=.018)
+                slab((0, .12, .5), .52, .92, .11, TERRA, r=.13, bevel=.04)
             elif j == 2:
-                show("apptall", (0, .036, .5), .41, .8, r=.06, glow=.8)
+                show("apptall", (0, .0085, .5), .42, .8, r=.09, glow=.8)
             else:
-                slab((0, .032, .86), .12, .025, .006, INK, r=.012, bevel=0)
+                ball((0, .01, .96), .035, "milk")
+
+
+def scanner() -> None:
+    """The gate itself: everything goes through its mouth, and it looks closely."""
+    for y in (-.62, .82):
+        box((0, y, 0), (.66, .3, 1.3), "milk", bevel=.12)
+    soft((0, .1, 1.08), (.9, 1.86, .86), "milk", 4, 36)
+    with group((0, -.805, 1.5)):
+        face((0, -.005, .02), .78, .19, .2)
+    ball((0, .1, 2.0), .12, MINT, glow=1.2)
 
 
 def gate() -> None:
     """A belt from right to left, tests on the way, and his button at the end."""
-    box((.75, .1, .4), (4.2, .98, .12), "dark steel", bevel=.025)
-    box((.75, .1, .51), (4.1, .72, .025), "rubber", bevel=0)
-    for i in range(20):
-        box((-1.2 + i * .205, .1, .533), (.018, .7, .008), "#3d424d", bevel=0)
-    for y in (-.35, .55):
-        box((.75, y, .5), (4.2, .06, .09), "steel", bevel=.012)
-    for x in (-1.1, 2.6):
-        for y in (-.25, .45):
-            box((x, y, 0), (.09, .09, .42), "dark steel", bevel=.012)
-    with part("checker", (1.55, 1.05, 0)):
-        robot((0, 0, 0), NAVY, k=.8)
+    belt(4.5, .96, .54, .75)
+    with group((-.35, 0, 0)):
+        scanner()
+    with part("checker", (1.7, 1.12, 0)):
+        robot((0, 0, 0), NAVY, k=.84)
         with part("lens", (-.5, -.55, .9)):
-            ring((0, 0, .3), .27, .035, "brass")
-            disc((0, .012, .3), .25, .02, "glass")
-            cylinder((0, 0, -.28), .035, .32, "walnut", bevel=.01)
-    with group((.35, 1.05, 0)):
-        box((0, .05, 0), (.08, .08, 1.3), "brass", bevel=.012)
-        box((0, .05, 0), (.5, .4, .05), "graphite", bevel=.015)
-        slab((0, .05, 1.75), 1.12, 1, .06, "graphite", r=.06, bevel=.015)
-        show("tests", (0, -.013, 1.75), 1.04, .92, r=.03, glow=1, rough=.2)
-    for name, label in (("faulty", "labelbad"), ("good", "labelgood")):
-        with part(name, (2.4, .1, .53), loose=True):
-            box((0, 0, 0), (.62, .56, .5), "card", bevel=.015)
-            box((0, 0, .5), (.14, .565, .006), "#e4cda2", bevel=0)
-            box((0, -.281, .3), (.14, .004, .2), "#e4cda2", bevel=0)
-            show(label, (0, -.288, .2), .4, .3, rough=.8)
-    with group((-1.72, -.05, 0)):
-        soft((0, 0, 0), (.72, .62, .8), "graphite", 6, 22)
-        with group((0, 0, .78), tilt=14):
-            cylinder((0, 0, 0), .3, .07, "brass", bevel=.02)
-            with part("yes", (0, 0, .07)):
-                lathe(eased([(1e-5, 0), (.22, 0), (.22, .1), (1e-5, .13)], .05, 3), (0, 0, 0), "#3fae78", glow=.9, rough=.25)
-        show("approve", (0, -.316, .42), .5, .155, r=.03, rough=.35)
-    ring((-1.0, .1, .54), .36, .02, MINT, front=False, glow=1.5)
+            ring((0, 0, .3), .27, .06, OCHRE)
+            disc((0, .012, .3), .25, .03, "glass")
+            tube([(0, 0, .02), (0, 0, -.28)], .055, "walnut", smooth=False)
+    with group((.5, 1.15, 0)):
+        cylinder((0, .05, 0), .32, .08, "milk", bevel=.03)
+        tube([(0, .08, .05), (0, .08, 1.4)], .07, "milk", smooth=False)
+        slab((0, .08, 1.85), 1.2, 1.08, .14, "milk", r=.15, bevel=.05)
+        show("tests", (0, -.0615, 1.85), 1.04, .92, r=.1, glow=.9, rough=.2)
+    for name, label, colour in (("faulty", "labelbad", "#ffb3a3"), ("good", "labelgood", "#a8e6c0")):
+        with part(name, (2.4, .1, .54), loose=True):
+            box((0, 0, 0), (.64, .6, .54), colour, bevel=.11)
+            box((0, 0, .505), (.15, .5, .04), "milk", bevel=.015)
+            show(label, (0, -.3015, .25), .42, .32, r=.06, rough=.5)
+    with group((-1.95, -.1, 0)):
+        soft((0, 0, 0), (.95, .86, .84), TERRA, 3.4, 36)
+        cylinder((0, 0, .76), .35, .12, "milk", bevel=.045)
+        with part("yes", (0, 0, .86)):
+            lathe(eased([(1e-5, 0), (.27, 0), (.26, .13), (1e-5, .18)], .08, 5), (0, 0, 0), "#5fd6a0", glow=.9, rough=.2, sides=36)
+        show("approve", (0, -.4315, .44), .58, .18, r=.07, rough=.35)
 
 
 def scene() -> None:
-    plate("Workshop", "2", "walnut", "#84624a", tex="wood", rough=.5)
+    base("workshop")
     with part("brief", (-3.65, -2.75, TOP), turn=5):
         brief()
-    with part("me", (-1.05, -2.5, TOP), turn=-42):
-        person()
     with part("context", (-2.95, 2.55, TOP)):
         context()
     with part("crew", (2.9, 2.75, TOP)):
@@ -194,16 +186,14 @@ def scene() -> None:
     with part("gate", (2.75, -2.95, TOP)):
         gate()
     with part("extras", (0, 0, TOP)):
-        prism(rounded(5, 3.4, .1), (-3, -2.8, 0), .02, "#d9c6a5", flat=True, bevel=0, tex="linen", rough=.95)
-        prism(rounded(4.6, 3, .06), (-3, -2.8, .015), .012, "#4b5f86", flat=True, bevel=0, tex="linen", rough=.95)
-        plant((5.2, -4.9, 0), .85, 4, "low")
-        plant((-5.25, -.75, 0), 1.2, 11, "leafy")
-        plant((.35, 5.1, 0), 1.1, 2, "sharp", "#d9d3c6")
-        crate((4.9, -1.15, 0), (.95, .75, .6), 14)
-        for i, x in enumerate((4.72, 5.05)):
-            box((x, -1.15, .06), (.26, .5, .4 + .1 * i), ("card", TERRA)[i], bevel=.015)
-        stool((-.9, -.55, 0), .72)
-        mug((-.9, -.55, .73), TERRA)
-        crate((.55, -.9, 0), (.7, .5, .32), 24, "oak")
-
-
+        prism(rounded(5.2, 3.5, 1.3), (-3, -2.8, 0), .05, "#fff0dd", flat=True, bevel=.02, rough=.7)
+        prism(rounded(4.7, 3, 1.1), (-3, -2.8, .035), .03, "#fcd9a4", flat=True, bevel=.01, rough=.7)
+        cylinder((-2.95, 3.3, 0), 2.35, .05, "#fbcab8", bevel=.02)
+        plant((5.1, -4.95, 0), .9, 4, "low", TEAL)
+        plant((-5.25, -.7, 0), 1.2, 11, "leafy", "milk")
+        plant((.35, 5.1, 0), 1.1, 2, "sharp", OCHRE)
+        crate((4.95, -1.1, 0), (.95, .75, .5), 14)
+        for x, y, colour in ((4.75, -1.15, SKY), (5.1, -1.0, CORAL), (5.0, -1.25, PLUM)):
+            ball((x, y, .46), .19, colour)
+        stool((.3, -.95, 0), .74, SKY)
+        mug((.3, -.95, .76), TERRA)

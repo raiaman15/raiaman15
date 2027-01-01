@@ -1,22 +1,23 @@
 // The scroll film on the home page: an idea becomes a product, and every layer of the stack adds something to it.
-import { AdditiveBlending, Color, CustomToneMapping, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer } from 'three'
+import { Color, CustomToneMapping, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
 import { ACTS } from './acts/index.js'
-import { clamp, hop, mix, ramp, sin } from './ease.js'
+import { clamp, mix, ramp, sin } from './ease.js'
+import { ideaOf } from './idea.js'
 import { Layer } from './layer.js'
-import { surfaces } from './load.js'
 import { shared, studio, sun } from './look.js'
 import { evenly, wayThrough } from './path.js'
 import { acts, APART, DAY, finale, MAKER, NIGHT, OPENING, PRODUCTS, REST, SHOWN, SHUT, STOPS, top, total } from './plot.js'
 import { quality } from './quality.js'
 import { steps } from './steps.js'
+import { walk } from './walk.js'
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const film = $('#film'), stage = $('.stage', film), canvas = $('canvas', film), root = document.documentElement
 const coarse = matchMedia('(pointer: coarse)').matches, small = innerWidth <= 820
 const FOV = 24, LAST = STOPS.length - 1
-const PACE = .62, LONGEST = 2.7 // beats a second on the way to the next stop, and the most seconds that one way takes
+const SLOW = 1.9 // how much longer the way to the next stop takes when the film plays by itself
 const MANY = acts.length, FRONT = [2.7, 2.5, 2.7] // where a product stands while it is shown, from the middle of its plate
-const V = new Vector3(), TAIL = 40 // beads in the tail of the light, so close that they look like one stroke
+const V = new Vector3()
 
 /** No 3D here: the pictures and texts of the page tell the same story. */
 function flat() { root.classList.add('flat'); root.classList.remove('filming', 'ready'); document.body.classList.remove('night') }
@@ -60,7 +61,7 @@ function viewsFor(narrow) {
     { u: NIGHT + .45, all: [mx + .3, narrow ? 2.2 : 1.8, mz], size: narrow ? 9 : 11, turn: 52, tilt: 13 },
     ...acts.flatMap(a => a === top
       ? [{ u: a.enter + .35, i: a.i, at: [0, .9, 0], size: 25, turn: 38, tilt: 25 }, { u: a.start + .3, i: a.i, ...SHELF }, { u: a.end - .3, i: a.i, ...SHELF, turn: SHELF.turn + 8 }]
-      : [{ u: a.enter + .3, i: a.i, at: [0, .7, 0], size: 20, turn: a.i % 2 ? 47 : 41, tilt: 29 }, ...a.beats.flatMap((b, k) => [{ u: a.start + k + .6, i: a.i, ...b }, { u: a.start + k + REST + .03, i: a.i, ...b, turn: b.turn + 2 }])]),
+      : [{ u: a.enter + .3, i: a.i, at: [0, -.3, 0], size: 20.5, turn: a.i % 2 ? 47 : 41, tilt: 29 }, ...a.beats.flatMap((b, k) => [{ u: a.start + k + .6, i: a.i, ...b }, { u: a.start + k + REST + .03, i: a.i, ...b, turn: b.turn + 2 }])]),
     { u: finale + 1.2, all: [0, (MANY - 1) * APART / 2 + 1.2, 0], size: narrow ? 27 : 67, turn: 62, tilt: 21 },
     { u: finale + 2.9, ...together, all: [both.x, narrow ? .8 : 1.1, both.z], size: narrow ? 20 : 33, turn: 46, tilt: 19 },
     { u: total, ...together, all: [both.x, narrow ? .8 : 1.1, both.z], size: narrow ? 20 : 33, turn: 50, tilt: 19 },
@@ -79,33 +80,19 @@ function wayFor(narrow) {
 
 /* ---------------------------------------------------------------- the light */
 
-function sparkOf() {
-  const group = new Group()
-  const ball = new Mesh(new SphereGeometry(.11, 20, 14), new MeshBasicMaterial({ color: new Color(3, 2.1, .8) }))
-  const halo = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
-    transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uPower: { value: 1 } },
-    vertexShader: 'varying vec2 at; void main() { at = uv * 2. - 1.; gl_Position = projectionMatrix * (modelViewMatrix * vec4(0., 0., 0., 1.) + vec4(position.xy * 1.9, .3, 0.)); }',
-    fragmentShader: 'varying vec2 at; uniform float uPower; void main() { float d = length(at); gl_FragColor = vec4(1., .78, .36, pow(max(0., 1. - d), 2.6) * uPower); }',
-  }))
-  const tail = new InstancedMesh(new SphereGeometry(.1, 10, 8), new MeshBasicMaterial({ color: new Color(2.4, 1.5, .5) }), TAIL)
-  tail.frustumCulled = false
-  group.add(ball, halo)
-  return { group, tail, halo }
-}
-
-/** Where the idea is: in his hand, then with every thing it needs, layer by layer, and back in his hand. */
+/** Where the idea is: over the desk, then with every thing it needs, layer by layer, and back over the desk. */
 const stops = [
-  { u: NIGHT + .2, hand: true }, { u: OPENING - .3, hand: true },
+  { u: NIGHT + .2, home: true }, { u: OPENING - .3, home: true },
   ...acts.flatMap(a => [
     { u: a.enter + .4, i: a.i, at: [0, 3.4, 0] },
     ...(a.beats || []).flatMap((b, k) => [{ u: a.start + k + .24, i: a.i, at: b.spark }, { u: a.start + k + .92, i: a.i, at: b.roll || b.spark, roll: !!b.roll }]),
     ...(a === top ? [{ u: a.start, i: a.i, at: [0, 7.6, 0] }, { u: a.end, i: a.i, at: [0, 7.6, 0] }] : []),
   ]),
-  { u: finale + .9, i: MANY - 1, at: [0, 5, 0] }, { u: finale + 1.6, i: MANY - 1, at: [0, 5, 0] }, { u: finale + 2.7, hand: true, high: 5 },
+  { u: finale + .9, i: MANY - 1, at: [0, 5, 0] }, { u: finale + 1.6, i: MANY - 1, at: [0, 5, 0] }, { u: finale + 2.7, home: true, high: 5 },
 ]
 
-function sparkAt(u, heights, hand, out) {
-  const k = stops.findIndex(s => s.u > u), put = s => s.hand ? hand : [s.at[0], s.at[1] + heights[s.i], s.at[2]]
+function sparkAt(u, heights, home, out) {
+  const k = stops.findIndex(s => s.u > u), put = s => s.home ? home : [s.at[0], s.at[1] + heights[s.i], s.at[2]]
   if (k <= 0) return out.fromArray(put(stops.at(k < 0 ? -1 : 0)))
   const a = stops[k - 1], b = stops[k], t = ramp(a.u, b.u, u), p = put(a), q = put(b), far = Math.hypot(p[0] - q[0], p[2] - q[2])
   const high = b.roll ? 0 : b.high || Math.min(2.2, far * .28)
@@ -146,43 +133,45 @@ async function begin() {
   root.classList.add('filming')
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.toneMapping = CustomToneMapping
-  renderer.toneMappingExposure = 1.45
+  renderer.toneMappingExposure = .96
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
   renderer.shadowMap.autoUpdate = false
   renderer.setClearColor(0, 0)
-  const scene = new Scene(), camera = new PerspectiveCamera(FOV, 1, 1, 400), lamp = sun(small ? 1024 : 2048), spark = sparkOf()
+  const scene = new Scene(), camera = new PerspectiveCamera(FOV, 1, 1, 400), lamp = sun(small ? 1024 : 2048), idea = ideaOf()
   scene.environment = studio(renderer)
-  scene.add(lamp, lamp.target, spark.group, spark.tail)
+  scene.add(lamp, lamp.target, idea.group, idea.tail)
   canvas.addEventListener('webglcontextlost', flat)
 
-  const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy())
-  shared.uSurfaces.value = await surfaces(`${base}surfaces.webp?v=${version}`, sharp)
-  const layers = await Promise.all([...acts, MAKER].map(async a => {
-    const l = await Layer.open(base, a.name, version, a.beats ? a.beats.map(b => b.parts) : [a === top ? PRODUCTS.map(p => p.slug) : []], sharp)
-    l.act = ACTS[a.name]
-    scene.add(l.mesh)
-    return l
-  }))
-  const him = layers.at(-1), offered = new Set(PRODUCTS.map(p => p.slug))
-  const hidden = layers[top.i].parts.filter(p => p.up === 0 && !offered.has(p.name)).map(p => p.name) // switched off in data/projects.json
-  him.mesh.scale.setScalar(MAKER.scale)
-
-  let u = 0, to = 0, playing = false, W = 1, H = 1, last = performance.now(), clock = 0, at = 0, speed = 0, cap = PACE, calm = 0, inView = true, px = 0, py = 0, sx = 0, sy = 0, count = 0
-  const { heights, opens } = newState(), hand = [0, 0, 0], ways = [wayFor(false), wayFor(true)]
+  const layers = Array(MANY + 1).fill(null), offered = new Set(PRODUCTS.map(p => p.slug))
+  let closed = null, hidden = [], opened = false // `closed`: the bare plates, until their own models are here
+  let u = 0, playing = false, last = performance.now(), clock = 0, inView = true, px = 0, py = 0, sx = 0, sy = 0, count = 0
+  const { heights, opens } = newState(), home = [0, 0, 0], ways = [wayFor(false), wayFor(true)]
   const busy = v => v > top.start && v < top.end - .3 ? 1 : 0 // here the products move, not the camera
-  const even = ways.map(w => evenly(w, total, busy)), upright = () => W < H * .9, goal = () => even[+upright()].scrollAt(STOPS[to].u)
+  let W = stage.clientWidth, H = stage.clientHeight
+  const even = ways.map(w => evenly(w, total, busy)), upright = () => W < H * .9
   const say = $$('.say', film).map(el => ({ el, time: timeOf(el.dataset.at), at: el.dataset.at, card: el.classList.contains('card') }))
   const title = $('.title', film), end = $('.end', film), name = $('.floor', film), nav = $('.rail', film), rail = $$('button', nav), play = $('.play', film), back = $('.back', film), onward = $('.onward', film), uses = $$('.uses li', film)
 
-  const pace = quality(stage.clientWidth, stage.clientHeight, small)
+  /** The last stop whose plate is here. */
+  function limit() {
+    if (!opened) return 1
+    const gone = layers.findIndex((l, i) => i < MANY && !l)
+    return gone < 0 ? LAST : STOPS.findIndex(x => x.act === gone) - 1
+  }
+  const road = walk({ film, stage, limit, moved: () => setPlay(false), places: () => STOPS.map(x => even[+upright()].scrollAt(x.u)) })
+
+  const pace = quality(W, H, small)
+  let tall = upright()
   function size() {
     W = stage.clientWidth; H = stage.clientHeight
     renderer.setPixelRatio(pace.now.sharp); renderer.setSize(W, H, false)
     camera.aspect = W / H
     const [x, z] = MAKER.places[+upright()]
-    him.mesh.position.set(x, 0, z)
-    hand.splice(0, 3, x + 1.2, 4.1, z + .25)
+    layers[MANY]?.mesh.position.set(x, 0, z)
+    home.splice(0, 3, x + MAKER.idea[0], MAKER.idea[1], z + MAKER.idea[2])
+    if (upright() === tall) road.measure()
+    else { tall = upright(); road.fit(even[+tall].scrollAt(u)) }
   }
   new ResizeObserver(size).observe(stage); size()
 
@@ -190,58 +179,51 @@ async function begin() {
   function setPlay(v) {
     if (v === playing) return
     playing = v
-    if (v && to === LAST) jump(0)
     play.classList.toggle('on', v)
     play.setAttribute('aria-label', v ? 'Pause' : 'Play')
     $('.play-word', play).textContent = v ? 'Pause' : 'Play'
   }
-  /** Goes to a stop, on the way through everything in between. */
-  function go(stop) {
-    to = clamp(stop, 0, LAST)
-    cap = Math.max(PACE, Math.abs(goal() - at) / LONGEST)
-    calm = 0
-    back.disabled = to === 0; onward.disabled = to === LAST
-  }
-  /** Goes to a stop far away: the picture goes out for a moment and comes back just before it. */
-  function jump(stop) {
-    const from = at
-    go(stop)
-    if (Math.abs(goal() - from) < 2.6) return
-    canvas.classList.add('cut')
-    setTimeout(() => { at = clamp(goal() - .55 * Math.sign(goal() - from), 0, total); speed = 0; cap = PACE; canvas.classList.remove('cut') }, 180)
-  }
-  const passed = () => { const k = STOPS.findIndex(x => x.u >= u - .01); return k < 0 ? LAST : k }
-  const by = n => { setPlay(false); go(clamp(to + n, passed() - 3, passed() + 3)) }
-  steps(stage, { last: LAST, at: () => to, rested: () => calm * 1000, step: by, jump: k => { setPlay(false); jump(k) } })
-  play.addEventListener('click', () => setPlay(!playing))
+  const jump = k => { setPlay(false); road.go(k) }, by = n => jump(clamp(road.stop + n, 0, LAST))
+  steps(road, LAST, by)
+  play.addEventListener('click', () => {
+    setPlay(!playing)
+    if (playing) road.go(road.stop === LAST ? 0 : Math.max(1, road.stop), SLOW)
+  })
   back.addEventListener('click', () => by(-1)); onward.addEventListener('click', () => by(1))
   const read = () => {
-    const past = scrollY > stage.offsetHeight - 80
-    inView = scrollY < stage.offsetHeight * .85
+    const below = film.getBoundingClientRect().bottom, past = below < 80
+    inView = below > H * .15
     document.body.classList.toggle('past', past)
     if (past) { document.body.classList.remove('night'); setPlay(false) }
   }
   addEventListener('scroll', read, { passive: true }); read()
   if (!coarse) addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5 }, { passive: true })
-  rail.forEach((b, i) => b.addEventListener('click', () => { setPlay(false); jump(STOPS.findIndex(x => x.act === i)) }))
+  rail.forEach((b, i) => b.addEventListener('click', () => jump(STOPS.findIndex(x => x.act === i))))
   const within = (time, v) => v > time[0] && v < time[1]
   film.addEventListener('focusin', e => {
     const s = say.find(x => x.el.contains(e.target))
-    if (s && e.target.matches(':focus-visible')) { setPlay(false); jump(STOPS.findIndex(x => within(s.time, x.u))) }
+    if (s && e.target.matches(':focus-visible')) jump(STOPS.findIndex(x => within(s.time, x.u)))
   })
   /** How long a stop stays when the film plays by itself, by the length of its words. */
-  const toRead = () => { const s = say.find(x => within(x.time, STOPS[to].u)); return 1.8 + (s ? s.el.textContent.trim().length : 60) / 42 }
+  const toRead = () => { const s = say.find(x => within(x.time, STOPS[road.stop].u)); return 1.8 + (s ? s.el.textContent.trim().length : 60) / 42 }
+  /** The next stop, when this one was up long enough. */
+  function playOn(now) {
+    if (!playing || road.rested(now) < toRead() * 1000) return
+    if (road.stop === LAST) setPlay(false)
+    else if (road.stop < limit()) road.go(road.stop + 1, SLOW)
+  }
 
   /* ---- one picture */
   const turnsAt = () => PRODUCTS.map((p, k) => ({ ...p, t: u >= finale ? 0 : clamp((u - top.start) / SHOWN - k) }))
 
   function act(i, shown) {
     const l = layers[i], a = acts[i]
+    if (!l) return
     if (i === MANY) {
       const early = u < OPENING + 1, up = early ? 1 - ramp(OPENING - .1, OPENING + .25, u) : ramp(finale + 1.5, finale + 2.1, u)
       l.mesh.visible = up > 0
       if (!up) return
-      l.rest()
+      l.rest(clock)
       l.act(l, [early ? ramp(NIGHT - .2, NIGHT + .4, u) : 0, early ? 0 : ramp(finale + 2.2, finale + 3.2, u)], clock)
       l.opens = [up, 0, 0, 0]
       l.mesh.scale.setScalar(MAKER.scale * up)
@@ -251,7 +233,7 @@ async function begin() {
     l.mesh.visible = opens[i][0] >= 0
     if (!l.mesh.visible) return
     l.opens = opens[i].map(o => Math.max(0, o))
-    l.rest()
+    l.rest(clock)
     let slide = 0, dim = 0
     if (!l.shut) {
       if (a === top) {
@@ -270,6 +252,15 @@ async function begin() {
     l.parts[0].now.fade = Math.max(l.parts[0].now.fade, dim)
     l.mesh.position.set(slide, heights[i], slide)
     l.update()
+  }
+
+  /** Plates whose models are not here yet show without their things. */
+  function bare() {
+    for (const a of acts) if (a !== top) {
+      const at = closed.byName.get(a.name).at
+      closed.set(a.name, { x: -at.x, y: heights[a.i], s: layers[a.i] || opens[a.i][0] < 0 ? .0001 : 1 })
+    }
+    closed.update()
   }
 
   function words(shown) {
@@ -313,25 +304,13 @@ async function begin() {
     camera.updateProjectionMatrix(); camera.updateMatrixWorld()
   }
 
-  const m = new Matrix4()
-  function light(v, mood) {
-    // The idea and its tail.
+  function light(v, mood, dt) {
     const lit = ramp(NIGHT + .1, NIGHT + .35, u) * (1 - ramp(top.start, top.start + .2, u) * (1 - ramp(finale + 1.7, finale + 2, u)))
-    sparkAt(u, heights, hand, spark.group.position)
-    spark.group.position.y += .06 * sin(clock * 3)
-    spark.group.visible = spark.tail.visible = lit > .01
-    spark.group.scale.setScalar(Math.max(.001, lit) * clamp(v.size / 9, .8, 2.6))
-    spark.halo.material.uniforms.uPower.value = lit * (mood.dark ? .9 : .42)
-    shared.uSpark.value.set(spark.group.position.x, spark.group.position.y, spark.group.position.z, lit * (mood.dark ? 1.3 : .5))
-    for (let i = 0; i < TAIL; i++) {
-      sparkAt(u - (i + 1) * .0032, heights, hand, V)
-      const s = Math.max(.001, lit * (1 - (i + 1) / (TAIL + 1)) ** 1.6) * spark.group.scale.x
-      spark.tail.setMatrixAt(i, m.makeScale(s, s, s).setPosition(V.x, V.y, V.z))
-    }
-    spark.tail.instanceMatrix.needsUpdate = true
+    idea.update({ lit, size: clamp(v.size / 8.4, .9, 2.8), glow: mood.dark ? .8 : .3, day: mood.dark ? .4 : 1, clock, dt, camera, way: (back, out) => sparkAt(u - back, heights, home, out) })
+    shared.uSpark.value.set(...idea.group.position, lit * (mood.dark ? .8 : .22))
   }
 
-  function draw() {
+  function draw(dt = 0) {
     stackAt(u, heights, opens)
     const mood = moodAt(u), v = ways[+upright()](u)
     shared.uSky.value.copy(mood.sky).multiplyScalar(mood.soft); shared.uGlow.value = mood.glow; shared.uBack.value.copy(mood.back[0])
@@ -341,9 +320,10 @@ async function begin() {
     const shown = u > top.start && u < finale ? turnsAt().find(t => t.t > .02 && t.t < .98) : null
     look(v, asideAt(u))
     layers.forEach((_, i) => act(i, shown))
+    if (closed) bare()
     const wide = u < OPENING - .4 || u > finale
     lamp.aim(wide ? 0 : v.x * .5, wide ? clamp(v.y, 3, 20) : v.y * .9, wide ? 3 : v.z * .5, wide ? 24 : 12.5)
-    light(v, mood)
+    light(v, mood, dt)
     words(shown)
     renderer.shadowMap.needsUpdate = count++ % pace.now.shadow === 0
     renderer.render(scene, camera)
@@ -354,15 +334,15 @@ async function begin() {
     const dt = Math.min(.25, (now - last) / 1000); last = now
     if (!inView || document.hidden || root.classList.contains('flat')) return
     clock += dt
+    const at = road.step(opened ? dt : 0, now)
+    root.classList.toggle('waiting', !opened && road.stop > 0)
+    if (!opened) return
     if (pace.saw(dt)) size()
-    // It goes to its stop with a soft start and a soft end, never faster than `cap`, and rests there.
-    const away = goal() - at, wanted = clamp(away * 2, -cap, cap)
-    speed += (wanted - speed) * (1 - Math.exp(-8 * dt)); at = clamp(at + speed * dt, 0, total)
-    calm = Math.abs(away) < .02 ? calm + dt : 0
-    if (playing && calm > toRead()) { if (to === LAST) setPlay(false); else go(to + 1) }
+    playOn(now)
+    back.disabled = road.stop === 0; onward.disabled = road.stop === LAST
     u = even[+upright()].beatAt(at)
     sx += (px - sx) * Math.min(1, dt * 3); sy += (py - sy) * Math.min(1, dt * 3)
-    draw()
+    draw(dt)
   }
 
   /** One plate alone with everything on it finished, for film/pictures.cjs. */
@@ -370,17 +350,36 @@ async function begin() {
     u = finale + 1.25; clock = 2; inView = true
     draw()
     layers.forEach((l, i) => { l.mesh.visible = i === k })
-    spark.group.visible = spark.tail.visible = false
+    idea.group.visible = idea.tail.visible = false
     look({ x: 0, y: heights[k] + 1.5, z: 0, size: 17.4, turn: 38, tilt: 27 })
     lamp.aim(0, heights[k] + 1.5, 0, 11)
     renderer.shadowMap.needsUpdate = true
     renderer.render(scene, camera)
   }
 
-  window.stackFilm = { still, at(v, seconds = 2) { u = v; at = even[+upright()].scrollAt(v); speed = 0; clock = seconds; inView = true; draw() }, total, acts, finale, stops: STOPS, renderer, layers, now: () => ({ u, to, at, calm, playing }), go, freeze() { inView = false } }
-  draw()
-  root.classList.add('ready')
+  /* ---- the models: first what the opening shows, then plate by plate while the film already runs */
+  const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+  async function bring(i, a) {
+    const l = await Layer.open(base, a.name, version, a.beats ? a.beats.map(b => b.parts) : [a === top ? PRODUCTS.map(p => p.slug) : []], sharp)
+    l.act = ACTS[a.name]
+    scene.add(l.mesh)
+    return layers[i] = l
+  }
   requestAnimationFrame(tick)
+  const [floor] = await Promise.all([Layer.open(base, 'plates', version, [], sharp, true), bring(top.i, top), bring(MANY, MAKER)])
+  closed = floor; closed.opens = [1, 1, 1, 1]
+  scene.add(closed.mesh)
+  hidden = layers[top.i].parts.filter(p => p.up === 0 && !offered.has(p.name)).map(p => p.name) // switched off in data/projects.json
+  layers[MANY].mesh.scale.setScalar(MAKER.scale)
+  size(); draw()
+  opened = true; last = performance.now()
+  root.classList.add('ready')
+  window.stackFilm = {
+    still, total, acts, finale, stops: STOPS, renderer, layers, road, ready: false, at(v, seconds = 2) { u = v; road.set(even[+upright()].scrollAt(v)); clock = seconds; inView = true; draw() },
+    now: () => ({ u, stop: road.stop, playing, ...road.log() }), go: k => road.go(k), freeze() { inView = false },
+  }
+  for (const a of acts) if (a !== top) await bring(a.i, a)
+  scene.remove(closed.mesh); closed = null
   window.stackFilm.ready = true
 }
 

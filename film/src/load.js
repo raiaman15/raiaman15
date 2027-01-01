@@ -1,5 +1,5 @@
 // Reads the files that art/export.py writes: one mesh per layer, whose vertices know their part.
-import { BufferAttribute, BufferGeometry, DataArrayTexture, ImageBitmapLoader, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
+import { BufferAttribute, BufferGeometry, LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace, TextureLoader } from 'three'
 
 /** Columns of differences, low bytes first, back to numbers. */
 function columns(bytes, start, count, wide, size, into, places) {
@@ -69,20 +69,5 @@ export async function prints(url, sharp) {
   map.colorSpace = SRGBColorSpace
   map.minFilter = LinearMipmapLinearFilter
   map.anisotropy = sharp
-  return map
-}
-
-/** Wood, linen, stone and so on, one below the other in a single picture. */
-export async function surfaces(url, sharp) {
-  const image = await new ImageBitmapLoader().setOptions({ colorSpaceConversion: 'none' }).loadAsync(url), side = image.width, many = image.height / side
-  const paper = Object.assign(document.createElement('canvas'), { width: side, height: image.height }), pen = paper.getContext('2d', { willReadFrequently: true })
-  pen.drawImage(image, 0, 0)
-  const map = new DataArrayTexture(new Uint8Array(pen.getImageData(0, 0, side, image.height).data.buffer), side, side, many)
-  map.wrapS = map.wrapT = RepeatWrapping
-  map.magFilter = LinearFilter
-  map.minFilter = LinearMipmapLinearFilter
-  map.generateMipmaps = true
-  map.anisotropy = sharp
-  map.needsUpdate = true
   return map
 }

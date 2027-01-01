@@ -1,46 +1,45 @@
-"""The maker's own plate next to the stack: where the idea starts, and where he stands at the end."""
+"""The desk next to the stack: here the idea starts, and here it comes back at the end."""
 from __future__ import annotations
 
-from art.kit import MINT, SKY, TERRA, box, cylinder, group, part, prism, rounded, tube
-from art.person import person
+from art.kit import FOREST, NAVY, OCHRE, SKY, TERRA, box, cylinder, group, part, prism, rounded, tube
 from art.things import TOP, books, lamp, laptop, monitor, mug, plant, robot, stool
 
 
 def desk() -> None:
-    """A wide walnut desk with everything one person needs."""
-    box((0, 0, 2.05), (6.6, 2.6, .16), "walnut", bevel=.04)
-    for x in (-2.9, 2.9):
-        for y in (-1.05, 1.05):
-            tube([(x * .96, y, 2.05), (x, y * 1.05, 0)], .08, "graphite", smooth=False)
-    box((2.1, .1, 1.35), (1.7, 2, .7), "oak", bevel=.03)
-    for z in (1.42, 1.74):
-        box((2.1, -.92, z), (1.6, .04, .28), "ash", bevel=.012)
-        cylinder((2.1, -.96, z + .14), .035, .06, "brass", bevel=0).rotation_euler = (1.5708, 0, 0)
-    with group((-.5, .35, 2.21), scale=1.75):
-        monitor("work", 1.95, 1.2)
-    with group((-2.55, -.1, 2.21), turn=24, scale=1.2):
+    """A wide round desk with everything one person needs."""
+    prism(rounded(6.6, 2.6, .6), (0, 0, 1.95), .26, "oak", flat=True, bevel=.1)
+    for x in (-2.7, 2.7):
+        for y in (-.85, .85):
+            tube([(x * .98, y, 2.0), (x * 1.04, y * 1.05, .14)], .14, "walnut", smooth=False)
+    box((2, .1, .95), (1.5, 1.9, 1.05), "milk", bevel=.16)
+    for z in (1.04, 1.49):
+        box((2, -.85, z), (1.24, .12, .38), "cloth", bevel=.055)
+        cylinder((2, -.9, z + .19), .07, .1, "brass").rotation_euler = (1.5708, 0, 0)
+    with group((-.35, .35, 2.2), scale=1.7):
+        monitor("work", 2.0, 1.25)
+    with group((-2.5, -.15, 2.2), turn=24, scale=1.2):
         laptop("agents", 1.35)
-    box((-.5, -.75, 2.21), (1.6, .5, .05), "shell", bevel=.015)
-    prism(rounded(.26, .4, .12), (.75, -.75, 2.21), .1, "gloss", flat=True, bevel=.04)
-    mug((1.35, -.6, 2.21), TERRA)
-    books((2.35, .35, 2.21), [("spine0", "#2f4a72", .2), ("spine1", "#a5492f", .16), ("spine2", "#2f6650", .18)], 8, 1.2, .85)
-    lamp((2.9, .8, 2.21), turn=58, k=1.3)
+    prism(rounded(1.7, .52, .16), (-.3, -.8, 2.2), .09, "milk", flat=True, bevel=.04)
+    for i in range(3):
+        for k in range(9):
+            prism(rounded(.15, .12, .04, 2), (-1.0 + k * .175, -.64 - i * .155, 2.28), .035, (SKY, "gloss")[(k + i) % 5 > 0], flat=True, bevel=.014)
+    mug((1.15, -.7, 2.2), TERRA)
+    books((2.15, .35, 2.2), [("spine0", NAVY, .2), ("spine1", TERRA, .17), ("spine2", FOREST, .19)], 8, 1.2, .85)
+    lamp((2.95, .75, 2.2), turn=58, k=1.15)
 
 
 def scene() -> None:
-    box((0, 0, 0), (12, 12, .5), "oak", bevel=.09)
-    prism(rounded(11.7, 11.7, .22), (0, 0, .46), .1, "brass", flat=True, bevel=.02)
-    prism(rounded(11.5, 11.5, .16), (0, 0, .46), TOP - .46, "ash", flat=True, bevel=.025)
-    prism(rounded(8.6, 7, .1), (.3, -.5, TOP), .05, "#33466e", flat=True, bevel=0, tex="linen", rough=.95)
-    prism(rounded(8.1, 6.5, .06), (.3, -.5, TOP + .045), .02, "#e2d6bf", flat=True, bevel=0, tex="linen", rough=.95)
-    with part("me", (1.25, -2, TOP + .07), turn=30, scale=2.05):
-        person()
-    with group((-1.2, 2.3, TOP + .06), turn=8):
+    prism(rounded(12, 12, .9), (0, 0, 0), .5, "oak", flat=True, bevel=.14)
+    prism(rounded(11.7, 11.7, .8), (0, 0, .46), .1, "brass", flat=True, bevel=.03)
+    prism(rounded(11.5, 11.5, .74), (0, 0, .46), TOP - .46, "#fdeecf", flat=True, bevel=.04)
+    prism(rounded(9, 7.2, 2.4), (.2, -.6, TOP), .07, "#bcd6fa", flat=True, bevel=.03, rough=.7)
+    prism(rounded(8.1, 6.3, 2), (.2, -.6, TOP + .05), .035, "#dbe9fd", flat=True, bevel=.012, rough=.7)
+    with group((0, 2.2, TOP + .04), turn=8):
         desk()
-    stool((-2.2, -.35, TOP + .06), 1.45)
-    for i, (x, y, turn, colour, k) in enumerate(((4.2, .9, 24, TERRA, 1.75), (-3.9, -2.6, 48, SKY, 1.55))):
-        with part(f"aide{i}", (x, y, TOP + .06)):
-            robot((0, 0, 0), colour, turn=turn, k=k, eyes=MINT)
-    plant((4.9, 4.2, TOP), 2.6, 4, "leafy")
-    plant((-4.9, 4.7, TOP), 2.2, 6, "sharp", "#d9d3c6")
-    plant((4.7, -4.6, TOP), 1.5, 9, "low", "#33466e")
+    stool((-.6, -.3, TOP + .08), 1.5, OCHRE)
+    for i, (x, y, turn, colour, k) in enumerate(((3.5, -1.7, 32, TERRA, 1.75), (-2.9, -2.5, 44, SKY, 1.55))):
+        with part(f"aide{i}", (x, y, TOP + .08)):
+            robot((0, 0, 0), colour, turn=turn, k=k)
+    plant((4.7, 4.4, TOP), 2.5, 4, "leafy")
+    plant((-4.8, 4.6, TOP), 2.2, 6, "sharp", "milk")
+    plant((4.7, -4.7, TOP), 1.5, 9, "low", SKY)

@@ -1,5 +1,5 @@
 import { clamp, hop, mix, PI, ramp, sin, spring } from '../ease.js'
-import { person, robot, there } from './figures.js'
+import { robot, there } from './figures.js'
 
 const SEATS = [[-2.05, 1.2], [-.15, 2.6], [1.75, 1.6]] // from the column to each helper
 
@@ -10,10 +10,8 @@ export function workshop(L, [brief, context, crew, gate], s) {
   L.set('brief/roll', { x: 2.84 * out, rz: -22 * out, s: mix(1, .6, out) })
   for (let i = 0; i < 3; i++) L.set(`brief/note${i}`, { s: there(spring(.52 + i * .13, .66 + i * .13, brief)), y: .3 * hop(.5 + i * .13, .68 + i * .13, brief) })
   L.set('brief/pencil', { x: -.6 + .9 * brief + .22 * sin(brief * 46) * busy, z: .2 - .55 * brief + .16 * sin(brief * 31) * busy, y: .02 + .02 * sin(s * 2), rx: .1 * sin(brief * 46) * busy })
-  // He bends over the table, and later turns to the button.
-  const went = ramp(.55, .95, crew), press = hop(.72, .84, gate)
-  L.set('me', { ry: 1.55 * went, x: .22 * went })
-  person(L, 'me', s, { down: .2 * (1 - went) + .1 * press, look: -.15 * (1 - went) + .1 * went, lift: .2 * (1 - went) + .03 * sin(brief * 40) * busy + .24 * ramp(.56, .7, gate) - .07 * press, left: .1 })
+  robot(L, 'brief/reader', s, 4, .25 * sin(brief * 9) * busy, .5 * busy)
+  const press = hop(.72, .84, gate)
 
   // One column of facts, and the same page for every agent.
   L.set('context/core', { ry: s * .3 + 3 * context })
@@ -44,7 +42,7 @@ export function workshop(L, [brief, context, crew, gate], s) {
   checked(L, gate, s, press)
 }
 
-/** A faulty box goes back. A good one waits for his yes, and then it rises to the next layer. */
+/** A faulty box goes back. A good one waits for the yes, and then it rises to the next layer. */
 function checked(L, t, s, press) {
   const back = ramp(.3, .48, t), rise = ramp(.8, 1, t)
   L.set('gate/faulty', { x: -1.25 * ramp(0, .14, t) + 1.5 * back, y: 1.1 * hop(.3, .48, t) - .2 * back, rz: -2 * back, z: .5 * back, s: t > 0 && back < 1 ? 1 - .45 * back : .001 })
