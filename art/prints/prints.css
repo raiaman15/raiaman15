@@ -1,0 +1,18 @@
+/* Screens, signs and papers of the film. One pixel here is one pixel in the picture. */
+@font-face { font-family: "Mona Sans"; src: url("../../assets/fonts/mona-sans-latin.woff2"); font-weight: 200 900; font-stretch: 75% 125%; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #888; font: 500 18px/1.3 "Mona Sans"; color: #36406f; padding: 10px; }
+[data-print] { position: relative; overflow: hidden; margin-bottom: 12px; background: #f7f3ea; width: var(--w); height: var(--h); }
+.brass { background: #fbd688; color: #6b4a17; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.dark { background: #414e92; color: #e8edf6; }
+.row { display: flex; align-items: center; gap: 10px; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.pad { padding: 18px; }
+.bar { height: 10px; border-radius: 5px; background: currentColor; }
+.line { height: 9px; border-radius: 5px; background: #d9dcee; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: currentColor; flex: none; }
+.chip { padding: 5px 12px; border-radius: 20px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.box { border-radius: 10px; background: #fff; }
+.mono { font-family: "DejaVu Sans Mono", monospace; }
+svg { display: block; }
+.center { display: grid; place-items: center; text-align: center; }

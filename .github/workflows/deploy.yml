@@ -31,6 +31,8 @@ jobs:
         run: pytest -v
       - name: Build site
         run: python -m scripts.build
+      - name: Print the resume to a one-page PDF
+        run: python -m scripts.resume_pdf
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

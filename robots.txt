@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://raiaman15.github.io/sitemap.xml
+Sitemap: https://raiaman15.github.io/raiaman15/sitemap.xml

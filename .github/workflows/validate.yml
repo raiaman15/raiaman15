@@ -23,6 +23,8 @@ jobs:
         run: pytest -v
       - name: Build site (smoke)
         run: python -m scripts.build
+      - name: Print the resume to a one-page PDF
+        run: python -m scripts.resume_pdf
       - name: HTML5 validity check
         run: |
           html5validator index.html resume.html 404.html --ignore "Section lacks heading"

@@ -1,15 +1,63 @@
-# raiaman15 — Personal Portfolio
+# Aman Rai
 
-> Aman Rai. Staff ML Engineer & Senior Python Developer. 7+ years across Backend, Data Engineering, and ML.
+> Staff Machine Learning Engineer at Acquia, in Noida, India. Builds AI products end to end, alone: sets the requirements, chooses the design, directs a crew of AI agents that write the code, and approves every release. In software since 2015, first as a freelancer, then data science and machine learning, at a product company, a large services firm, startups and a non-profit.
 
-## Primary URLs
-- Portfolio: https://raiaman15.github.io/
-- Resume page: https://raiaman15.github.io/resume.html
-- Resume data (machine-readable JSON): https://raiaman15.github.io/data/resume.json
-- Projects data: https://raiaman15.github.io/data/projects.json
-- Writing/publications data: https://raiaman15.github.io/data/writing.json
+## How Aman builds AI products, layer by layer
 
-## Social
-- LinkedIn: https://linkedin.com/in/raiaman15
-- GitHub: https://github.com/raiaman15
-- ResearchGate: https://researchgate.net/profile/Aman_Rai10
+### Foundations: What I know, and keep learning
+- Software engineering since 2015. (Freelance, Infosys, Prescinto, MontBit, Oostelijke Onderneming, Acquia) I started as a freelancer, with websites and web apps for small companies and startups. Then came Fortune 500 clients at Infosys, clean energy, e-learning and data companies. Today I work on a software product at Acquia.
+- Data science and machine learning. (M.Sc. with Distinction, now Staff Machine Learning Engineer) First a PG Diploma from IIIT Bangalore, then the M.Sc. from Liverpool John Moores University, and machine learning in my daily work since.
+- New tools, tested before I trust them. (I compared 23 data tools on 51 features before building my own) I read, try a tool on a real task and keep only what holds up. Each choice is written down with its reason.
+
+### Workshop: How I build with AI
+- Every product starts with a clear brief. (I set the requirements and choose the design) Who it is for, what it must do and what it must never do are settled before an agent writes any code.
+- Every agent works from the same facts. (ContextHub, one shared context for coding agents) The goal, the rules, a map of the code and past decisions live in one place, so no agent starts from zero.
+- Claude plans. A crew of agents builds side by side. (My Claude Code plugins: 3 plugins, 10 skills) Claude splits the work and reviews it. Codex workers write the code, each in its own copy of the project.
+- Faults go back. Nothing ships without my yes. (Automated tests, then my own approval) Tests check every change. A fault goes back to the agent that made it. The last step is always mine.
+
+### Intelligence: It thinks
+- A language model turns plain words into data. (Acquia: Built AI agents that automate data pipeline work, cutting development time from 3 days to a few hours.) Here a sentence becomes a form that software can check, store and act on.
+- Search finds what fits by meaning. (NGO help platform, each need matched to verified NGOs) Needs and organisations become points in space, and those that mean the same lie close together. One model call then picks the best fit.
+- Some models run on your own computer. (PicArtist picks the best photos and cuts people out) Its vision models sort a folder, choose the best shots and lay out a print book, all on the Mac itself.
+
+### Data and tools: It knows things and can act
+- Pipelines turn mixed sources into clean data. (MyFoodCraving, 42 jobs behind 1,326 recipes) Dagster runs the jobs, with 27 schedules and 8 sensors that start them at the right moment.
+- Every table has its own lock. (MyFoodCraving, access rules on all 63 tables) The rules sit in Postgres itself and decide, row by row, who may read or change what.
+- AI assistants plug in and use the app. (EaseMyLease, 46 MCP tools for ChatGPT, Claude and Gemini) People search for a home or make a listing from the chat they already use. Sign-in follows OAuth 2.1, and a final yes is always given by hand.
+- It signs people in, takes a payment and sends a message. (NGO help platform and EaseMyLease) OAuth for sign-in, UPI for payments, and a message that says what happened. A step that binds someone waits for that person.
+
+### Interface: People use it
+- Web apps, from the first screen to the last. (EaseMyLease, homes for rent straight from their owners) The page in the picture is the real one. It works on a laptop and on a phone, and it is live.
+- A whole home in 3D. (My 3D smart home, with 80 device concepts) Every room and device is drawn from code, with Blender and three.js. So is everything you see on this page.
+- One codebase, five phone apps. (EaseMyDisease, for owner, reception, doctor, nurse and patient) Each person sees only what their work needs. All five apps come from one Flutter codebase.
+- Shared parts keep every screen alike. (EaseMyDisease, 117 parts in one design system) Buttons, forms and colours are made once. A change in one place reaches all five apps.
+
+### Live: It runs, and recovers
+- Every version passes the same gate. (Acquia, release pipelines the team works on) Each version is built, tested and released in the same way. This site has such a gate too.
+- Private data stays private. (Permission checks and audits in my products) My products check who may see what before they answer. I published a paper on web security in 2019.
+- When one server fails, another takes over. (Acquia, machine learning infrastructure built to recover fast) I build for the day when something breaks. My own recipe product is backed up every night.
+
+## Finished products
+- EaseMyLease: Shipped a home rental web app that people can also run from ChatGPT, Claude or Gemini: 46 MCP tools, OAuth 2.1 sign-in, and binding steps kept for a person.
+- 3D smart home: Built a website in which people walk through a home in 3D and meet 80 device concepts, drawn from code.
+- MyFoodCraving: Built a recipe product with apps for eaters and home chefs: 42 Dagster jobs keep 1,326 recipes in order, on Postgres with row-level security on all 63 tables.
+- PicArtist: Built a Mac app that picks the best photos, cuts people out and lays out a print book, with vision models that run on the computer itself.
+- EaseMyDisease: Built five clinic apps from one Flutter codebase, for owner, reception, doctor, nurse and patient, on one design system of 117 parts.
+- NGO help platform: Built a platform that matches each need to verified NGOs with embeddings and one model call, and takes donations by UPI.
+- Temporal data framework: Built a data framework on top of Temporal, with assets, partitions, backfills, checks and a data UI, after comparing 23 data tools on 51 features.
+- ContextHub: Built one living context that gives every coding agent the same facts about a project.
+- Claude Code plugins: Published plugins in which Claude plans and reviews while Codex workers write code.
+
+## Pages
+- [Portfolio](https://raiaman15.github.io/raiaman15/)
+- [Resume](https://raiaman15.github.io/raiaman15/resume.html)
+- [Resume as PDF](https://raiaman15.github.io/raiaman15/aman-rai-resume.pdf)
+- [Resume as JSON](https://raiaman15.github.io/raiaman15/data/resume.json)
+- [Projects as JSON](https://raiaman15.github.io/raiaman15/data/projects.json)
+- [Layers as JSON](https://raiaman15.github.io/raiaman15/data/layers.json)
+- [Publications as JSON](https://raiaman15.github.io/raiaman15/data/writing.json)
+
+## Elsewhere
+- [LinkedIn](https://linkedin.com/in/raiaman15)
+- [GitHub](https://github.com/raiaman15)
+- [ResearchGate](https://researchgate.net/profile/Aman_Rai10)

@@ -1,248 +1,88 @@
 {% extends "base.html.jinja" %}
+{% block title %}{{ resume.name }}, resume{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="assets/css/resume.min.css">
+{% endblock %}
+
+{# One small plate per layer, coloured where the role or skill belongs to it. #}
+{% macro chips(ids) %}
+<span class="chips" aria-hidden="true">{% for layer in layers %}<span{% if layer.id in ids %} style="background: {{ layer.colour }}"{% endif %}></span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro line(role) %}
+<p><strong>{{ role.short }},</strong> {{ role.start | month }} to {{ role.end | month }}. {{ (role.resume_bullets if role.resume_bullets is defined else role.bullets) | join(' ') }}</p>
+{% endmacro %}
 
 {% block content %}
+<div class="actions">
+  <a class="button" href="{{ pdf_name }}" download>Download PDF</a>
+  <a href="data/resume.json">Same resume as JSON</a>
+</div>
 
-<article class="resume-page resume-print container">
-
-  <header class="resume-hero">
-    <div class="eyebrow">/ resume <span class="dot">●</span> updated {{ build_year }}</div>
-    <h1>{{ resume.name }}, <em>{{ resume.tagline.split(' & ')[0] | lower }}.</em></h1>
-    <div class="subtitle">{{ resume.tagline }}</div>
-
-    <div class="contact">
-      <span>{{ resume.contact.location }}</span>
-      <span class="sep">·</span>
+<article class="sheet">
+  <header>
+    <h1>{{ resume.name }}</h1>
+    <address>
       <a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a>
-      {% if resume.contact.phone %}
-      <span class="sep">·</span>
-      <span>{{ resume.contact.phone }}</span>
-      {% endif %}
-    </div>
-    <div class="contact">
-      {% for link in resume.contact.links %}
-      <a href="{{ link.url }}" target="_blank" rel="noopener" data-print-url="{{ link.url | replace('https://', '') | replace('http://', '') | replace('www.', '') }}"><span class="link-label">{{ link.label }}</span></a>
-      {% if not loop.last %}<span class="sep">·</span>{% endif %}
-      {% endfor %}
-    </div>
+      {% if resume.contact.phone is defined %}<span>{{ resume.contact.phone }}</span>{% endif %}
 
-    <div class="actions print-hide">
-      <button class="magnet" type="button" onclick="window.print()">Download PDF <span class="arrow">↓</span></button>
-      <a class="magnet outline" href="data/resume.json">resume.json <span class="arrow">↗</span></a>
-    </div>
+      <span>{{ resume.contact.location }}</span>
+      {% for link in resume.contact.links[:2] %}
+      <a href="{{ link.url }}">{{ link.url | replace('https://', '') }}</a>
+      {% endfor %}
+      <a href="{{ site_url }}">{{ site_url | replace('https://', '') }}</a>
+    </address>
   </header>
 
-  <!-- Bento: summary + current role -->
-  <div class="resume-bento">
-    <div class="bento-card summary-card">
-      <div class="eyebrow">/ summary</div>
-      <p>{{ resume.summary }}</p>
-    </div>
-    <div class="bento-card now-card">
-      <div class="eyebrow">/ currently</div>
-      <div class="role">{{ resume.experience[0].title }}</div>
-      <div class="company">@ {{ resume.experience[0].company }}</div>
-      <div class="dates">{{ resume.experience[0].start }} → present · {{ resume.experience[0].location }}</div>
-    </div>
-  </div>
+  <p><strong>{{ resume.tagline }}.</strong> {{ resume.summary }}</p>
 
-  <!-- Skills -->
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">02</span>
-      <h2>Skills</h2>
-    </div>
-    <div class="skills-cloud-v2">
-      {% for group in resume.skills %}
-      <div class="skills-group-v2">
-        <div class="group-label">{{ group.group }}</div>
-        <div class="items">
-          {% for item in group['items'] %}<span class="skill-chip">{{ item }}</span>{% endfor %}
-        </div>
-      </div>
+  <section>
+    <h2>Selected builds</h2>
+    <ul>
+      {% for product in products if product.resume %}
+      <li><strong>{{ product.name }}.</strong> {{ product.description }}</li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
 
-  <!-- Experience -->
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">03</span>
-      <h2>Professional Experience</h2>
-    </div>
+  <section>
+    <h2>Experience</h2>
     {% for role in resume.experience %}
-    <div class="exp-row">
-      <div class="when">{{ role.start }} → {{ role.end }}</div>
-      <div class="body">
-        <div class="role">{{ role.title }}</div>
-        <div class="meta">{{ role.company }}<span class="where">{{ role.location }}{% if role.work_mode %} · {{ role.work_mode }}{% endif %}</span></div>
-        {% if role.annotation is defined and role.annotation %}
-        <div class="role-annotation"><span class="badge-dot">●</span> {{ role.annotation }}</div>
-        {% endif %}
-        <ul>
-          {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
-        </ul>
-        {% if role.stack is defined and role.stack %}
-        <div class="role-stack">
-          {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
-        </div>
-        {% endif %}
-      </div>
+    <div class="job">
+      <h3><span>{{ chips(role.layers) }}<strong>{{ role.title }}</strong>, {{ role.company }}</span> <span class="dates">{{ role.start | month }} to {{ role.end | month }}</span></h3>
+      <ul>
+        {% for bullet in (role.resume_bullets if role.resume_bullets is defined else role.bullets) %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
     </div>
     {% endfor %}
   </section>
 
-  <!-- Consulting & Freelance -->
-  {% if resume.consulting or resume.freelance %}
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">04</span>
-      <h2>Consulting &amp; Freelance</h2>
-    </div>
-    <div class="compact-roles">
-      {% for role in resume.consulting %}
-      <div class="compact-role">
-        <div class="when">{{ role.start }} → {{ role.end }}</div>
-        <div class="body">
-          <div class="role">{{ role.title }} <span class="at">@ {{ role.company }}</span><span class="where"> · {{ role.location }}</span></div>
-          <ul class="role-bullets">
-            {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
-          </ul>
-          {% if role.stack is defined and role.stack %}
-          <div class="role-stack">
-            {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
-          </div>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-      {% for role in resume.freelance %}
-      <div class="compact-role">
-        <div class="when">{{ role.start }} → {{ role.end }}</div>
-        <div class="body">
-          <div class="role">{{ role.title }} <span class="at">(independent)</span><span class="where"> · {{ role.location }}</span></div>
-          <ul class="role-bullets">
-            {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
-          </ul>
-          {% if role.stack is defined and role.stack %}
-          <div class="role-stack">
-            {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
-          </div>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  <!-- Featured Projects -->
-  {% if projects %}
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">05</span>
-      <h2>Featured Projects</h2>
-    </div>
-    <div class="resume-projects">
-      {% for project in projects[:4] %}
-      <div class="resume-project-card">
-        <div class="top">
-          <a class="name" href="{{ project.url }}" target="_blank" rel="noopener" data-print-url="{{ project.url | replace('https://', '') | replace('http://', '') | replace('www.', '') }}">{{ project.name }} <span class="arrow print-hide">↗</span></a>
-          <span class="year">{{ project.year }}</span>
-        </div>
-        <div class="tagline">{{ project.tagline }}</div>
-        <p class="desc">{{ project.description }}</p>
-        <div class="stack">
-          {% for tech in project.stack %}<span class="tag">{{ tech }}</span>{% endfor %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  <!-- Education -->
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">06</span>
-      <h2>Education</h2>
-    </div>
-    <div class="edu-grid">
-      {% for ed in resume.education %}
-      <div class="edu-card">
-        <div class="institution">
-          {% if ed.url is defined and ed.url %}
-          <a href="{{ ed.url }}" target="_blank" rel="noopener">{{ ed.institution }}</a>
-          {% else %}
-          {{ ed.institution }}
-          {% endif %}
-        </div>
-        <div class="credential">{{ ed.credential }}</div>
-        <div class="meta">
-          <span>{{ ed.location }} · {% if ed.start is defined and ed.start %}{{ ed.start }} → {% endif %}{{ ed.end }}</span>
-          {% if ed.honors is defined and ed.honors %}<span>{{ ed.honors }}</span>{% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
+  <section>
+    <h2>Consulting and freelance</h2>
+    {% for role in resume.consulting + resume.freelance %}
+    {{ line(role) }}
+    {% endfor %}
   </section>
 
-  <!-- Awards -->
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">07</span>
-      <h2>Awards &amp; Honors</h2>
-    </div>
-    <div class="awards-list">
-      {% for award in resume.awards %}
-      <div class="award-card">
-        <div class="top">
-          <div class="title">{{ award.title }}</div>
-          {% if award.year is defined and award.year %}<div class="year">{{ award.year }}</div>{% endif %}
-        </div>
-        <div class="from">{{ award.from }}</div>
-        {% if award.note is defined and award.note %}<div class="note">{{ award.note }}</div>{% endif %}
-      </div>
-      {% endfor %}
-    </div>
+  <section class="skills">
+    <h2>Skills</h2>
+    {% for group in resume.skills %}
+    <p>{% for layer in layers if group.layer is defined and layer.id == group.layer %}<span class="chips" aria-hidden="true"><span style="background: {{ layer.colour }}"></span></span>{% else %}<span class="chips" aria-hidden="true"><span></span></span>{% endfor %}<strong>{{ group.group }}:</strong> {{ group['items'] | join(', ') }}</p>
+    {% endfor %}
+    <p><span class="chips" aria-hidden="true"><span></span></span><strong>Languages:</strong> {% for item in resume.languages %}{{ item.language }} ({{ item.fluency | lower }}){{ "" if loop.last else ", " }}{% endfor %}</p>
   </section>
 
-  <!-- Publications -->
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">08</span>
-      <h2>Publications</h2>
-    </div>
-    <div class="pubs-list">
-      {% for pub in resume.publications %}
-      <a class="pub-row" href="{{ pub.url }}" target="_blank" rel="noopener">
-        <div class="title">{{ pub.title }}</div>
-        <div class="meta">
-          <span class="venue">{{ pub.venue }}</span>
-          {% if pub.year is defined and pub.year %}<span class="year">({{ pub.year }})</span>{% endif %}
-        </div>
-      </a>
-      {% endfor %}
-    </div>
+  <section>
+    <h2>Education and publications</h2>
+    {% for ed in resume.education %}
+    <p><strong>{{ ed.credential }},</strong> {{ ed.institution }}, {{ ed.end[:4] }}{% if ed.honors is defined %}, {{ ed.honors }}{% endif %}</p>
+    {% endfor %}
+    {% for pub in resume.publications %}
+    <p><a href="{{ pub.url }}">{{ pub.title }}</a>, {{ pub.venue }}, {{ pub.year }}</p>
+    {% endfor %}
   </section>
-
-  {% if resume.languages is defined and resume.languages %}
-  <!-- Languages -->
-  <section class="resume-section">
-    <div class="header">
-      <span class="label">09</span>
-      <h2>Languages</h2>
-    </div>
-    <div class="languages-list">
-      {% for lang in resume.languages %}
-      <div class="language-chip">
-        <span class="name">{{ lang.language }}</span>
-        <span class="sep">·</span>
-        <span class="fluency">{{ lang.fluency }}</span>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
 </article>
 {% endblock %}

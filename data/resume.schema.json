@@ -3,7 +3,7 @@
   "title": "Resume",
   "type": "object",
   "required": [
-    "name", "tagline", "years_experience", "career_start_year",
+    "name", "tagline", "career_start_year",
     "summary", "contact", "skills",
     "experience", "education", "publications", "awards",
     "consulting", "freelance"
@@ -12,11 +12,9 @@
   "properties": {
     "name": { "type": "string", "minLength": 1 },
     "tagline": { "type": "string", "minLength": 1 },
-    "years_experience": { "type": "string", "minLength": 1, "description": "e.g. '10+' — used everywhere experience-count copy appears" },
     "career_start_year": { "type": "integer", "minimum": 1990, "maximum": 2099 },
-    "now": { "type": "string" },
     "summary": { "type": "string", "minLength": 1 },
-    "story": { "type": "array", "items": { "type": "string" } },
+    "industries": { "type": "string", "description": "Shown on the home page" },
     "contact": {
       "type": "object",
       "required": ["email", "location", "links"],
@@ -47,7 +45,9 @@
         "additionalProperties": false,
         "properties": {
           "group": { "type": "string" },
-          "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          "layer": { "type": "string", "description": "Id from layers.json" },
+          "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "more": { "type": "array", "items": { "type": "string" }, "description": "Shown on the home page and in the README. The one-page resume has no room for them" }
         }
       }
     },
@@ -73,7 +73,7 @@
           "institution": { "type": "string" },
           "credential": { "type": "string" },
           "location": { "type": "string" },
-          "start": { "type": "string", "pattern": "^(present|\\d{4}-\\d{2})$" },
+          "start": { "type": "string", "pattern": "^\\d{4}(-\\d{2})?$" },
           "end": { "type": "string", "pattern": "^(present|\\d{4}-\\d{2})$" },
           "honors": { "type": "string" },
           "url": { "type": "string", "format": "uri" }
@@ -144,15 +144,18 @@
       "additionalProperties": false,
       "properties": {
         "company": { "type": "string" },
+        "short": { "type": "string", "description": "Name used on the home page" },
+        "kind": { "type": "string", "description": "Kind of company or work, e.g. 'Large services firm'" },
+        "layers": { "type": "array", "items": { "type": "string" }, "description": "Ids from layers.json" },
         "company_url": { "type": "string", "format": "uri" },
         "title": { "type": "string" },
         "location": { "type": "string" },
         "work_mode": { "type": "string" },
-        "start": { "type": "string", "pattern": "^(present|\\d{4}-\\d{2})$" },
+        "start": { "type": "string", "pattern": "^\\d{4}(-\\d{2})?$" },
         "end": { "type": "string", "pattern": "^(present|\\d{4}-\\d{2})$" },
         "bullets": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "stack": { "type": "array", "items": { "type": "string" } },
-        "annotation": { "type": "string" }
+        "resume_bullets": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "Shorter wording for the one-page resume; bullets are used when absent" },
+        "stack": { "type": "array", "items": { "type": "string" } }
       }
     }
   }

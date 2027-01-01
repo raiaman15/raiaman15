@@ -3,17 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}</title>
+  <title>{% block title %}{{ title }}{% endblock %}</title>
   <meta name="description" content="{{ resume.summary }}">
-  <meta name="theme-color" content="#0A0A0B">
-  <link rel="canonical" href="{{ site_url }}/{% if page == 'home' %}{% elif page == 'resume' %}resume.html{% endif %}">
+  <meta name="theme-color" content="#fbf7ee">
+  {% if page != '404' %}
+  <link rel="canonical" href="{{ site_url }}/{% if page == 'resume' %}resume.html{% endif %}">
+  {% endif %}
 
   <!-- OpenGraph / Twitter -->
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="{{ resume.name }} — {{ resume.tagline }}">
+  <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ resume.summary }}">
   <meta property="og:url" content="{{ site_url }}/">
-  <meta property="og:image" content="{{ site_url }}/assets/img/og-image.svg">
+  <meta property="og:image" content="{{ site_url }}/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A stack of six coloured layers with nine finished products on top, and a small desk with two helper robots beside it">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons -->
@@ -21,95 +26,48 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 
-  <!-- Fonts: Fraunces (display variable), Geist (body), Geist Mono, Caveat -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap">
+  <!-- The same content for machines -->
+  <link rel="alternate" type="application/json" href="data/resume.json" title="Resume as JSON">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Site summary for language models">
 
-  {% if page == 'home' %}
-  <!-- Preload the hero image so it paints fast (LCP candidate) -->
-  <link rel="preload" as="image" href="assets/img/thiings-programmer.webp" type="image/webp" fetchpriority="high">
-  {% endif %}
-
-  <!-- Styles (bundled + minified by build.py) -->
-  <link rel="stylesheet" href="assets/css/portfolio.min.css">
-  {% if page == 'resume' %}
-  <link rel="stylesheet" href="assets/css/resume-3d.min.css">
-  {% endif %}
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/mona-sans-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.min.css">
+  {% block head %}{% endblock %}
 
   <!-- JSON-LD: schema.org/Person -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "{{ resume.name }}",
-    "jobTitle": "{{ resume.tagline }}",
+    "name": {{ resume.name | tojson }},
+    "jobTitle": {{ resume.tagline | tojson }},
     "email": "mailto:{{ resume.contact.email }}",
-    "address": { "@type": "PostalAddress", "addressLocality": "{{ resume.contact.location }}" },
+    "address": { "@type": "PostalAddress", "addressLocality": {{ resume.contact.location | tojson }} },
     "url": "{{ site_url }}",
-    "sameAs": [
-      {% for link in resume.contact.links -%}
-      "{{ link.url }}"{% if not loop.last %},{% endif %}
-      {% endfor %}
-    ],
-    "worksFor": { "@type": "Organization", "name": "{{ resume.experience[0].company }}" },
+    "sameAs": {{ resume.contact.links | map(attribute='url') | list | tojson }},
+    "worksFor": { "@type": "Organization", "name": {{ resume.experience[0].company | tojson }} },
     "alumniOf": [
-      {% for ed in resume.education -%}
-      { "@type": "EducationalOrganization", "name": "{{ ed.institution }}" }{% if not loop.last %},{% endif %}
+      {% for ed in resume.education %}
+      { "@type": "EducationalOrganization", "name": {{ ed.institution | tojson }} }{{ "" if loop.last else "," }}
       {% endfor %}
     ],
-    "knowsAbout": [
-      {% for group in resume.skills -%}
-      {% set outer_loop = loop %}
-        {% for item in group['items'] -%}
-        "{{ item }}"{% if not (loop.last and outer_loop.last) %},{% endif %}
-        {% endfor %}
-      {% endfor %}
-    ]
+    "knowsAbout": {{ resume.skills | map(attribute='items') | sum(start=[]) | tojson }}
   }
   </script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-
-  {% if page == 'home' %}<canvas id="neural-bg" class="neural-bg print-hide" aria-hidden="true"></canvas>{% endif %}
-
-  <header class="site-header print-hide">
-    <div class="container">
-      <a class="brand" href="./"><span class="brand-name">{{ resume.name }}</span><span class="brand-sep">/</span><span class="brand-handle">raiaman15</span></a>
-      <nav class="site-nav">
-        {% if page != 'home' %}<a href="./">Home</a>{% endif %}
-        {% if page != 'resume' %}<a href="resume.html">Resume</a>{% endif %}
-        <a href="data/resume.json" class="nav-json">JSON</a>
-        <button class="theme-toggle" type="button" aria-label="Toggle theme" data-theme-toggle>&#9680;</button>
-      </nav>
-    </div>
+  <header class="site-header wrap">
+    <a class="brand" href="./">{{ resume.name }}</a>
+    <nav aria-label="Main">
+      <a href="./#career">Career</a>
+      <a href="resume.html"{% if page == 'resume' %} aria-current="page"{% endif %}>Resume</a>
+      <a href="mailto:{{ resume.contact.email }}">Email</a>
+    </nav>
   </header>
-
   <main id="main">
     {% block content %}{% endblock %}
   </main>
-
-  <footer class="site-footer print-hide">
-    <div class="container">
-      <div>&#169; {{ build_year }} {{ resume.name }} &middot; Built with Python &middot; Jinja2 &middot; GSAP &middot; Lenis</div>
-      <div>
-        <a href="data/resume.json">resume.json</a> &middot;
-        <a href="llms.txt">llms.txt</a> &middot;
-        <a href="https://github.com/raiaman15">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- GSAP + Lenis (smooth scroll & scroll-driven motion) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
-
-  <script src="assets/js/theme.min.js" defer></script>
-  <script src="assets/js/portfolio-v2.min.js" defer></script>
-  {% if page == 'resume' %}
-  <script src="assets/js/resume-3d.min.js" defer></script>
-  {% endif %}
+  {% block scripts %}{% endblock %}
 </body>
 </html>

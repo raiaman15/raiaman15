@@ -1,0 +1,4 @@
+{# The references beside a piece of work. `demo` stands for a product without a public address: it opens an email. #}
+{% macro links(items, email) %}
+<p class="links">{% for item in items %}{% if item.demo is defined %}<a href="mailto:{{ email }}?subject={{ ("Demo of " ~ item.demo) | urlencode }}">{{ item.label }}</a>{% else %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a>{% endif %}{{ "" if loop.last else " " }}{% endfor %}</p>
+{% endmacro %}

@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="prints.css">
+<style>
+.step b { font-size: 44px; font-weight: 700; letter-spacing: -.5px; line-height: 1; } .step span { font-size: 30px; font-weight: 600; margin-top: 8px; }
+.spine { display: flex; align-items: center; padding: 0 18px; font-size: 25px; font-weight: 600; color: #f3ead7; justify-content: space-between; }
+.spine::before, .spine::after { content: ""; width: 5px; height: 100%; background: #f8cb74; }
+.paper { background: radial-gradient(circle at 50% 40%, #fdf9ee, #f1e7d0); text-align: center; padding: 34px 22px; border: 10px solid #f8f1e0; outline: 2px solid #f6c267; outline-offset: -20px; }
+.paper h3 { font: 600 27px/1.15 "Mona Sans"; margin: 16px 0 10px; } .paper p { font-size: 16px; line-height: 1.35; color: #6d6a8c; }
+.seal { width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(#f8cb74, #d99a3c); margin: 18px auto 0; box-shadow: 0 0 0 5px #e9d3a5; }
+.tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; font-weight: 700; font-size: 27px; box-shadow: inset 0 0 0 7px rgba(255,255,255,.16); }
+</style>
+<div data-print="step0" class="brass step" style="--w:300px;--h:120px"><b>2015</b><span>Freelance</span></div>
+<div data-print="step1" class="brass step" style="--w:300px;--h:120px"><b>2017</b><span>Infosys</span></div>
+<div data-print="step2" class="brass step" style="--w:300px;--h:120px"><b>2020</b><span>Prescinto</span></div>
+<div data-print="step3" class="brass step" style="--w:300px;--h:120px"><b>2020</b><span>MontBit</span></div>
+<div data-print="step4" class="brass step" style="--w:300px;--h:120px"><b>2021</b><span>Oostelijke</span></div>
+<div data-print="step5" class="brass step" style="--w:300px;--h:120px"><b>2022</b><span>Acquia</span></div>
+
+<div data-print="chart" class="dark" style="--w:680px;--h:430px"><svg width="680" height="430">
+  <g stroke="#4b589c" stroke-width="2"><path d="M80 60H640M80 130H640M80 200H640M80 270H640M80 340H640M170 40V370M260 40V370M350 40V370M440 40V370M530 40V370M620 40V370"/></g>
+  <path d="M80 36V370H650" stroke="#9aa8e0" stroke-width="4" fill="none"/>
+  <path d="M92 356C220 330 330 236 420 190S590 96 640 84V128C560 150 480 200 400 246S200 356 92 366Z" fill="#7ee0b8" opacity=".13"/>
+  <g fill="#c3cdf2" font-size="20" font-weight="600"><text x="80" y="24">What the model predicts</text><text x="640" y="406" text-anchor="end">What happened</text></g></svg></div>
+<div data-print="degree" class="paper" style="--w:300px;--h:390px"><p>Liverpool John Moores University</p><h3>M.Sc.<br>Data Science</h3><p>Aman Rai</p><p style="font-weight:700;color:#2c9873;margin-top:8px">with Distinction, 2020</p><div class="seal"></div></div>
+<div data-print="diploma" class="paper" style="--w:300px;--h:390px"><p>IIIT Bangalore</p><h3>PG Diploma<br>Data Science</h3><p>Aman Rai</p><p style="font-weight:700;color:#4f76cf;margin-top:8px">2019</p><div class="seal" style="background:radial-gradient(#9ab5ec,#4f76cf);margin-top:38px"></div></div>
+
+<div data-print="spine0" class="spine" style="--w:380px;--h:62px;background:#4f76cf">Machine learning</div>
+<div data-print="spine1" class="spine" style="--w:380px;--h:50px;background:#e66d54">Statistics</div>
+<div data-print="spine2" class="spine" style="--w:380px;--h:58px;background:#2c9873">Algorithms</div>
+<div data-print="spine3" class="spine" style="--w:380px;--h:44px;background:#f9c95f;color:#5b4212">Linear algebra</div>
+<div data-print="spine4" class="spine" style="--w:380px;--h:54px;background:#846dd2">Database systems</div>
+
+<div data-print="mcp" class="tool" style="--w:170px;--h:170px;background:#4f76cf"><svg width="70" height="66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M22 4V22M48 4V22M10 22H60V34a25 22 0 0 1-50 0ZM35 56V64"/></svg>MCP</div>
+<div data-print="dagster" class="tool" style="--w:170px;--h:170px;background:#846dd2"><svg width="80" height="66" fill="none" stroke="#fff" stroke-width="6"><circle cx="12" cy="33" r="9"/><circle cx="44" cy="12" r="9"/><circle cx="44" cy="54" r="9"/><circle cx="70" cy="33" r="8"/><path d="M19 27 36 16M19 39 36 50M53 16 64 27M53 50 64 39"/></svg>Dagster</div>
+<div data-print="embed" class="tool" style="--w:170px;--h:170px;background:#2c9873;font-size:23px"><svg width="80" height="66" fill="#fff"><circle cx="14" cy="46" r="8"/><circle cx="30" cy="54" r="6"/><circle cx="26" cy="34" r="6"/><circle cx="60" cy="14" r="8"/><circle cx="48" cy="24" r="5"/><circle cx="68" cy="30" r="6"/><path d="M14 46 60 14" stroke="#fff" stroke-width="4" stroke-dasharray="6 6"/></svg>Embeddings</div>
+<div data-print="flutter" class="tool" style="--w:170px;--h:170px;background:#2b9aa4"><svg width="60" height="66" fill="none" stroke="#fff" stroke-width="6"><rect x="12" y="4" width="36" height="58" rx="8"/><path d="M24 52H36"/></svg>Flutter</div>
+<div data-print="old0" class="tool" style="--w:170px;--h:170px;background:#a7a9cf"><svg width="66" height="66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M12 12 54 54M54 12 12 54"/></svg></div>
+<div data-print="old1" class="tool" style="--w:170px;--h:170px;background:#b8b3cf"><svg width="66" height="66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M22 22a12 12 0 1 1 16 14q-5 3-5 9M33 58v1"/></svg></div>
+
+<div data-print="tower" style="--w:200px;--h:330px;background:#5b6aa8;padding:10px;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:5px">
+<script>for (let i = 0; i < 66; i++) document.write(`<i style="background:${[ '#f7d08b', '#8db2ea', '#6f95dd', '#9ccef7', '#ffe2a8'][(i * 7 + (i % 5) * 3) % 5]}"></i>`)</script></div>
+<div data-print="solar" style="--w:240px;--h:150px;background:#e6ebf7;padding:5px;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:1fr;gap:2px">
+<script>for (let i = 0; i < 40; i++) document.write('<i style="background:linear-gradient(135deg,#3d4a8c,#4f76cf 50%,#3d4a8c)"></i>')</script></div>
+<div data-print="lesson" style="--w:300px;--h:210px;background:#fdfaf3" class="pad"><div class="row" style="font-weight:700;font-size:19px">Lesson 4 <span class="bar" style="flex:1;color:#e4dcc9"><i class="bar" style="display:block;width:62%;color:#f9c95f"></i></span></div>
+  <div class="center" style="height:106px;margin:12px 0 10px;border-radius:8px;background:linear-gradient(120deg,#2c9873,#74cda0)"><svg width="54" height="54"><circle cx="27" cy="27" r="26" fill="#fff"/><path d="M20 15 40 27 20 39Z" fill="#2c9873"/></svg></div><div class="line" style="width:70%"></div></div>
+<div data-print="desk" class="dark pad" style="--w:360px;--h:230px"><div class="row" style="font-weight:600;font-size:18px;margin-bottom:14px"><i class="dot" style="color:#9af5cf"></i>Model serving</div>
+  <svg width="324" height="88" fill="none" stroke-width="5"><path d="M0 70 40 60 80 64 120 40 160 46 200 28 240 34 280 16 324 20" stroke="#ffc663"/><path d="M0 84 60 78 120 70 180 66 240 56 324 50" stroke="#7fb0ff"/></svg>
+  <div class="row" style="margin-top:16px"><span class="chip" style="background:#2f5a6a;color:#9af5cf">Build</span><span class="chip" style="background:#2f5a6a;color:#9af5cf">Test</span><span class="chip" style="background:#2f5a6a;color:#9af5cf">Release</span></div></div>
+<div data-print="code" class="dark mono pad" style="--w:360px;--h:230px;font-size:17px;line-height:1.55"><span style="color:#e0bcff">def</span> <span style="color:#a9c6ff">deliver</span>(client):<br>&nbsp;&nbsp;app = <span style="color:#ffcb6b">App</span>(client.need)<br>&nbsp;&nbsp;<span style="color:#e0bcff">for</span> part <span style="color:#e0bcff">in</span> app.parts:<br>&nbsp;&nbsp;&nbsp;&nbsp;build(part)<br>&nbsp;&nbsp;&nbsp;&nbsp;test(part)<br>&nbsp;&nbsp;<span style="color:#e0bcff">return</span> app.live()</div>
+<div data-print="bars" style="--w:240px;--h:170px" class="pad"><svg width="204" height="134"><g fill="#4f76cf"><rect x="6" y="80" width="26" height="50"/><rect x="46" y="58" width="26" height="72"/><rect x="86" y="66" width="26" height="64"/><rect x="126" y="36" width="26" height="94"/><rect x="166" y="14" width="26" height="116" fill="#e66d54"/></g><path d="M0 132H204" stroke="#36406f" stroke-width="4"/></svg></div>

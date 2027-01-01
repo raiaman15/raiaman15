@@ -1,10 +1,10 @@
 """Render static site from JSON data + Jinja2 templates.
 
-Also bundles + minifies CSS into a single asset and minifies each JS
-file individually, so the live site serves one .min.css + small .min.js
-files (templates reference the minified paths).
+Also minifies each CSS file, so the live site serves the .min files (templates
+reference the minified paths). The film's script is bundled separately, see film/.
 """
 from __future__ import annotations
+import hashlib
 import json
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -12,7 +12,6 @@ from pathlib import Path
 from typing import Any
 
 import rcssmin
-import rjsmin
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from scripts.validate import validate_resume
@@ -22,18 +21,11 @@ TEMPLATES = ROOT / "templates"
 DATA = ROOT / "data"
 ASSETS = ROOT / "assets"
 
-SITE_URL = "https://raiaman15.github.io"
+SITE_URL = "https://raiaman15.github.io/raiaman15"  # the repository has the name of its owner, so the site lies one level down
+PDF_NAME = "aman-rai-resume.pdf"  # printed from resume.html by scripts/resume_pdf.py
 
-# CSS bundle ORDER matters (cascade): tokens → base → components → motion → print
-# resume-3d is conditionally loaded only on resume.html so it stays separate.
-CSS_BUNDLE_ORDER = [
-    "tokens.css",
-    "base.css",
-    "components.css",
-    "motion.css",
-    "print.css",
-]
-JS_FILES = ["theme.js", "portfolio-v2.js", "resume-3d.js"]
+CSS_FILES = ["site.css", "resume.css"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 @dataclass
@@ -45,14 +37,24 @@ def _load_json(name: str) -> dict[str, Any]:
     return json.loads((DATA / name).read_text())
 
 
+def _month(value: str) -> str:
+    """Format '2022-05' as 'May 2022', '2015' as '2015' and 'present' as 'now'."""
+    if value == "present":
+        return "now"
+    year, _, month = value.partition("-")
+    return f"{MONTHS[int(month) - 1]} {year}" if month else year
+
+
 def _env() -> Environment:
-    return Environment(
+    env = Environment(
         loader=FileSystemLoader(str(TEMPLATES)),
         autoescape=select_autoescape(["html", "xml"]),
         undefined=StrictUndefined,
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    env.filters["month"] = _month
+    return env
 
 
 def _render(env: Environment, template: str, context: dict[str, Any]) -> str:
@@ -81,44 +83,37 @@ def _build_sitemap(pages: list[str]) -> str:
 
 
 def _minify_assets(output_dir: Path, out: BuildOutput) -> None:
-    """Bundle CSS in cascade order → portfolio.min.css.
-    Minify each JS file individually → *.min.js.
-    Also minify resume-3d.css separately (conditionally loaded on resume).
-    Writes into <output_dir>/assets/css/ and <output_dir>/assets/js/.
-    """
-    css_dir = output_dir / "assets" / "css"
-    js_dir = output_dir / "assets" / "js"
-    css_dir.mkdir(parents=True, exist_ok=True)
-    js_dir.mkdir(parents=True, exist_ok=True)
+    """Minify every CSS file into <output_dir>/assets/css/*.min.css"""
+    for name in CSS_FILES:
+        text = (ASSETS / "css" / name).read_text(encoding="utf-8")
+        _write(output_dir, f"assets/css/{name.replace('.', '.min.')}", rcssmin.cssmin(text), out)
 
-    # Bundle: concatenate in declared cascade order, then minify the result
-    src_css = ASSETS / "css"
-    bundle_parts = []
-    for name in CSS_BUNDLE_ORDER:
-        text = (src_css / name).read_text()
-        bundle_parts.append(f"/* {name} */\n{text}")
-    bundle_min = rcssmin.cssmin("\n".join(bundle_parts))
-    bundle_path = css_dir / "portfolio.min.css"
-    bundle_path.write_text(bundle_min, encoding="utf-8")
-    out.written.append(bundle_path)
 
-    # Resume-only stylesheet (kept separate so home page doesn't pay for it)
-    resume_css = (src_css / "resume-3d.css").read_text()
-    resume_min_path = css_dir / "resume-3d.min.css"
-    resume_min_path.write_text(rcssmin.cssmin(resume_css), encoding="utf-8")
-    out.written.append(resume_min_path)
+def _film_version() -> str:
+    """Changes with the film's script or models, so that browsers fetch the new ones."""
+    digest = hashlib.sha256()
+    for path in [ASSETS / "js" / "film.js", *sorted((ASSETS / "film").glob("*"))]:
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
 
-    # JS minification (each file individually — small enough that bundling
-    # wouldn't help much, and resume-3d is conditional)
-    src_js = ASSETS / "js"
-    for name in JS_FILES:
-        src = src_js / name
-        if not src.exists():
-            continue
-        min_text = rjsmin.jsmin(src.read_text())
-        min_path = js_dir / name.replace(".js", ".min.js")
-        min_path.write_text(min_text, encoding="utf-8")
-        out.written.append(min_path)
+
+def _layers(layers: list[dict[str, Any]], products: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The layers, without the names of products that are switched off in projects.json."""
+    hidden = [p["name"] for p in products if not p["show"]]
+    unnamed = {"proof": "From one of my own products"}
+    return [
+        layer | {"parts": [{"text": part["text"]} | unnamed if any(name in json.dumps(part) for name in hidden) else part
+                           for part in layer["parts"]]}
+        for layer in layers
+    ]
+
+
+def _products(products: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The products that are switched on, each with a link to its page, or to a demo when it has no public one."""
+    return [
+        p | {"links": [{"label": p["url"].split("//")[1], "url": p["url"]} if "url" in p else {"label": "Ask for a demo", "demo": p["name"]}]}
+        for p in products if p["show"]
+    ]
 
 
 def build_site(repo_root: Path | None = None, output_dir: Path | None = None) -> BuildOutput:
@@ -128,18 +123,24 @@ def build_site(repo_root: Path | None = None, output_dir: Path | None = None) ->
 
     resume = _load_json("resume.json")
     projects = _load_json("projects.json")
-    writing = _load_json("writing.json")
+    stack = _load_json("layers.json")
     validate_resume(resume)
 
-    # Minify CSS + JS before rendering templates (templates reference .min paths)
+    # Minify CSS before rendering templates (templates reference .min paths)
     _minify_assets(output_dir, out)
 
     env = _env()
     ctx = {
         "site_url": SITE_URL,
+        "pdf_name": PDF_NAME,
         "resume": resume,
-        "projects": projects.get("projects", []),
-        "writing": writing,
+        "products": _products(projects["products"]),
+        "projects": projects["projects"],
+        "layers": _layers(stack["layers"], projects["products"]),
+        "opening": stack["opening"],
+        "finished": stack["products"],
+        "ending": stack["ending"],
+        "film_version": _film_version(),
         "title": f"{resume['name']} — {resume['tagline']}",
         "build_year": datetime.now(timezone.utc).year,
     }
@@ -153,10 +154,11 @@ def build_site(repo_root: Path | None = None, output_dir: Path | None = None) ->
     _write(output_dir, "sitemap.xml",
            _build_sitemap(["index.html", "resume.html"]), out)
     # README.md is the GitHub profile card — generated from the same data
-    # so 'years_experience', skills, projects, etc. never drift between
-    # the site and the profile.
+    # so skills, projects, etc. never drift between the site and the profile.
     _write(output_dir, "README.md",
            _render(env, "README.md.jinja", ctx | {"page": "readme"}), out)
+    _write(output_dir, "llms.txt",
+           _render(env, "llms.txt.jinja", ctx | {"page": "llms"}), out)
 
     return out
 

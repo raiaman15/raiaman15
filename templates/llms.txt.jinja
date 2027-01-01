@@ -1,0 +1,34 @@
+{% autoescape false %}
+# {{ resume.name }}
+
+> {{ resume.tagline }} at {{ resume.experience[0].company }}, in {{ resume.contact.location }}. {{ resume.summary }}
+
+## How {{ resume.name.split()[0] }} builds AI products, layer by layer
+{% for layer in layers %}
+
+### {{ layer.name }}: {{ layer.line }}
+{% for part in layer.parts %}
+- {{ part.text }} ({{ part.proof }}){% if part.detail is defined %} {{ part.detail }}{% endif %}
+
+{% endfor %}
+{% endfor %}
+
+## {{ finished.name }}
+{% for product in products %}
+- {{ product.name }}: {{ product.description }}
+{% endfor %}
+
+## Pages
+- [Portfolio]({{ site_url }}/)
+- [Resume]({{ site_url }}/resume.html)
+- [Resume as PDF]({{ site_url }}/{{ pdf_name }})
+- [Resume as JSON]({{ site_url }}/data/resume.json)
+- [Projects as JSON]({{ site_url }}/data/projects.json)
+- [Layers as JSON]({{ site_url }}/data/layers.json)
+- [Publications as JSON]({{ site_url }}/data/writing.json)
+
+## Elsewhere
+{% for link in resume.contact.links %}
+- [{{ link.label }}]({{ link.url }})
+{% endfor %}
+{% endautoescape %}

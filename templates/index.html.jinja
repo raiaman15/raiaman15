@@ -1,235 +1,212 @@
 {% extends "base.html.jinja" %}
+{% from "links.html.jinja" import links %}
+
+{% block head %}
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" as="image" type="image/webp" href="assets/film/start.webp" media="(min-aspect-ratio: 9/10)">
+  <link rel="preload" as="image" type="image/webp" href="assets/film/start-tall.webp" media="(max-aspect-ratio: 9/10)">
+{% endblock %}
 
 {% block content %}
+{# The scroll film. Without 3D, without JavaScript or with reduced motion, the picture, the title and the layer
+   sections below it tell the same story. film/src/film.js moves everything in here. #}
+<section class="film" id="film" data-base="assets/film/" data-version="{{ film_version }}" aria-labelledby="film-title">
+  <div class="stage">
+    <picture class="poster">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/film/start-tall.webp">
+      <img src="assets/film/start.webp" width="1600" height="1000" alt="A stack of six coloured plates. On top stand the finished products as small models, among them a house, a clinic, a camera and a pot. Next to it stands a small desk with two helper robots">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow reveal">
-        STAFF &middot; ML &middot; ENG <span class="dot">&#9679;</span> SHIPPING SINCE {{ resume.career_start_year }}
+    <div class="title">
+      <h1 id="film-title">{{ opening.title }}</h1>
+      <p>{{ resume.name }}, {{ resume.tagline }}</p>
+      <i class="hint" aria-hidden="true"></i>
+    </div>
+
+    {# data-at: the layer and the part of the film in which a line shows #}
+    <p class="say" data-at="opening.0">{{ opening.idea }}</p>
+    {% for layer in layers %}
+    <p class="say name" data-at="{{ layer.id }}.name"><b>{{ layer.name }}</b> <small>{{ layer.line }}</small></p>
+    {% for part in layer.parts %}
+    <article class="say card" data-at="{{ layer.id }}.{{ loop.index0 }}" style="--colour: {{ layer.colour }}">
+      <p class="where">{{ layer.name }}</p>
+      <h2>{{ part.text }}</h2>
+      <p class="by">{{ part.proof }}</p>
+      {% if part.detail is defined %}
+      <p class="more">{{ part.detail }}</p>
+      {{ links(part.links, resume.contact.email) }}
+      {% endif %}
+    </article>
+    {% endfor %}
+    {% endfor %}
+    <p class="say name" data-at="products.name"><b>{{ finished.name }}</b> <small>{{ finished.line }}</small></p>
+    {% for product in products %}
+    <article class="say card" data-at="products.{{ loop.index0 }}" data-product="{{ product.slug }}" data-uses="{{ product.layers | join(' ') }}">
+      <p class="where">{{ finished.one }}</p>
+      <h2>{{ product.name }}</h2>
+      <p class="by">{{ product.tagline }}</p>
+      <p class="more">{{ product.description }}</p>
+      <p class="tools"><span class="sr-only">Built with </span>{{ product.stack | join(", ") }}</p>
+      <ul class="on-layers" aria-label="Layers it stands on">
+        {% for layer in layers if layer.id in product.layers %}
+        <li style="--colour: {{ layer.colour }}">{{ layer.name }}</li>
+        {% endfor %}
+      </ul>
+      {{ links(product.links, resume.contact.email) }}
+    </article>
+    {% endfor %}
+    {% for line in ending.beats %}
+    <p class="say" data-at="ending.{{ loop.index0 }}">{{ line }}</p>
+    {% endfor %}
+    <p class="end"><a class="button" href="resume.html">See my resume</a> <a href="mailto:{{ resume.contact.email }}">Email me</a></p>
+
+    <ul class="uses" aria-hidden="true">
+      {% for layer in layers %}
+      <li data-layer="{{ layer.id }}">{{ layer.name }}</li>
+      {% endfor %}
+    </ul>
+    <p class="floor" aria-hidden="true"></p>
+    <nav class="rail" aria-label="Parts of the film">
+      {% for layer in layers + [finished] %}
+      <button type="button" style="--colour: {{ layer.colour }}" data-name="{{ layer.name }}"><span class="sr-only">{{ layer.name }}</span></button>
+      {% endfor %}
+    </nav>
+    <div class="controls">
+      <button type="button" class="back" aria-label="Back" disabled><i aria-hidden="true"></i></button>
+      <button type="button" class="play" aria-label="Play"><i aria-hidden="true"></i><span class="play-word" aria-hidden="true">Play</span></button>
+      <button type="button" class="onward" aria-label="Next"><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="wrap panels">
+  {% for layer in layers %}
+  <section class="panel" id="{{ layer.id }}" aria-labelledby="heading-{{ layer.id }}" style="--dark: {{ layer.dark }}">
+    <div class="panel-head">
+      <h2 id="heading-{{ layer.id }}">{{ layer.name }}</h2>
+      <p>{{ layer.line }}</p>
+    </div>
+    <ul class="proof">
+      {% for part in layer.parts %}
+      <li>
+        <p class="claim">{{ part.text }}</p>
+        <p class="by">{{ part.proof }}</p>
+        {% if part.detail is defined %}
+        <p>{{ part.detail }}</p>
+        {{ links(part.links, resume.contact.email) }}
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <img class="closeup" src="assets/img/stack/{{ layer.id }}.webp" width="1280" height="1002" loading="lazy" alt="{{ layer.picture }}">
+  </section>
+  {% endfor %}
+</div>
+
+<section class="wrap split" id="products" aria-labelledby="products-heading">
+  <div>
+    <h2 id="products-heading">{{ ending.heading }}</h2>
+    {% for line in ending.text %}
+    <p>{{ line }}</p>
+    {% endfor %}
+  </div>
+  <ul class="rows">
+    {% for product in products %}
+    <li>
+      <p class="name">{{ product.name }}</p>
+      <div>
+        <p>{{ product.tagline }}</p>
+        {{ links(product.links, resume.contact.email) }}
       </div>
-      <h1 class="reveal">
-        {{ resume.name }}<br>
-        <em>builds with intent.</em>
-      </h1>
-      <p class="subtitle">
-        <span data-scramble='["Backend, ML infrastructure, full-stack — and the seam where LLMs meet real products.", "Python at scale. Prompt engineering. RAG. Agents. Evals.", "A builder who treats UI / UX as a system, not a layer.", "Researcher, engineer, designer — in that quiet order."]'>Backend, ML infrastructure, full-stack &#8212; and the seam where LLMs meet real products.</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap split" id="career" aria-labelledby="career-heading">
+  <div>
+    <h2 id="career-heading">Where I built it</h2>
+    <p>The colours show which layers I worked on in each place.</p>
+    <p>{{ resume.industries }}</p>
+  </div>
+  <ul class="rows roles">
+    {% for role in resume.experience + resume.consulting + resume.freelance %}
+    <li>
+      <p class="name">{{ role.short }}<span>{{ role.title }}</span></p>
+      <p class="when">{{ role.kind }}<br>{{ role.start | month }} to {{ role.end | month }}</p>
+      <p class="chips">
+        <span class="sr-only">Layers: {% for layer in layers if layer.id in role.layers %}{{ layer.name }}{{ "" if loop.last else ", " }}{% endfor %}</span>
+        {% for layer in layers %}<span class="chip"{% if layer.id in role.layers %} style="background: {{ layer.colour }}"{% endif %}></span>{% endfor %}
+
       </p>
-      <div class="badges">
-        <span class="badge">Python</span>
-        <span class="badge">LLMs &middot; RAG &middot; Agents</span>
-        <span class="badge">Full-Stack</span>
-        <span class="badge">UI / UX</span>
-        <span class="badge">Staff Level</span>
-      </div>
-      <div class="hero-cta">
-        <a href="resume.html" class="magnet">View resume <span class="arrow">&#8594;</span></a>
-        <a href="mailto:{{ resume.contact.email }}" class="magnet outline">Get in touch <span class="arrow">&#8594;</span></a>
-      </div>
-    </div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <div class="visual-aura"></div>
-      <picture>
-        <source srcset="assets/img/thiings-programmer.webp" type="image/webp">
-        <img class="visual-anchor"
-             src="assets/img/thiings-programmer.png"
-             width="720" height="720"
-             alt=""
-             fetchpriority="high"
-             decoding="async">
-      </picture>
-      <div class="visual-floor"></div>
-    </div>
-  </div>
-  <div class="scroll-cue">scroll</div>
-</section>
-
-<!-- BENTO: NOW + AI EXPLORATION + WRITING preview -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ now</span>
-      <h2>What I&#8217;m <em>actually doing</em>, right now.</h2>
-    </div>
-
-    <div class="bento">
-      <!-- Now card (large) — includes the engineer character on the right -->
-      <div class="bento-card span-8 glow reveal now-card">
-        <div class="now-content">
-          <span class="eyebrow">CURRENT ROLE</span>
-          <h3 style="font-size: clamp(1.75rem, 4vw, 2.5rem); margin-block: var(--space-4);">
-            {{ resume.experience[0].title }}<br>
-            <span style="color: var(--accent); font-style: italic;">@ {{ resume.experience[0].company }}</span>
-          </h3>
-          <p>{{ resume.now }}</p>
-          <p style="margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-faint);">
-            {{ resume.experience[0].start }} &#8594; present &middot; {{ resume.experience[0].location }}
-          </p>
-        </div>
-        <picture>
-          <source srcset="assets/img/thiings-computer-engineer.webp" type="image/webp">
-          <img class="now-character"
-               src="assets/img/thiings-computer-engineer.png"
-               width="720" height="720"
-               alt=""
-               loading="lazy"
-               decoding="async"
-               aria-hidden="true">
-        </picture>
-      </div>
-
-      <!-- AI exploration card (terminal feed) -->
-      <div class="bento-card span-4 reveal">
-        <span class="eyebrow" style="color: var(--accent-warm);">/ ai exploration</span>
-        <h3 style="margin-block: var(--space-4) var(--space-3);">Where my curiosity lives</h3>
-        <div class="ai-feed">
-          <div class="line accent">&gt; prompt-engineering --evals</div>
-          <div class="line muted">  // tighter system prompts, cheaper</div>
-          <div class="line accent">&gt; rag --hybrid-search</div>
-          <div class="line muted">  // semantic + bm25 reranking</div>
-          <div class="line warm">&gt; agents --tool-use</div>
-          <div class="line muted">  // production-grade reliability</div>
-          <div class="line accent">&gt; llm-ops --observability<span class="cursor"></span></div>
-        </div>
-      </div>
-
-      <!-- Story card (full width) -->
-      <div class="bento-card span-12 reveal">
-        <span class="eyebrow">/ story</span>
-        <div class="story-grid">
-          {% for paragraph in resume.story %}
-          <p>{{ paragraph }}</p>
+      <details>
+        <summary>What I did<span class="sr-only"> at {{ role.short }}</span></summary>
+        <ul>
+          {% for bullet in role.bullets %}
+          <li>{{ bullet }}</li>
           {% endfor %}
-        </div>
-      </div>
-    </div>
-  </div>
+        </ul>
+        <p>{{ role.location }}{% if role.work_mode is defined %}, {{ role.work_mode | lower }}{% endif %}</p>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
-<!-- EXPERIENCE (clean editorial timeline) -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ experience</span>
-      <h2>A decade of <em>making the messy thing observable</em>.</h2>
-    </div>
-
-    <div class="timeline-v2 stagger">
-      {% for role in resume.experience + resume.consulting + resume.freelance %}
-      <div class="timeline-row" data-expanded="false">
-        <div class="when">{{ role.start }} &#8594; {{ role.end }}</div>
-        <div class="who">
-          <div class="role">{{ role.title }}</div>
-          <div class="company">{% if role.company is defined and role.company %}{{ role.company }}{% else %}Independent{% endif %}</div>
-        </div>
-        <div class="where">
-          <span class="loc">{{ role.location }}</span>
-          <button class="expand-toggle" type="button">+ Expand</button>
-        </div>
-        <div class="bullets">
-          {% if role.annotation is defined and role.annotation %}
-          <div class="role-annotation"><span class="badge-dot">●</span> {{ role.annotation }}</div>
-          {% endif %}
-          <ul>
-            {% for bullet in role.bullets %}<li>{{ bullet }}</li>{% endfor %}
-          </ul>
-          {% if role.stack is defined and role.stack %}
-          <div class="role-stack">
-            {% for tech in role.stack %}<span class="stack-tag">{{ tech }}</span>{% endfor %}
-          </div>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
+<section class="wrap split" id="skills" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">What I work with</h2>
+  <ul class="rows pairs">
+    {% for group in resume.skills %}
+    <li>
+      <p class="name">{{ group.group }}</p>
+      <p>{{ (group['items'] + group.get('more', [])) | join(', ') }}</p>
+    </li>
+    {% endfor %}
+    <li>
+      <p class="name">Languages</p>
+      <p>{% for item in resume.languages %}{{ item.language }} ({{ item.fluency | lower }}){{ "" if loop.last else ", " }}{% endfor %}</p>
+    </li>
+  </ul>
 </section>
 
-<!-- PROJECTS -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ projects</span>
-      <h2>Things I&#8217;ve <em>built and shipped</em>.</h2>
-      <p>A small selection &#8212; from agent tooling to data pipelines.</p>
-    </div>
-
-    <div class="project-grid stagger">
-      {% for project in projects %}
-      <a class="project-card" href="{{ project.url }}" target="_blank" rel="noopener">
-        <div class="year">{{ project.year }}</div>
-        <h3>{{ project.name }}</h3>
-        <div class="tagline">{{ project.tagline }}</div>
-        <p>{{ project.description }}</p>
-        <div class="stack">
-          {% for tech in project.stack %}<span class="tag">{{ tech }}</span>{% endfor %}
-        </div>
-        <div class="arrow">&#8599;</div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
+<section class="wrap split" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading">Earlier public code</h2>
+  <ul class="rows pairs">
+    {% for project in projects %}
+    <li>
+      <p class="name"><a href="{{ project.url }}">{{ project.name }}</a><span>{{ project.year }}, {{ project.stack | join(', ') }}</span></p>
+      <p>{{ project.description }}{% if project.note is defined and 'group' in project.note %} Group coursework.{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
-<!-- SKILLS -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ skills</span>
-      <h2>The <em>toolbox</em>.</h2>
-      <p>Grouped by where they sit in the stack &#8212; and what I actually reach for.</p>
-    </div>
-
-    <div class="skills-cloud-v2 stagger">
-      {% for group in resume.skills %}
-      <div class="skills-group-v2">
-        <div class="group-label">{{ group.group }}</div>
-        <div class="items">
-          {% for item in group['items'] %}<span class="skill-chip">{{ item }}</span>{% endfor %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
+<section class="wrap split" id="study" aria-labelledby="study-heading">
+  <h2 id="study-heading">Study, research and awards</h2>
+  <ul class="study">
+    {% for ed in resume.education %}
+    <li><strong>{{ ed.credential }}</strong>, {{ ed.institution }}, {{ ed.end[:4] }}{% if ed.honors is defined %}, {{ ed.honors }}{% endif %}</li>
+    {% endfor %}
+    {% for pub in resume.publications %}
+    <li><a href="{{ pub.url }}">{{ pub.title }}</a>, {{ pub.venue }}, {{ pub.year }}</li>
+    {% endfor %}
+    {% for award in resume.awards %}
+    <li><strong>{{ award.title }}</strong>, {{ award.from }}, {{ award.year }}. {{ award.note }}</li>
+    {% endfor %}
+  </ul>
 </section>
 
-<!-- WRITING -->
-<section class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">/ writing</span>
-      <h2>Things I&#8217;ve <em>written down</em>.</h2>
-    </div>
+<footer class="wrap site-footer">
+  <a class="mail" href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a>
+  {% for link in resume.contact.links %}
+  <a href="{{ link.url }}">{{ link.label }}</a>
+  {% endfor %}
+  <a href="data/resume.json">resume.json</a>
+  <a href="llms.txt">llms.txt</a>
+</footer>
+{% endblock %}
 
-    <div class="writing-list stagger">
-      {% for pub in resume.publications %}
-      <a class="writing-row" href="{{ pub.url }}" target="_blank" rel="noopener">
-        <div class="year">{{ pub.year }}</div>
-        <div class="title">{{ pub.title }}</div>
-        <div class="venue">{{ pub.venue }}</div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section contact-block">
-  <div class="container-narrow">
-    <span class="eyebrow reveal">/ contact</span>
-    <h2 class="big reveal" style="margin-block-start: var(--space-6);">
-      Let&#8217;s build something<br>
-      <em>that actually ships.</em>
-    </h2>
-    <div class="actions reveal">
-      <a href="mailto:{{ resume.contact.email }}" class="magnet">{{ resume.contact.email }} <span class="arrow">&#8594;</span></a>
-      {% for link in resume.contact.links %}
-      <a href="{{ link.url }}" class="magnet outline" target="_blank" rel="noopener">{{ link.label }} <span class="arrow">&#8599;</span></a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
+{% block scripts %}
+  <script type="module" src="assets/js/film.js?v={{ film_version }}"></script>
 {% endblock %}

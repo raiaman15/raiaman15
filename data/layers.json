@@ -1,0 +1,340 @@
+{
+  "opening": {
+    "title": "I build AI products, end to end.",
+    "idea": "It starts with an idea."
+  },
+  "layers": [
+    {
+      "id": "foundations",
+      "name": "Foundations",
+      "line": "What I know, and keep learning",
+      "colour": "#6f7fd0",
+      "dark": "#3f4a8f",
+      "picture": "Six pastel steps with the names of employers and a flag on the last one, a chart with a fitted line, a small neural network, and new tools riding through a testing machine",
+      "parts": [
+        {
+          "text": "Software engineering since 2015.",
+          "proof": "Freelance, Infosys, Prescinto, MontBit, Oostelijke Onderneming, Acquia",
+          "detail": "I started as a freelancer, with websites and web apps for small companies and startups. Then came Fortune 500 clients at Infosys, clean energy, e-learning and data companies. Today I work on a software product at Acquia.",
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/raiaman15"
+            },
+            {
+              "label": "LinkedIn",
+              "url": "https://linkedin.com/in/raiaman15"
+            }
+          ]
+        },
+        {
+          "text": "Data science and machine learning.",
+          "proof": "M.Sc. with Distinction, now Staff Machine Learning Engineer",
+          "detail": "First a PG Diploma from IIIT Bangalore, then the M.Sc. from Liverpool John Moores University, and machine learning in my daily work since.",
+          "links": [
+            {
+              "label": "ResearchGate",
+              "url": "https://researchgate.net/profile/Aman_Rai10"
+            },
+            {
+              "label": "Recommendation system",
+              "url": "https://github.com/raiaman15/6-Recommendation-System-Ecommerce"
+            },
+            {
+              "label": "Churn study, group work",
+              "url": "https://github.com/raiaman15/4-Telecom-Churn-Case-Study--Group--Python"
+            }
+          ]
+        },
+        {
+          "text": "New tools, tested before I trust them.",
+          "proof": "I compared 23 data tools on 51 features before building my own",
+          "detail": "I read, try a tool on a real task and keep only what holds up. Each choice is written down with its reason.",
+          "links": [
+            {
+              "label": "Decisions behind this site",
+              "url": "https://github.com/raiaman15/raiaman15/blob/main/docs/decisions.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "line": "How I build with AI",
+      "colour": "#ec7f66",
+      "dark": "#96452f",
+      "picture": "A small robot at a drawing table with a blueprint, a glass jar of pages that three robots read, a planner robot with three builders, and a checking gate with an approve button",
+      "parts": [
+        {
+          "text": "Every product starts with a clear brief.",
+          "proof": "I set the requirements and choose the design",
+          "detail": "Who it is for, what it must do and what it must never do are settled before an agent writes any code.",
+          "links": [
+            {
+              "label": "Decisions behind this site",
+              "url": "https://github.com/raiaman15/raiaman15/blob/main/docs/decisions.md"
+            }
+          ]
+        },
+        {
+          "text": "Every agent works from the same facts.",
+          "proof": "ContextHub, one shared context for coding agents",
+          "detail": "The goal, the rules, a map of the code and past decisions live in one place, so no agent starts from zero.",
+          "links": [
+            {
+              "label": "contexthub.one",
+              "url": "https://contexthub.one"
+            }
+          ]
+        },
+        {
+          "text": "Claude plans. A crew of agents builds side by side.",
+          "proof": "My Claude Code plugins: 3 plugins, 10 skills",
+          "detail": "Claude splits the work and reviews it. Codex workers write the code, each in its own copy of the project.",
+          "links": [
+            {
+              "label": "How this site was built",
+              "url": "https://github.com/raiaman15/raiaman15/pulls?q=is%3Apr"
+            }
+          ]
+        },
+        {
+          "text": "Faults go back. Nothing ships without my yes.",
+          "proof": "Automated tests, then my own approval",
+          "detail": "Tests check every change. A fault goes back to the agent that made it. The last step is always mine.",
+          "links": [
+            {
+              "label": "Checks on this site",
+              "url": "https://github.com/raiaman15/raiaman15/actions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "line": "It thinks",
+      "colour": "#5a90e0",
+      "dark": "#2f5596",
+      "picture": "Words that run into the layers of a language model and come out as a filled form, a glass globe of points in which a request finds its nearest matches, and a laptop that cuts a balloon out of a photo",
+      "parts": [
+        {
+          "text": "A language model turns plain words into data.",
+          "proof": "Acquia: Built AI agents that automate data pipeline work, cutting development time from 3 days to a few hours.",
+          "detail": "Here a sentence becomes a form that software can check, store and act on.",
+          "links": [
+            {
+              "label": "Acquia",
+              "url": "https://www.acquia.com"
+            },
+            {
+              "label": "LinkedIn",
+              "url": "https://linkedin.com/in/raiaman15"
+            }
+          ]
+        },
+        {
+          "text": "Search finds what fits by meaning.",
+          "proof": "NGO help platform, each need matched to verified NGOs",
+          "detail": "Needs and organisations become points in space, and those that mean the same lie close together. One model call then picks the best fit.",
+          "links": [
+            {
+              "label": "Ask for a demo",
+              "demo": "NGO help platform"
+            }
+          ]
+        },
+        {
+          "text": "Some models run on your own computer.",
+          "proof": "PicArtist picks the best photos and cuts people out",
+          "detail": "Its vision models sort a folder, choose the best shots and lay out a print book, all on the Mac itself.",
+          "links": [
+            {
+              "label": "Ask for a demo",
+              "demo": "PicArtist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data and tools",
+      "line": "It knows things and can act",
+      "colour": "#4bae81",
+      "dark": "#27664a",
+      "picture": "Mixed food poured into a mill that sorts it into jars, a cabinet with 63 locked drawers, three assistants plugged into one app with 46 keys, and a padlock, a payment code and a message",
+      "parts": [
+        {
+          "text": "Pipelines turn mixed sources into clean data.",
+          "proof": "MyFoodCraving, 42 jobs behind 1,326 recipes",
+          "detail": "Dagster runs the jobs, with 27 schedules and 8 sensors that start them at the right moment.",
+          "links": [
+            {
+              "label": "Ask for a demo",
+              "demo": "MyFoodCraving"
+            }
+          ]
+        },
+        {
+          "text": "Every table has its own lock.",
+          "proof": "MyFoodCraving, access rules on all 63 tables",
+          "detail": "The rules sit in Postgres itself and decide, row by row, who may read or change what.",
+          "links": [
+            {
+              "label": "Ask for a demo",
+              "demo": "MyFoodCraving"
+            }
+          ]
+        },
+        {
+          "text": "AI assistants plug in and use the app.",
+          "proof": "EaseMyLease, 46 MCP tools for ChatGPT, Claude and Gemini",
+          "detail": "People search for a home or make a listing from the chat they already use. Sign-in follows OAuth 2.1, and a final yes is always given by hand.",
+          "links": [
+            {
+              "label": "easymylease.in",
+              "url": "https://easymylease.in"
+            }
+          ]
+        },
+        {
+          "text": "It signs people in, takes a payment and sends a message.",
+          "proof": "NGO help platform and EaseMyLease",
+          "detail": "OAuth for sign-in, UPI for payments, and a message that says what happened. A step that binds someone waits for that person.",
+          "links": [
+            {
+              "label": "easymylease.in",
+              "url": "https://easymylease.in"
+            },
+            {
+              "label": "Ask for a demo",
+              "demo": "NGO help platform"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interface",
+      "name": "Interface",
+      "line": "People use it",
+      "colour": "#eeaa44",
+      "dark": "#7d5518",
+      "picture": "A web page with two door keys coming out of it, five phones in a row, a home seen from above with an open roof, and a tray of buttons and sliders",
+      "parts": [
+        {
+          "text": "Web apps, from the first screen to the last.",
+          "proof": "EaseMyLease, homes for rent straight from their owners",
+          "detail": "The page in the picture is the real one. It works on a laptop and on a phone, and it is live.",
+          "links": [
+            {
+              "label": "easymylease.in",
+              "url": "https://easymylease.in"
+            }
+          ]
+        },
+        {
+          "text": "A whole home in 3D.",
+          "proof": "My 3D smart home, with 80 device concepts",
+          "detail": "Every room and device is drawn from code, with Blender and three.js. So is everything you see on this page.",
+          "links": [
+            {
+              "label": "Code of this 3D scene",
+              "url": "https://github.com/raiaman15/raiaman15/tree/main/art"
+            },
+            {
+              "label": "Ask for a demo",
+              "demo": "3D smart home"
+            }
+          ]
+        },
+        {
+          "text": "One codebase, five phone apps.",
+          "proof": "EaseMyDisease, for owner, reception, doctor, nurse and patient",
+          "detail": "Each person sees only what their work needs. All five apps come from one Flutter codebase.",
+          "links": [
+            {
+              "label": "Ask for a demo",
+              "demo": "EaseMyDisease"
+            }
+          ]
+        },
+        {
+          "text": "Shared parts keep every screen alike.",
+          "proof": "EaseMyDisease, 117 parts in one design system",
+          "detail": "Buttons, forms and colours are made once. A change in one place reaches all five apps.",
+          "links": [
+            {
+              "label": "Ask for a demo",
+              "demo": "EaseMyDisease"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "name": "Live",
+      "line": "It runs, and recovers",
+      "colour": "#42aeba",
+      "dark": "#1f6571",
+      "picture": "Boxes with version numbers passing a checking gate, a glass dome closing over a database, three server racks, and a shelf of backups",
+      "parts": [
+        {
+          "text": "Every version passes the same gate.",
+          "proof": "Acquia, release pipelines the team works on",
+          "detail": "Each version is built, tested and released in the same way. This site has such a gate too.",
+          "links": [
+            {
+              "label": "Checks on this site",
+              "url": "https://github.com/raiaman15/raiaman15/actions"
+            }
+          ]
+        },
+        {
+          "text": "Private data stays private.",
+          "proof": "Permission checks and audits in my products",
+          "detail": "My products check who may see what before they answer. I published a paper on web security in 2019.",
+          "links": [
+            {
+              "label": "Read the paper",
+              "url": "https://www.researchgate.net/publication/334459301_A_Concept_for_Securing_Data_on_Web-Pages"
+            }
+          ]
+        },
+        {
+          "text": "When one server fails, another takes over.",
+          "proof": "Acquia, machine learning infrastructure built to recover fast",
+          "detail": "I build for the day when something breaks. My own recipe product is backed up every night.",
+          "links": [
+            {
+              "label": "LinkedIn",
+              "url": "https://linkedin.com/in/raiaman15"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "products": {
+    "name": "Finished products",
+    "one": "Finished product",
+    "line": "Each one stands on the layers it uses",
+    "colour": "#1d2433"
+  },
+  "ending": {
+    "beats": [
+      "Every layer, one builder.",
+      "One person, from idea to live product."
+    ],
+    "heading": "One person, from idea to live product",
+    "text": [
+      "I set the requirements, choose the design and approve every release. AI agents do most of the building and check each other’s work.",
+      "Behind that stand years in software, data science and machine learning, so I can judge what they build, layer by layer."
+    ]
+  }
+}
