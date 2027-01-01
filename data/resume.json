@@ -33,13 +33,16 @@
       "start": "2022-05",
       "end": "present",
       "bullets": [
-        "Enhanced ML infrastructure for resilience and rapid recovery.",
-        "Built scalable development and release pipelines with maintainable architecture.",
-        "Designed and developed a data analytics platform for clients to perform their own analytics.",
-        "Reviewed code across the team, reinforcing best practices and consistency.",
-        "Added AI capabilities to an existing product using prompt engineering and LLMs."
+        "Migrated the data infrastructure to Temporal and built a framework that adds data pipeline management to it.",
+        "Built AI agents that automate data pipeline work, cutting development time from 3 days to a few hours.",
+        "Built an AI bot that troubleshoots data pipelines and, where possible, fixes them on its own.",
+        "Created a cloud-native, multi-tenant machine learning workspace where clients process their own data in Jupyter notebooks.",
+        "Ran the infrastructure behind the data pipelines, then built pipelines and custom Python ingestion for the central data team.",
+        "Helped make the team’s repositories ready for AI coding tools by managing skill files and context.",
+        "Helped make CI/CD for the Python codebase faster and more thorough, and worked on security hardening.",
+        "Plan architecture and supervise peers while still building hands-on."
       ],
-      "stack": ["Python", "LLMs", "Prompt Engineering", "ML Infrastructure", "Docker", "CI/CD"]
+      "stack": ["Python", "Temporal", "LLMs", "Prompt Engineering", "Jupyter", "ML Infrastructure", "Docker", "CI/CD"]
     },
     {
       "company": "Oostelijke Onderneming LLP",
