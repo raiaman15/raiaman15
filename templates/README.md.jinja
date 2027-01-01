@@ -43,7 +43,7 @@
 ### Tools I work with
 
 {% for group in resume.skills %}
-- **{{ group.group }}:** {{ group['items'] | join(', ') }}
+- **{{ group.group }}:** {{ (group['items'] + group.get('more', [])) | join(', ') }}
 {% endfor %}
 
 ### Earlier public code

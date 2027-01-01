@@ -57,6 +57,27 @@ def test_index_html_lists_every_role(built, tmp_path, repo_root):
         assert role["short"] in text
 
 
+def test_index_html_keeps_every_detail_of_the_data(built, tmp_path, repo_root):
+    """What the film has no room for stands below it, so nothing in the data is missing on the site."""
+    text = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser").get_text()
+    resume = json.loads((repo_root / "data" / "resume.json").read_text())
+    projects = json.loads((repo_root / "data" / "projects.json").read_text())["projects"]
+    roles = resume["experience"] + resume["consulting"] + resume["freelance"]
+    details = [resume["industries"]]
+    details += [bullet for role in roles for bullet in role["bullets"]]
+    details += [item for group in resume["skills"] for item in group["items"] + group.get("more", [])]
+    details += [entry["title"] for entry in resume["awards"] + resume["publications"]]
+    details += [value for project in projects for value in (project["name"], project["description"])]
+    assert [d for d in details if d not in text] == []
+
+
+def test_every_address_of_the_site_includes_the_repository(built, tmp_path):
+    for name in ("index.html", "resume.html", "404.html", "sitemap.xml", "README.md", "llms.txt"):
+        text = (tmp_path / name).read_text()
+        assert "raiaman15.github.io/raiaman15" in text
+        assert text.count("raiaman15.github.io") == text.count("raiaman15.github.io/raiaman15"), name
+
+
 def test_resume_html_renders_every_role(built, tmp_path, repo_root):
     text = BeautifulSoup((tmp_path / "resume.html").read_text(), "html.parser").get_text()
     resume = json.loads((repo_root / "data" / "resume.json").read_text())

@@ -14,6 +14,7 @@
     "tagline": { "type": "string", "minLength": 1 },
     "career_start_year": { "type": "integer", "minimum": 1990, "maximum": 2099 },
     "summary": { "type": "string", "minLength": 1 },
+    "industries": { "type": "string", "description": "Shown on the home page" },
     "contact": {
       "type": "object",
       "required": ["email", "location", "links"],
@@ -45,7 +46,8 @@
         "properties": {
           "group": { "type": "string" },
           "layer": { "type": "string", "description": "Id from layers.json" },
-          "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "more": { "type": "array", "items": { "type": "string" }, "description": "Shown on the home page and in the README. The one-page resume has no room for them" }
         }
       }
     },

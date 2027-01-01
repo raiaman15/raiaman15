@@ -3,6 +3,7 @@
   "tagline": "Staff Machine Learning Engineer",
   "career_start_year": 2015,
   "summary": "Builds AI products end to end, alone: sets the requirements, chooses the design, directs a crew of AI agents that write the code, and approves every release. In software since 2015, first as a freelancer, then data science and machine learning, at a product company, a large services firm, startups and a non-profit.",
+  "industries": "I worked in marketing, renewable energy, e-learning, telecom and healthcare, at enterprises and startups.",
   "contact": {
     "email": "raiaman15@gmail.com",
     "phone": "+91 7007488735",
@@ -14,11 +15,11 @@
     ]
   },
   "skills": [
-    { "group": "Foundations", "layer": "foundations", "items": ["Python", "SQL", "TypeScript", "JavaScript", "Machine learning", "Statistics", "pandas", "NumPy", "SciPy", "Plotly"] },
+    { "group": "Foundations", "layer": "foundations", "items": ["Python", "SQL", "TypeScript", "JavaScript", "Machine learning", "Statistics", "pandas", "NumPy", "SciPy", "Plotly"], "more": ["Data analytics", "Big data"] },
     { "group": "Building with AI", "layer": "workshop", "items": ["Claude Code", "Multi-agent workflows", "Prompt engineering", "TDD", "Code review", "Agile"] },
-    { "group": "AI in products", "layer": "intelligence", "items": ["OpenAI and Anthropic APIs", "Embeddings and retrieval", "Evaluation", "Computer vision"] },
-    { "group": "Data and tools", "layer": "data", "items": ["MCP", "REST", "GraphQL", "Django", "Microservices", "Node.js", "PostgreSQL", "MySQL", "Dagster", "PySpark"] },
-    { "group": "Interface", "layer": "interface", "items": ["React", "Flutter", "Design systems", "Accessibility", "UI and UX design"] },
+    { "group": "AI in products", "layer": "intelligence", "items": ["LLMs", "OpenAI and Anthropic APIs", "Embeddings and retrieval", "Evaluation", "Computer vision"] },
+    { "group": "Data and tools", "layer": "data", "items": ["MCP", "REST", "GraphQL", "Django", "Microservices", "Node.js", "PostgreSQL", "MySQL", "Dagster", "PySpark"], "more": ["ORM", "Web crawling"] },
+    { "group": "Interface", "layer": "interface", "items": ["React", "Flutter", "Design systems", "Accessibility", "UI and UX design"], "more": ["HTML", "CSS", "Information architecture"] },
     { "group": "Live", "layer": "live", "items": ["AWS", "Docker", "CI/CD", "GitHub Actions", "Cloudflare Workers", "Supabase"] }
   ],
   "experience": [

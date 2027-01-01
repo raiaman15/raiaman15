@@ -9,6 +9,8 @@ Aman likes the finish, the polish and the look, and finds the objects too cute. 
 - **The idea is a light bulb,** which needs no explanation.
 - **Longer holds at stops with a card,** and a very small scroll is pulled back to the card. Colours, round edges and light stay as they were.
 - **All nine products are shown.**
+- **Nothing of the earlier site is lost:** what he did in each job, all skills, the earlier public code, the awards and the industries stand in quiet lists below the film. A test checks that every detail of the data is on the page. Left out: a project whose repository is empty, a recovery figure, three skills without code to show, and the old story text, which the film replaces.
+- **The address is `raiaman15.github.io/raiaman15`.** The pages used to name it without the last part, so link previews, the sitemap and the links to the resume led nowhere.
 
 ## 1 Jan 2027: soft objects, a scroll that sticks, and no human figure
 

@@ -21,7 +21,7 @@ TEMPLATES = ROOT / "templates"
 DATA = ROOT / "data"
 ASSETS = ROOT / "assets"
 
-SITE_URL = "https://raiaman15.github.io"
+SITE_URL = "https://raiaman15.github.io/raiaman15"  # the repository has the name of its owner, so the site lies one level down
 PDF_NAME = "aman-rai-resume.pdf"  # printed from resume.html by scripts/resume_pdf.py
 
 CSS_FILES = ["site.css", "resume.css"]

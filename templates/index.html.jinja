@@ -128,6 +128,7 @@
   <div>
     <h2 id="career-heading">Where I built it</h2>
     <p>The colours show which layers I worked on in each place.</p>
+    <p>{{ resume.industries }}</p>
   </div>
   <ul class="rows roles">
     {% for role in resume.experience + resume.consulting + resume.freelance %}
@@ -139,19 +140,59 @@
         {% for layer in layers %}<span class="chip"{% if layer.id in role.layers %} style="background: {{ layer.colour }}"{% endif %}></span>{% endfor %}
 
       </p>
+      <details>
+        <summary>What I did<span class="sr-only"> at {{ role.short }}</span></summary>
+        <ul>
+          {% for bullet in role.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        <p>{{ role.location }}{% if role.work_mode is defined %}, {{ role.work_mode | lower }}{% endif %}</p>
+      </details>
     </li>
     {% endfor %}
   </ul>
 </section>
 
-<section class="wrap split" aria-labelledby="study-heading">
-  <h2 id="study-heading">Study and research</h2>
+<section class="wrap split" id="skills" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">What I work with</h2>
+  <ul class="rows pairs">
+    {% for group in resume.skills %}
+    <li>
+      <p class="name">{{ group.group }}</p>
+      <p>{{ (group['items'] + group.get('more', [])) | join(', ') }}</p>
+    </li>
+    {% endfor %}
+    <li>
+      <p class="name">Languages</p>
+      <p>{% for item in resume.languages %}{{ item.language }} ({{ item.fluency | lower }}){{ "" if loop.last else ", " }}{% endfor %}</p>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap split" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading">Earlier public code</h2>
+  <ul class="rows pairs">
+    {% for project in projects %}
+    <li>
+      <p class="name"><a href="{{ project.url }}">{{ project.name }}</a><span>{{ project.year }}, {{ project.stack | join(', ') }}</span></p>
+      <p>{{ project.description }}{% if project.note is defined and 'group' in project.note %} Group coursework.{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap split" id="study" aria-labelledby="study-heading">
+  <h2 id="study-heading">Study, research and awards</h2>
   <ul class="study">
     {% for ed in resume.education %}
     <li><strong>{{ ed.credential }}</strong>, {{ ed.institution }}, {{ ed.end[:4] }}{% if ed.honors is defined %}, {{ ed.honors }}{% endif %}</li>
     {% endfor %}
     {% for pub in resume.publications %}
     <li><a href="{{ pub.url }}">{{ pub.title }}</a>, {{ pub.venue }}, {{ pub.year }}</li>
+    {% endfor %}
+    {% for award in resume.awards %}
+    <li><strong>{{ award.title }}</strong>, {{ award.from }}, {{ award.year }}. {{ award.note }}</li>
     {% endfor %}
   </ul>
 </section>
@@ -161,6 +202,8 @@
   {% for link in resume.contact.links %}
   <a href="{{ link.url }}">{{ link.label }}</a>
   {% endfor %}
+  <a href="data/resume.json">resume.json</a>
+  <a href="llms.txt">llms.txt</a>
 </footer>
 {% endblock %}
 

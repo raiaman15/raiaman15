@@ -49,12 +49,13 @@
 - Claude Code plugins: Published plugins in which Claude plans and reviews while Codex workers write code.
 
 ## Pages
-- [Portfolio](https://raiaman15.github.io/)
-- [Resume](https://raiaman15.github.io/resume.html)
-- [Resume as PDF](https://raiaman15.github.io/aman-rai-resume.pdf)
-- [Resume as JSON](https://raiaman15.github.io/data/resume.json)
-- [Projects as JSON](https://raiaman15.github.io/data/projects.json)
-- [Layers as JSON](https://raiaman15.github.io/data/layers.json)
+- [Portfolio](https://raiaman15.github.io/raiaman15/)
+- [Resume](https://raiaman15.github.io/raiaman15/resume.html)
+- [Resume as PDF](https://raiaman15.github.io/raiaman15/aman-rai-resume.pdf)
+- [Resume as JSON](https://raiaman15.github.io/raiaman15/data/resume.json)
+- [Projects as JSON](https://raiaman15.github.io/raiaman15/data/projects.json)
+- [Layers as JSON](https://raiaman15.github.io/raiaman15/data/layers.json)
+- [Publications as JSON](https://raiaman15.github.io/raiaman15/data/writing.json)
 
 ## Elsewhere
 - [LinkedIn](https://linkedin.com/in/raiaman15)
