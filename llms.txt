@@ -16,7 +16,7 @@
 - Faults go back. Nothing ships without my yes. (Automated tests, then my own approval) Tests check every change. A fault goes back to the agent that made it. The last step is always mine.
 
 ### Intelligence: It thinks
-- A language model turns plain words into data. (Acquia, language model features in an existing product) A person writes a sentence. The model fills in a form that software can check, store and act on.
+- A language model turns plain words into data. (Acquia: Built AI agents that automate data pipeline work, cutting development time from 3 days to a few hours.) Here a sentence becomes a form that software can check, store and act on.
 - Search finds what fits by meaning. (NGO help platform, each need matched to verified NGOs) Needs and organisations become points in space, and those that mean the same lie close together. One model call then picks the best fit.
 - Some models run on your own computer. (PicArtist picks the best photos and cuts people out) Its vision models sort a folder, choose the best shots and lay out a print book, all on the Mac itself.
 

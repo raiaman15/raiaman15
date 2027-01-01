@@ -87,7 +87,7 @@ const SURFACE = /* glsl */`
 vec3 tint = vTint; float relief = 0.;
 if (vSurface.z == 1) tint = texture2D(uPrints, vPrint).rgb;
 else if (vSurface.x > 0) {
-  const float often[9] = float[9](0., .3, .85, .15, .34, .3, .7, .55, .8), deep[9] = float[9](0., .5, .9, 0., 1.1, 0., 0., .5, 1.8);
+  const float often[9] = float[9](0., .3, .85, .15, .34, .3, .7, .55, .8), deep[9] = float[9](0., .5, .7, 0., .8, 0., 0., .4, .4);
   vec3 a = abs(vOwnFace); int side = a.x > a.y && a.x > a.z ? 0 : a.y > a.z ? 1 : 2; // the side that faces us most gives the picture's place
   vec3 p = vOwn * often[vSurface.x] * vFine, px = dFdx(p), py = dFdy(p);
   // v runs along the grain

@@ -123,8 +123,8 @@
       "parts": [
         {
           "text": "A language model turns plain words into data.",
-          "proof": "Acquia, language model features in an existing product",
-          "detail": "A person writes a sentence. The model fills in a form that software can check, store and act on.",
+          "proof": "Acquia: Built AI agents that automate data pipeline work, cutting development time from 3 days to a few hours.",
+          "detail": "Here a sentence becomes a form that software can check, store and act on.",
           "links": [
             {
               "label": "Acquia",

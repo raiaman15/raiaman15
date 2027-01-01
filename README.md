@@ -35,7 +35,7 @@ Staff Machine Learning Engineer at Acquia, in Noida, India.
 
 ### Intelligence
 
-- A language model turns plain words into data. _Acquia, language model features in an existing product_ · [Acquia](https://www.acquia.com) · [LinkedIn](https://linkedin.com/in/raiaman15)
+- A language model turns plain words into data. _Acquia: Built AI agents that automate data pipeline work, cutting development time from 3 days to a few hours._ · [Acquia](https://www.acquia.com) · [LinkedIn](https://linkedin.com/in/raiaman15)
 - Search finds what fits by meaning. _NGO help platform, each need matched to verified NGOs_
 - Some models run on your own computer. _PicArtist picks the best photos and cuts people out_
 
